@@ -149,7 +149,7 @@ The disc is `s3k-dc.cdi`. Check that:
 - `disc/` holds only `Sonic3K.md`, `music` and `jam`. An old `disc/sfx` folder is no longer used, so delete it.
 
 The disc maker in `tools/` is a Windows program, which WSL can run. On other Linux systems, add
-`MKDCDISC=mkdcdisc` to use your own. The ready-built toolchain includes one and sets that for you.
+`MKDCDISC=mkdcdisc` to use your own.
 
 ### Running it from a PC, without a disc
 
