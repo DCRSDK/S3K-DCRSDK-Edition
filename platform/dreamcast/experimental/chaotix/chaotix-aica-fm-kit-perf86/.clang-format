@@ -1,0 +1,15 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+BreakBeforeBraces: Linux
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+BinPackArguments: false
+BinPackParameters: false
+InsertBraces: true
+SortIncludes: Never
+PenaltyReturnTypeOnItsOwnLine: 1000000
+SeparateDefinitionBlocks: Always
+AllowShortEnumsOnASingleLine: false

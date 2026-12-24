@@ -1,0 +1,15 @@
+PASS: eight delayed channels start and receive later controls on ARM timestamps without another SH-4 poll; ring wrap preserved.
+PASS: all three future PCM retriggers queued immediately; no playing/queued loop overwrite.
+PASS: distinct native same-time publications retain both retriggers.
+PASS: explicit load hold preserves pending notes and restores hardware levels.
+PASS: Samples35 full loop endpoints and requested pitch retained.
+DC samples46: direct PCM8 FM; LZ4 pool in main RAM; resident PCM percussion; one ARM timeline; no PCM stream; 32 channels; 843840 AICA bytes; 1064236 RAM metadata bytes; 1959572 RAM pool bytes
+DC PCM37: resident_bytes=114368 total_aica_bytes=958208 FM_host_bytes=1959572; four one-shot voices
+PASS: all 22 PCM entries match original bytes, endpoints and pitches; 17 waveforms; 942336 sound RAM bytes free.
+PASS: all 5222 FM loops match direct PCM8 exports; no sound-RAM reads during note preparation.
+PASS: 1920 distinct future starts preserve queued and playing loops through eviction and ring wrap.
+PASS: latest request wins; zero cancels pending start without stopping playing sound; one-shot/levels and frame publication preserved.
+Observed PCM starts=409 native time=1323000
+PASS: 60 seconds of original Door Into Summer issues all 409 PCM starts after freeing CPU samples; no PCM mix, no normal-cadence clock rebase.
+PASS: stalled native frame shifts PCM and FM commands together onto the same future deadline.
+PASS: synthetic hardware-duration jitter profile: old clock 10 jumps/794 ticks; new clock zero hard recoveries, all corrections within +/-2ticks.

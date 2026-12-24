@@ -1,0 +1,12 @@
+/build/
+/reports/
+__pycache__/
+*.rom
+*.md.bin
+
+**/build/
+*.log
+s3k-save.bin
+s3k-unmapped.txt
+s3k-controller*.ini
+*.mp4

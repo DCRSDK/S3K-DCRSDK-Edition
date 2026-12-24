@@ -1,0 +1,221 @@
+; ===========================================================================
+; DCRSDK Edition: BUG FIXES, VISUAL FIXES and GIANT RING GLOW
+;
+; Most fixes are a few lines where the bug is, in sonic3k.asm: search it for OPT_FIX_.
+; These are the rest. EGG ROBO HEAD is in Eggrobo.asm.
+; ===========================================================================
+
+MUSIC_SUPER_ENDED =	$80			; in DCRSDK_last_music: no song or command has this number
+
+; =============== S U B R O U T I N E =======================================
+; Every frame of a level, after the objects.
+
+DCRSDK_FixFrame:
+		jsr	(DCRSDK_KnucklesInFront).l
+		jsr	(DCRSDK_AmyFrame).l
+		cmpi.b	#$D,(Current_zone).w		; the ending and the credits
+		bne.s	.notending
+		tst.b	(DCRSDK_options+OPT_FIX_ENDING_DEBUG).w
+		beq.s	.notending
+		clr.w	(Debug_mode_flag).w		; the next level's start sets it again
+
+.notending:
+		bra.w	DCRSDK_EggRoboFrame
+; End of function DCRSDK_FixFrame
+
+; =============== S U B R O U T I N E =======================================
+; Z set if the level's music should come back as invincibility ends: outside a boss
+; fight, as in the game, or in one if that was Super or Hyper ending and nothing has
+; played since. Trashes d0.
+
+DCRSDK_CheckBossMusic:
+		tst.b	(Boss_flag).w
+		beq.s	.done
+		cmpi.b	#MUSIC_SUPER_ENDED,(DCRSDK_last_music).w
+		bne.s	.done
+		tst.b	(DCRSDK_options+OPT_FIX_SUPER_END_MUSIC).w
+		seq	d0
+		tst.b	d0
+
+.done:
+		rts
+; End of function DCRSDK_CheckBossMusic
+
+; =============== S U B R O U T I N E =======================================
+; Angel Island act 2 from a star post: the left limit its events have already set.
+
+DCRSDK_AIZ2CameraLock:
+		tst.b	(DCRSDK_options+OPT_FIX_AIZ2_CAMERA).w
+		beq.s	.done
+		cmpi.w	#1,(Current_zone_and_act).w
+		bne.s	.done
+		cmpi.w	#1,(Apparent_zone_and_act).w	; not after the fire, still in act 1
+		bne.s	.done
+		move.b	(Dynamic_resize_routine).w,d0
+		move.w	#$3F80,d1
+		cmpi.b	#$1C,d0
+		bhs.s	.set
+		move.w	#$3B80,d1
+		cmpi.b	#$1A,d0
+		bhs.s	.set
+		move.w	#$1040,d1
+		cmpi.b	#$16,d0				; $12 on are Knuckles'
+		bhs.s	.set
+		move.w	#$F50,d1
+		cmpi.b	#$10,d0
+		bhi.s	.done
+		cmpi.b	#6,d0
+		blo.s	.done
+
+.set:
+		move.w	d1,(Camera_min_X_pos).w
+		move.w	d1,(Camera_target_min_X_pos).w
+		move.w	d1,(Camera_min_X_pos_P2).w
+
+.done:
+		rts
+; End of function DCRSDK_AIZ2CameraLock
+
+; =============== S U B R O U T I N E =======================================
+; An invisible block or spikes about to start: Z set if it seals a secret room which
+; is to be open. Its respawn flag stays set, so it does not come back.
+
+DCRSDK_SecretRoomWall:
+		tst.b	(DCRSDK_options+OPT_FIX_SECRET_ROOMS).w
+		beq.s	.no
+		lea	.walls(pc),a1
+
+.next:
+		move.w	(a1)+,d0
+		bmi.s	.no
+		move.l	(a1)+,d1
+		cmp.w	(Current_zone_and_act).w,d0
+		bne.s	.next
+		cmp.w	y_pos(a0),d1
+		bne.s	.next
+		swap	d1
+		cmp.w	x_pos(a0),d1
+		bne.s	.next
+		rts
+; ---------------------------------------------------------------------------
+
+.no:
+		moveq	#1,d0
+		rts
+; ---------------------------------------------------------------------------
+; Level, X and Y
+
+.walls:
+		dc.w  $900,  $8D8,  $5C8		; right of the first Spin Dash elevator
+		dc.w  $900, $12D8,  $748		; right of the elevator after the driller
+		dc.w  $B00, $15B1,  $790		; spikes at the top of the first wide elevator
+		dc.w  $B00, $15D0,  $800		; the block behind them
+		dc.w -1
+; End of function DCRSDK_SecretRoomWall
+
+; =============== S U B R O U T I N E =======================================
+; With the level's layout loaded: Lava Reef act 1's third room sits on solid chunks.
+; Changes them for the open shaft below.
+
+DCRSDK_OpenSecretRoom:
+		cmpi.w	#$900,(Current_zone_and_act).w
+		bne.s	.done
+		tst.b	(DCRSDK_options+OPT_FIX_SECRET_ROOMS).w
+		beq.s	.done
+		lea	.chunks(pc),a0
+
+.next:
+		move.w	(a0)+,d0
+		bmi.s	.done
+		lea	(Level_layout_main).w,a1
+		movea.w	(a1,d0.w),a1
+		move.w	(a0)+,d0
+		cmp.b	$42(a1),d0
+		bne.s	.next
+		move.b	#$31,$42(a1)
+		bra.s	.next
+; ---------------------------------------------------------------------------
+
+.done:
+		rts
+; ---------------------------------------------------------------------------
+; Row, and the chunk that is there
+
+.chunks:
+		dc.w $B*4, 8
+		dc.w $C*4, 3
+		dc.w $D*4, $30
+		dc.w -1
+; End of function DCRSDK_OpenSecretRoom
+
+; =============== S U B R O U T I N E =======================================
+; a1 = the stars above a star post. Their headers give half the size they are, so use
+; copies with the right one.
+
+DCRSDK_StarPostStars:
+		tst.b	(DCRSDK_options+OPT_FIX_STAR_POST).w
+		beq.s	.done
+		cmpa.l	#ArtKosM_StarPostStars3,a1
+		bne.s	.not3
+		lea	Stars3(pc),a1
+		rts
+; ---------------------------------------------------------------------------
+
+.not3:
+		cmpa.l	#ArtKosM_StarPostStars2,a1
+		bne.s	.not2
+		lea	Stars2(pc),a1
+		rts
+; ---------------------------------------------------------------------------
+
+.not2:
+		lea	Stars1(pc),a1
+
+.done:
+		rts
+; End of function DCRSDK_StarPostStars
+
+Stars1:		dc.w tiles_to_bytes(6)
+		binclude "General/Sprites/Starpost/Starpost Stars 1.kosm",2
+		even
+Stars2:		dc.w tiles_to_bytes(6)
+		binclude "General/Sprites/Starpost/Starpost Stars 2.kosm",2
+		even
+Stars3:		dc.w tiles_to_bytes(6)
+		binclude "General/Sprites/Starpost/Starpost Stars 3.kosm",2
+		even
+
+; =============== S U B R O U T I N E =======================================
+; The giant ring to a Super Emerald stage: its rainbow, or the glow in the second
+; halves of PalSPtr_SSEntry and PalSPtr_SSEntry2, which the game never gets to. a0 =
+; the ring.
+
+DCRSDK_GiantRingPalette:
+		tst.b	(DCRSDK_options+OPT_GIANT_RING_GLOW).w
+		bne.s	.glow
+		jmp	(Run_PalRotationScript).l
+; ---------------------------------------------------------------------------
+
+.glow:
+		moveq	#$E,d0
+		and.w	(Level_frame_counter).w,d0	; two frames each
+		move.w	d0,d1
+		add.w	d0,d0
+		add.w	d1,d0
+		lea	.colours(pc,d0.w),a1
+		move.l	(a1)+,(Normal_palette_line_2+$A).w
+		move.w	(a1),(Normal_palette_line_2+$1E).w
+		rts
+; ---------------------------------------------------------------------------
+; The ring's two and its edge's
+
+.colours:
+		dc.w $6EE, $0AA, $066
+		dc.w $8EE, $0CC, $088
+		dc.w $AEE, $6EE, $0AA
+		dc.w $CEE, $AEE, $0CC
+		dc.w $EEE, $EEE, $EEE
+		dc.w $CEE, $AEE, $0CC
+		dc.w $AEE, $6EE, $0AA
+		dc.w $8EE, $0CC, $088
+; End of function DCRSDK_GiantRingPalette

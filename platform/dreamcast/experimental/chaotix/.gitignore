@@ -1,0 +1,14 @@
+/build/
+/bank-*/
+/disc/
+/*.exe
+/*.elf
+/*.bin
+/*.cdi
+/*.log
+/*inventory.csv
+/sonic-layout.csv
+/tone-*.pcm
+/tone-ring.csv
+/tone-core-report.json
+__pycache__/

@@ -1,0 +1,1526 @@
+{
+ "refresh_period": 8,
+ "complete": true,
+ "bytes": {
+  "oneshot": 1006400,
+  "loop": 707360
+ },
+ "effects": [
+  {
+   "id": 188,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 23,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 44288,
+     "bytes": 22144,
+     "codec_snr_db": 19.2,
+     "sha256": "5a9cefabe553cf9b503ceb6557f86c44d4e174e402400e73b3b6f712057fc388"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 33600,
+     "loop_start": 10112,
+     "loop_end": 33576,
+     "bytes": 16800,
+     "codec_snr_db": 16.4,
+     "request_to_note_samples_removed": 0,
+     "sha256": "f8c1b0453bb3f690f516b96680ce45964d52b83499fe1f22dd6938ee0313b271",
+     "voice": 2,
+     "ref_volume": 16,
+     "algorithm": 0
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.00438,
+    "quality": "clean"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 189,
+   "tracks": [
+    0,
+    1
+   ],
+   "single_request_frames": 198,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 15200,
+     "frames": 65408,
+     "bytes": 32704,
+     "codec_snr_db": 27.8,
+     "sha256": "a849d8409080e7be3da5513f8fdde34ea1d3e7c5293cd5d28911dfe600539811"
+    },
+    {
+     "track": 1,
+     "kind": "oneshot",
+     "rate": 15200,
+     "frames": 65408,
+     "bytes": 32704,
+     "codec_snr_db": 28.0,
+     "sha256": "c968375eb36bdf5c026b41e9a079c1121bc8ee3c6b3be7a910e67c39856446b0"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 7488,
+     "loop_start": 3200,
+     "loop_end": 7464,
+     "bytes": 3744,
+     "codec_snr_db": 33.5,
+     "request_to_note_samples_removed": 0,
+     "sha256": "75ddc43a14123889c648769d2c9540eb7f10b94986bf405b6630a5b85f7304f3"
+    },
+    {
+     "track": 1,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 7488,
+     "loop_start": 3200,
+     "loop_end": 7464,
+     "bytes": 3744,
+     "codec_snr_db": 33.5,
+     "request_to_note_samples_removed": 0,
+     "sha256": "89373b4b674985e3dfab2f0ad4227d2ab608c40c9ac739d9d4764bd3b895bdfd"
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.04431,
+    "quality": "audible-risk"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 190,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 64,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 31600,
+     "frames": 65344,
+     "bytes": 32672,
+     "codec_snr_db": 21.5,
+     "sha256": "a41bf4ef507ef78a4ef4be3a05dd356008d707713ef12bbd4d560f1bd52ea2e3"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 11584,
+     "loop_start": 7296,
+     "loop_end": 11540,
+     "bytes": 5792,
+     "codec_snr_db": 21.6,
+     "request_to_note_samples_removed": 0,
+     "sha256": "5d1eb186ce4efb3ae9c002d14f67272a4f94bdb5191c577771783435091c2f8d"
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.19055,
+    "quality": "poor"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 191,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 24,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 44800,
+     "bytes": 22400,
+     "codec_snr_db": 44.6,
+     "sha256": "1a7600488fbce6535fc5ec3b342c0c24dac7c7a959ff8db17ca3ff8aab5968eb"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 12608,
+     "loop_start": 8320,
+     "loop_end": 12552,
+     "bytes": 6304,
+     "codec_snr_db": 32.6,
+     "request_to_note_samples_removed": 0,
+     "sha256": "e0e4477d4972e9c9a27f11199f144ff0f00c9afecef43e12f76a8da49976b7de",
+     "voice": 2,
+     "ref_volume": 0,
+     "algorithm": 4
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.00284,
+    "quality": "clean"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 192,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 72,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 29700,
+     "frames": 65344,
+     "bytes": 32672,
+     "codec_snr_db": 39.1,
+     "sha256": "ff82cdfb35f3e25b4fdc683634ea27151e6d3129c5c58ecc9a95c0fc00ae878b"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 31424,
+     "loop_start": 26752,
+     "loop_end": 31396,
+     "bytes": 15712,
+     "codec_snr_db": 47.3,
+     "request_to_note_samples_removed": 0,
+     "sha256": "baf5b4bc6d7933679f401d5175b55203d1228d3e6a61b4fcefa88e8cbf38b472",
+     "voice": 2,
+     "ref_volume": 0,
+     "algorithm": 4
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.01512,
+    "quality": "audible-risk"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 193,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 72,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 29700,
+     "frames": 65344,
+     "bytes": 32672,
+     "codec_snr_db": 38.9,
+     "sha256": "3e8af06405a20b81553064173c5485fee0c64e9e1660428ba9ed465d41c7b417"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 24000,
+     "frames": 47296,
+     "loop_start": 26208,
+     "loop_end": 47260,
+     "bytes": 23648,
+     "codec_snr_db": 36.1,
+     "request_to_note_samples_removed": 0,
+     "sha256": "6cbc17774e2ec0890d139351e73319afc50a391ddbc136dd0f22c286ab0b8878",
+     "voice": 2,
+     "ref_volume": 13,
+     "algorithm": 4
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 24000,
+    "seam_score": 0.03232,
+    "quality": "audible-risk"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 194,
+   "tracks": [
+    6
+   ],
+   "single_request_frames": 23,
+   "stems": [
+    {
+     "track": 6,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 44288,
+     "bytes": 22144,
+     "codec_snr_db": 13.2,
+     "sha256": "0b4f16f364699d8598cc0a995ed98cd5f44b2c8310a30b67f425128fbc66af2d"
+    },
+    {
+     "track": 6,
+     "kind": "loop",
+     "rate": 24000,
+     "frames": 42944,
+     "loop_start": 16480,
+     "loop_end": 42916,
+     "bytes": 21472,
+     "codec_snr_db": 11.9,
+     "request_to_note_samples_removed": 0,
+     "sha256": "95612f76dd0f323493c7205de62ceb1668bd6bf6443b46d310f6f47d2ca59347",
+     "voice": 192,
+     "ref_volume": 0,
+     "algorithm": 0
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 24000,
+    "seam_score": 0.12939,
+    "quality": "poor"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 195,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 23,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 44288,
+     "bytes": 22144,
+     "codec_snr_db": 22.1,
+     "sha256": "82a70e1f84b8014f78689b85bc43feac51442b4eac18ce934f45aa2c5d74ebb6"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 35136,
+     "loop_start": 11648,
+     "loop_end": 35112,
+     "bytes": 17568,
+     "codec_snr_db": 19.4,
+     "request_to_note_samples_removed": 0,
+     "sha256": "e8a8fbf55b31359eaf4368b785add0d324bfbd8d74c232dd6852903f406fbde5",
+     "voice": 2,
+     "ref_volume": 24,
+     "algorithm": 5
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 6e-05,
+    "quality": "clean"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 196,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 23,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 44288,
+     "bytes": 22144,
+     "codec_snr_db": 16.1,
+     "sha256": "75a2438b587a2bfbe0413d30295212c8ca9f7802dac2855b115785a30cd66fba"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 48704,
+     "loop_start": 25216,
+     "loop_end": 48680,
+     "bytes": 24352,
+     "codec_snr_db": 15.4,
+     "request_to_note_samples_removed": 0,
+     "sha256": "72e6922f8387e24a48aa86289d5c1cacbd2157206db0eb16e0e044d6fa46730e",
+     "voice": 2,
+     "ref_volume": 5,
+     "algorithm": 4
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.00683,
+    "quality": "audible-risk"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 197,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 62,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 65088,
+     "bytes": 32544,
+     "codec_snr_db": 16.5,
+     "sha256": "355b961abec161470d3692102cca8734639d4a726107f32a9ce01993f4096e2a"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 26560,
+     "loop_start": 22400,
+     "loop_end": 26540,
+     "bytes": 13280,
+     "codec_snr_db": 16.2,
+     "request_to_note_samples_removed": 0,
+     "sha256": "e4a388bb198924e161535ca0afb6864d1f39cef6e01345350438856662741016",
+     "voice": 2,
+     "ref_volume": 0,
+     "algorithm": 4
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.28726,
+    "quality": "poor"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 198,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 71,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 29900,
+     "frames": 65344,
+     "bytes": 32672,
+     "codec_snr_db": 36.8,
+     "sha256": "de714572bd2f00c4bdc99c5d883f219ccc90b6ff729324c5a23dce0fa8629721"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 24000,
+     "frames": 51840,
+     "loop_start": 19808,
+     "loop_end": 51784,
+     "bytes": 25920,
+     "codec_snr_db": 35.3,
+     "request_to_note_samples_removed": 0,
+     "sha256": "4617b9c8760d5288eb8c2f76a87b0ccc4008e66d66c9574c3b8202f7aa1107cd",
+     "voice": 2,
+     "ref_volume": 16,
+     "algorithm": 5
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 24000,
+    "seam_score": 0.06805,
+    "quality": "poor"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 199,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 30,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 48000,
+     "bytes": 24000,
+     "codec_snr_db": 25.5,
+     "sha256": "adb0a44549cf11aef724e034f217f03c998e80f8e22b767cb04fe29fc4ad369e"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 7296,
+     "loop_start": 3200,
+     "loop_end": 7296,
+     "bytes": 3648,
+     "codec_snr_db": 21.2,
+     "request_to_note_samples_removed": 0,
+     "sha256": "3bc2bc2acc695ac192b00afa081916571461ac33f815c4a21987e8df0da749b0",
+     "voice": 2,
+     "ref_volume": 4,
+     "algorithm": 3
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.0,
+    "quality": "clean"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 200,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 23,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 44288,
+     "bytes": 22144,
+     "codec_snr_db": 23.1,
+     "sha256": "fac34c4b2c4c3804d3c5123452b906c0f6b683293604f90736e53ed231d0cb9e"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 24000,
+     "frames": 53504,
+     "loop_start": 18272,
+     "loop_end": 53472,
+     "bytes": 26752,
+     "codec_snr_db": 18.1,
+     "request_to_note_samples_removed": 0,
+     "sha256": "1051f98708ff250563b2a1e8e9f94782844946f2782194f75f3fb3f4d99be170",
+     "voice": 2,
+     "ref_volume": 24,
+     "algorithm": 0
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 24000,
+    "seam_score": 0.00031,
+    "quality": "clean"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 201,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 53,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 60288,
+     "bytes": 30144,
+     "codec_snr_db": 31.4,
+     "sha256": "e268019ea282fe56d730b6eb26036cdd9ec04dba66d18c04a5dc95ac6085461c"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 62272,
+     "loop_start": 6784,
+     "loop_end": 62252,
+     "bytes": 31136,
+     "codec_snr_db": 29.0,
+     "request_to_note_samples_removed": 0,
+     "sha256": "68c40d0ca84992c1ade8b6bf3f442f013789205a07eae78705fa560510625be8",
+     "voice": 2,
+     "ref_volume": 0,
+     "algorithm": 3
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.00019,
+    "quality": "clean"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 202,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 15,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 40000,
+     "bytes": 20000,
+     "codec_snr_db": 26.3,
+     "sha256": "216f2a5081992cbe088940ed62203f21135616ac3c992af2626425f52e70b7c6"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 55424,
+     "loop_start": 18048,
+     "loop_end": 55380,
+     "bytes": 27712,
+     "codec_snr_db": 25.2,
+     "request_to_note_samples_removed": 0,
+     "sha256": "6161b1fd8c249b773c1639b6ccacac1ee1f528e913eecd2582a9d82d1bccabe2",
+     "voice": 2,
+     "ref_volume": 8,
+     "algorithm": 3
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 6e-05,
+    "quality": "clean"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 203,
+   "tracks": [
+    0,
+    1
+   ],
+   "single_request_frames": 38,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 52288,
+     "bytes": 26144,
+     "codec_snr_db": 21.1,
+     "sha256": "1fb61b36753cdc688eaefc554cd9981165633d157d5e446730f6e2d5af9a2a1a"
+    },
+    {
+     "track": 1,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 52288,
+     "bytes": 26144,
+     "codec_snr_db": 21.0,
+     "sha256": "3debcce7533a888fd5954f4eceb451e91460c0814226115cf6b699b28807de48"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 41792,
+     "loop_start": 24704,
+     "loop_end": 41768,
+     "bytes": 20896,
+     "codec_snr_db": 20.6,
+     "request_to_note_samples_removed": 0,
+     "sha256": "445c7a8b37fc2f032953ebd9818ed64f5abd6c1d4bd718de0373e630ca8ee84a",
+     "voice": 2,
+     "ref_volume": 6,
+     "algorithm": 2
+    },
+    {
+     "track": 1,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 41792,
+     "loop_start": 24704,
+     "loop_end": 41768,
+     "bytes": 20896,
+     "codec_snr_db": 20.5,
+     "request_to_note_samples_removed": 0,
+     "sha256": "b790cd7a273b9f91943c82d33a03ce1191f31a5b9b3617aebc6670e487637632",
+     "voice": 4,
+     "ref_volume": 6,
+     "algorithm": 2
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.01126,
+    "quality": "audible-risk"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 204,
+   "tracks": [
+    0,
+    1
+   ],
+   "single_request_frames": 44,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 55488,
+     "bytes": 27744,
+     "codec_snr_db": 26.5,
+     "sha256": "b3371b7e395899a1a95fa2a69cf147685671b1d951b8de76f23b0813556252c9"
+    },
+    {
+     "track": 1,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 55488,
+     "bytes": 27744,
+     "codec_snr_db": 27.1,
+     "sha256": "fa2fd990050de4359e769bfe098fc9b135e43b5f8cebc1d36dcade8279c22f32"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 20224,
+     "loop_start": 5760,
+     "loop_end": 20160,
+     "bytes": 10112,
+     "codec_snr_db": 25.4,
+     "request_to_note_samples_removed": 0,
+     "sha256": "1f4e95eadba000490741b86cfdb7e1606d9db47626d9d5ea5d9efcb29248a62a",
+     "voice": 2,
+     "ref_volume": 6,
+     "algorithm": 0
+    },
+    {
+     "track": 1,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 20224,
+     "loop_start": 5760,
+     "loop_end": 20160,
+     "bytes": 10112,
+     "codec_snr_db": 19.7,
+     "request_to_note_samples_removed": 0,
+     "sha256": "b8aa487f717ff2bc9dafab8c823f04171ee2909bcf53967ec57e68cefa617030",
+     "voice": 4,
+     "ref_volume": 6,
+     "algorithm": 2
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.3949,
+    "quality": "poor"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 205,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 17,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 41088,
+     "bytes": 20544,
+     "codec_snr_db": 18.8,
+     "sha256": "aaa5e78e557f2012fd404ac4e524c23466f209ce2c5e7c9d3033c15c8e3114c3"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 24000,
+     "frames": 54784,
+     "loop_start": 19552,
+     "loop_end": 54752,
+     "bytes": 27392,
+     "codec_snr_db": 18.4,
+     "request_to_note_samples_removed": 0,
+     "sha256": "212bb963f3665c78ae3fc3df77a1b81cd6b6a905cb664f59818b1c0418c01201",
+     "voice": 2,
+     "ref_volume": 5,
+     "algorithm": 1
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 24000,
+    "seam_score": 0.01554,
+    "quality": "audible-risk"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 206,
+   "tracks": [
+    6
+   ],
+   "single_request_frames": 24,
+   "stems": [
+    {
+     "track": 6,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 44800,
+     "bytes": 22400,
+     "codec_snr_db": 22.3,
+     "sha256": "1b8fd22adb4f946d3a05ac8cbe3cc37b9c822deb4cd77dca5647c7298dd69490"
+    },
+    {
+     "track": 6,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 42816,
+     "loop_start": 10880,
+     "loop_end": 42804,
+     "bytes": 21408,
+     "codec_snr_db": 18.1,
+     "request_to_note_samples_removed": 0,
+     "sha256": "402b96b6ab6a4d62c3b1e3bc72e5de54723bb23449dc6619c4353c1467aa683c",
+     "voice": 192,
+     "ref_volume": 5,
+     "algorithm": 0
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.22013,
+    "quality": "poor"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 207,
+   "tracks": [
+    6
+   ],
+   "single_request_frames": 24,
+   "stems": [
+    {
+     "track": 6,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 44800,
+     "bytes": 22400,
+     "codec_snr_db": 12.5,
+     "sha256": "f6cdb259808a189e3c149a103dc028673614f22eef10060ca95ab57781b91e69"
+    },
+    {
+     "track": 6,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 45376,
+     "loop_start": 3712,
+     "loop_end": 45340,
+     "bytes": 22688,
+     "codec_snr_db": 11.8,
+     "request_to_note_samples_removed": 0,
+     "sha256": "52637e8fa9b7e6c41c52270baf8ca5de52ee304413df9020b8049bfb34a7ae16",
+     "voice": 192,
+     "ref_volume": 0,
+     "algorithm": 0
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.4835,
+    "quality": "poor"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 208,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 120,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 21800,
+     "frames": 65408,
+     "bytes": 32704,
+     "codec_snr_db": 41.1,
+     "sha256": "ba20614263fc19760306f3479fed774618b66df59dcb9bdd6ef389f2e0f0c243"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 16320,
+     "loop_start": 11904,
+     "loop_end": 16284,
+     "bytes": 8160,
+     "codec_snr_db": 44.8,
+     "request_to_note_samples_removed": 0,
+     "sha256": "3f4d793237ef084757d07749af43e9321aabc72a7dc3183e099e7fd4a12c8bf6",
+     "voice": 2,
+     "ref_volume": 7,
+     "algorithm": 5
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.04737,
+    "quality": "audible-risk"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 209,
+   "tracks": [
+    6
+   ],
+   "single_request_frames": 17,
+   "stems": [
+    {
+     "track": 6,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 41088,
+     "bytes": 20544,
+     "codec_snr_db": 30.7,
+     "sha256": "8b680abdaf95a217c30b4dd58a48196513fc0f1fe8b3b299b46ffecfedca3936"
+    },
+    {
+     "track": 6,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 49088,
+     "loop_start": 16256,
+     "loop_end": 49060,
+     "bytes": 24544,
+     "codec_snr_db": 26.1,
+     "request_to_note_samples_removed": 0,
+     "sha256": "f24b040d0e7db15561fe7017e716eb6b218876df1b486b14a2fb811cad27bd3d",
+     "voice": 192,
+     "ref_volume": 5,
+     "algorithm": 0
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.00892,
+    "quality": "audible-risk"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 210,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 17,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 41088,
+     "bytes": 20544,
+     "codec_snr_db": 21.8,
+     "sha256": "e5a2c1659ca11c049dc1753508f26aab6493b46d3ee1eea2797d08b869fc6c73"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 17408,
+     "loop_start": 8832,
+     "loop_end": 17364,
+     "bytes": 8704,
+     "codec_snr_db": 19.3,
+     "request_to_note_samples_removed": 0,
+     "sha256": "a8d04d6e40bf7250a1def00c3519d46c206abf8168ce287a427f8397eeb8fbb5",
+     "voice": 2,
+     "ref_volume": 5,
+     "algorithm": 1
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 6e-05,
+    "quality": "clean"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 211,
+   "tracks": [
+    0,
+    1
+   ],
+   "single_request_frames": 21,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 43200,
+     "bytes": 21600,
+     "codec_snr_db": 23.4,
+     "sha256": "c1acf52964dc0295fbc620d77d400662d8241fa4e5d01e442e31d219cf4e2572"
+    },
+    {
+     "track": 1,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 43200,
+     "bytes": 21600,
+     "codec_snr_db": 21.8,
+     "sha256": "ee52ee42df9678189a31a284849fb59142e3ff79e33e7ce6d18b2cfea3be82f3"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 33280,
+     "loop_start": 24704,
+     "loop_end": 33236,
+     "bytes": 16640,
+     "codec_snr_db": 20.5,
+     "request_to_note_samples_removed": 0,
+     "sha256": "1383da87eb8f8d81f320b9eebd5cefac6f5d210e7b17efff861bb461bc908418",
+     "voice": 2,
+     "ref_volume": 16,
+     "algorithm": 0
+    },
+    {
+     "track": 1,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 33280,
+     "loop_start": 24704,
+     "loop_end": 33236,
+     "bytes": 16640,
+     "codec_snr_db": 19.9,
+     "request_to_note_samples_removed": 0,
+     "sha256": "6ef4e53d11b5d012ed0ca5a5516d4c45bc2af95d865fb5dd0b4943d6639dda26",
+     "voice": 4,
+     "ref_volume": 12,
+     "algorithm": 3
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.02858,
+    "quality": "audible-risk"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 212,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 45,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 56000,
+     "bytes": 28000,
+     "codec_snr_db": 42.7,
+     "sha256": "334d1224d4174846cb424ae1dd981019608b649243d825a99c47b1e9c9b34823"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 25088,
+     "loop_start": 20352,
+     "loop_end": 25084,
+     "bytes": 12544,
+     "codec_snr_db": 37.2,
+     "request_to_note_samples_removed": 0,
+     "sha256": "6282580435bae1ac8f62ed58d343b69fe1eea34a8a59dd56b4ec59874880a30b",
+     "voice": 2,
+     "ref_volume": 0,
+     "algorithm": 2
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.01143,
+    "quality": "audible-risk"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 213,
+   "tracks": [
+    0,
+    1
+   ],
+   "single_request_frames": 21,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 43200,
+     "bytes": 21600,
+     "codec_snr_db": 36.3,
+     "sha256": "7ebb1b399cf981cb15e05277ffcd67175e625847ed03096fc5582d218e08a1ad"
+    },
+    {
+     "track": 1,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 43200,
+     "bytes": 21600,
+     "codec_snr_db": 39.3,
+     "sha256": "7b18c44e302190a7abd6e82fc0a68561f449cea7b7da27f8878c13b6a6f55fbc"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 17664,
+     "loop_start": 9088,
+     "loop_end": 17640,
+     "bytes": 8832,
+     "codec_snr_db": 35.5,
+     "request_to_note_samples_removed": 0,
+     "sha256": "71e051a1d1540b2696c587fa7574875623948110de16268fe1bc407c5a781336",
+     "voice": 2,
+     "ref_volume": 16,
+     "algorithm": 0
+    },
+    {
+     "track": 1,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 17664,
+     "loop_start": 9088,
+     "loop_end": 17640,
+     "bytes": 8832,
+     "codec_snr_db": 33.8,
+     "request_to_note_samples_removed": 0,
+     "sha256": "0fa43c9f2bcff1011bc447810545fa4c63b8b1c31eec50e1c91d9edf09035d40",
+     "voice": 4,
+     "ref_volume": 12,
+     "algorithm": 3
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.00277,
+    "quality": "clean"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 214,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 17,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 41088,
+     "bytes": 20544,
+     "codec_snr_db": 19.2,
+     "sha256": "3f6a797e9d2183a2fd7039edf6d19e5280a591d544fc330b89f57f002db038ed"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 24000,
+     "frames": 26752,
+     "loop_start": 13920,
+     "loop_end": 26720,
+     "bytes": 13376,
+     "codec_snr_db": 17.0,
+     "request_to_note_samples_removed": 0,
+     "sha256": "e8cca439558317aa91344d0e91a538d6820bc1e271f1e3f60aad7334dafa03e4",
+     "voice": 2,
+     "ref_volume": 4,
+     "algorithm": 1
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 24000,
+    "seam_score": 0.01116,
+    "quality": "audible-risk"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 215,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 23,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 44288,
+     "bytes": 22144,
+     "codec_snr_db": 18.2,
+     "sha256": "283c853fc6795d5f1cd8c5168c84af0d4ec1c27175820336a6dbb57905bdc08d"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 26176,
+     "loop_start": 8576,
+     "loop_end": 26176,
+     "bytes": 13088,
+     "codec_snr_db": 17.4,
+     "request_to_note_samples_removed": 0,
+     "sha256": "bc80da6aa2a99c82dc1dfc3747d32744ceef81082e6e46852289329bf45b7b69",
+     "voice": 2,
+     "ref_volume": 6,
+     "algorithm": 1
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.00372,
+    "quality": "clean"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 216,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 45,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 56000,
+     "bytes": 28000,
+     "codec_snr_db": 17.5,
+     "sha256": "742c2e8feb72517f6a291bad08ecd8bc7dafeff9bc4cc28ff0cf0927c976259c"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 47168,
+     "loop_start": 23680,
+     "loop_end": 47168,
+     "bytes": 23584,
+     "codec_snr_db": 17.0,
+     "request_to_note_samples_removed": 0,
+     "sha256": "5a65c8ea6b96ee516aa12e46063c785afd2a7e0a7197958698884cf463ec7544",
+     "voice": 2,
+     "ref_volume": 5,
+     "algorithm": 2
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.00068,
+    "quality": "clean"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 217,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 23,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 44288,
+     "bytes": 22144,
+     "codec_snr_db": 34.8,
+     "sha256": "194fc769ed15264266767d80ee72f5d6e7c039ed06c0c9a1cd643b68e14aca68"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 33088,
+     "loop_start": 9600,
+     "loop_end": 33064,
+     "bytes": 16544,
+     "codec_snr_db": 37.7,
+     "request_to_note_samples_removed": 0,
+     "sha256": "c580248c736e2eefedc5159ce6c6c7a2a746f81097f01bf75d891728ad887279",
+     "voice": 2,
+     "ref_volume": 9,
+     "algorithm": 3
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.00062,
+    "quality": "clean"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 218,
+   "tracks": [
+    0
+   ],
+   "single_request_frames": 24,
+   "stems": [
+    {
+     "track": 0,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 44800,
+     "bytes": 22400,
+     "codec_snr_db": 46.8,
+     "sha256": "4fa395a14ce26033edb5942fa8464106e914141cd5f5d855df7597b057b8b316"
+    },
+    {
+     "track": 0,
+     "kind": "loop",
+     "rate": 32000,
+     "frames": 8704,
+     "loop_start": 3456,
+     "loop_end": 8672,
+     "bytes": 4352,
+     "codec_snr_db": 34.6,
+     "request_to_note_samples_removed": 0,
+     "sha256": "98242915c4eb4ed8df75ad3f4d2323e8124a2cb64281ff859476e03847eb7709",
+     "voice": 2,
+     "ref_volume": 0,
+     "algorithm": 2
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 32000,
+    "seam_score": 0.00133,
+    "quality": "clean"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 219,
+   "tracks": [
+    6
+   ],
+   "single_request_frames": 28,
+   "stems": [
+    {
+     "track": 6,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 46976,
+     "bytes": 23488,
+     "codec_snr_db": 16.7,
+     "sha256": "698ef7f41f38e803304aacdafa7a7d67bc9f1de7688df1b156b309381a04d07c"
+    },
+    {
+     "track": 6,
+     "kind": "loop",
+     "rate": 24000,
+     "frames": 65216,
+     "loop_start": 3680,
+     "loop_end": 65188,
+     "bytes": 32608,
+     "codec_snr_db": 16.6,
+     "request_to_note_samples_removed": 0,
+     "sha256": "93e8d3d034c3aa5e387624ab477bfa920e39f1ecac787ca0cabf3a9430c9499e",
+     "voice": 192,
+     "ref_volume": 0,
+     "algorithm": 0
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 24000,
+    "seam_score": 0.07352,
+    "quality": "poor"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 221,
+   "tracks": [
+    6
+   ],
+   "single_request_frames": 28,
+   "stems": [
+    {
+     "track": 6,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 46976,
+     "bytes": 23488,
+     "codec_snr_db": 16.7,
+     "sha256": "698ef7f41f38e803304aacdafa7a7d67bc9f1de7688df1b156b309381a04d07c"
+    },
+    {
+     "track": 6,
+     "kind": "loop",
+     "rate": 24000,
+     "frames": 65216,
+     "loop_start": 3680,
+     "loop_end": 65188,
+     "bytes": 32608,
+     "codec_snr_db": 16.6,
+     "request_to_note_samples_removed": 0,
+     "sha256": "93e8d3d034c3aa5e387624ab477bfa920e39f1ecac787ca0cabf3a9430c9499e",
+     "voice": 192,
+     "ref_volume": 0,
+     "algorithm": 0
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 24000,
+    "seam_score": 0.07352,
+    "quality": "poor"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 222,
+   "tracks": [
+    6
+   ],
+   "single_request_frames": 28,
+   "stems": [
+    {
+     "track": 6,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 46976,
+     "bytes": 23488,
+     "codec_snr_db": 16.7,
+     "sha256": "698ef7f41f38e803304aacdafa7a7d67bc9f1de7688df1b156b309381a04d07c"
+    },
+    {
+     "track": 6,
+     "kind": "loop",
+     "rate": 24000,
+     "frames": 65216,
+     "loop_start": 3680,
+     "loop_end": 65188,
+     "bytes": 32608,
+     "codec_snr_db": 16.6,
+     "request_to_note_samples_removed": 0,
+     "sha256": "93e8d3d034c3aa5e387624ab477bfa920e39f1ecac787ca0cabf3a9430c9499e",
+     "voice": 192,
+     "ref_volume": 0,
+     "algorithm": 0
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 24000,
+    "seam_score": 0.07352,
+    "quality": "poor"
+   },
+   "status": "rendered"
+  },
+  {
+   "id": 223,
+   "tracks": [
+    6
+   ],
+   "single_request_frames": 28,
+   "stems": [
+    {
+     "track": 6,
+     "kind": "oneshot",
+     "rate": 32000,
+     "frames": 46976,
+     "bytes": 23488,
+     "codec_snr_db": 16.7,
+     "sha256": "698ef7f41f38e803304aacdafa7a7d67bc9f1de7688df1b156b309381a04d07c"
+    },
+    {
+     "track": 6,
+     "kind": "loop",
+     "rate": 24000,
+     "frames": 65216,
+     "loop_start": 3680,
+     "loop_end": 65188,
+     "bytes": 32608,
+     "codec_snr_db": 16.6,
+     "request_to_note_samples_removed": 0,
+     "sha256": "93e8d3d034c3aa5e387624ab477bfa920e39f1ecac787ca0cabf3a9430c9499e",
+     "voice": 192,
+     "ref_volume": 0,
+     "algorithm": 0
+    }
+   ],
+   "sustained_by_refresh": true,
+   "loop": {
+    "rate": 24000,
+    "seam_score": 0.07352,
+    "quality": "poor"
+   },
+   "status": "rendered"
+  }
+ ]
+}

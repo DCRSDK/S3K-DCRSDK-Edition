@@ -1,0 +1,8 @@
+{
+ "source": "Sonic Origins 3K_Tornado/Tornado.gif, animation 'Tornado' in Tornado.bin (the body without the pilot)",
+ "pivot": [
+  -60,
+  -32
+ ],
+ "note": "Lines up pixel for pixel with the Mega Drive intro plane, frame 0 of Map_AIZIntroPlane, at the same origin."
+}

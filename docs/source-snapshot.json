@@ -1,0 +1,1645 @@
+{
+  "source": "s3k-c-dropdash",
+  "files": [
+    {
+      "path": "src/aiz.c",
+      "sha256": "42aac077f8e7549eec668b778af1010de746f820ae0024ef5505a1b85f976894"
+    },
+    {
+      "path": "src/aiz2.c",
+      "sha256": "f4843779f7b032fa2122e7f3a902596d73c6148238069ddf28cdaa1dc6ee5eaf"
+    },
+    {
+      "path": "src/animal.c",
+      "sha256": "9399412b525300654ac233eac9d6ccc133fa775a0381edc2c2f6c5a46bb3345e"
+    },
+    {
+      "path": "src/animation.c",
+      "sha256": "2a0c17c0ea39ea6a0abf3bb442f2e861b2876d5bb26ce99a55261f53d29a9de6"
+    },
+    {
+      "path": "src/art_scaling.c",
+      "sha256": "e5fd0e84ff5d81f697becab636dca69717a395b26ad13600bd1a54b23ec6a8b5"
+    },
+    {
+      "path": "src/assets.c",
+      "sha256": "3cc148018cf3d076955d5b5d2cb4909219b6fe574e88fb383e93d61f0a694afb"
+    },
+    {
+      "path": "src/asset_table.c",
+      "sha256": "3e86d9bbda970218bf3c2e7b2506401b0468260ef4626a395111a95235e7fce0"
+    },
+    {
+      "path": "src/attracted_ring.c",
+      "sha256": "929cd852002c4931b3267ceaa3d97a6a0c53e1f546aae85040609edf05ca5f13"
+    },
+    {
+      "path": "src/audio_mix.c",
+      "sha256": "68cd979e908587d3e1f198f9338c9ff497b9e05d64e1a6a52db7bc7562e7a004"
+    },
+    {
+      "path": "src/bonus_g.c",
+      "sha256": "aaee259dba7c18ed3541c6c416b4a3dc9ccd1cc9908678f1110e367ba19f1447"
+    },
+    {
+      "path": "src/bonus_pachinko.c",
+      "sha256": "94c10d0e2ec3c668ab56120e500f83b1c73c5145d1db603568edae5d84c837eb"
+    },
+    {
+      "path": "src/bonus_s.c",
+      "sha256": "08ba0cd2b06d8b367cc5514d44355d7fc7a5d5237acefb5fb93aeb524ab4e4b1"
+    },
+    {
+      "path": "src/bouncing_ring.c",
+      "sha256": "d8b6019efa7412da2ec4f7968fde395054d14ed8639522a7855bf32c0fe86396"
+    },
+    {
+      "path": "src/camera.c",
+      "sha256": "d218e99775ec9486a13ae70ab0e7a129f7ab20631ea6abf00552668b94838155"
+    },
+    {
+      "path": "src/cnz.c",
+      "sha256": "121a0a57032ff864bb846aa7ed67f6838ba936e9089b82b09d9dbb383fbe196c"
+    },
+    {
+      "path": "src/collision_list.c",
+      "sha256": "3697a3085e1216959242450a6376c70dd9f367db3332736f06eecb1fe2cf0dca"
+    },
+    {
+      "path": "src/competition.c",
+      "sha256": "8995d82952a7f7b4bf327a8ebc41c27923c87266250e430e7b3365dc4e4045df"
+    },
+    {
+      "path": "src/competition_bpz.c",
+      "sha256": "729f28e5628ecbbe4d08797021fe16addcd762846ba7dca14c21f76c4393ee6f"
+    },
+    {
+      "path": "src/competition_cgz.c",
+      "sha256": "248b266a6390206473699d1056163465a9fd6cdf820a95d52b1868c57b202eff"
+    },
+    {
+      "path": "src/competition_clock.c",
+      "sha256": "380df4b0b2cc12d5f309859efb5d3912773ca303b901eaed6b43d766cedcfe82"
+    },
+    {
+      "path": "src/competition_dpz.c",
+      "sha256": "8c6a21e5abac79b6eecff8bf22c8b7c040be880be2dc5a6d8a24fdc7b0042a36"
+    },
+    {
+      "path": "src/competition_emz.c",
+      "sha256": "e503a67a6b1bbcd6a5bf8e79a4e788131bb0bfd85a9d8f77f3dec2f6a5ce7324"
+    },
+    {
+      "path": "src/competition_items.c",
+      "sha256": "695598940367c16bc82bddd96ababcc80002ea6069ed88fdfde2126ed5cc2998"
+    },
+    {
+      "path": "src/competition_menu.c",
+      "sha256": "b44ed5c1f41ed9a5d8dee5cc10474756acdb5675e8b932b0fa4a28c905fd5fe9"
+    },
+    {
+      "path": "src/competition_neon.c",
+      "sha256": "73a244f61a73493a9b6750953f17c147704cefe8a5d28ed180476560e82fe9ff"
+    },
+    {
+      "path": "src/competition_players.c",
+      "sha256": "d4eb6a086befefda97fbf2d57f65ee19b922245311a249ef51083842b935cf6c"
+    },
+    {
+      "path": "src/competition_race.c",
+      "sha256": "090eb1533ab908052485d2944e5e1af1e75b8632b1e0c8f7dc3b19d35beaffc7"
+    },
+    {
+      "path": "src/competition_results.c",
+      "sha256": "6db28d6e8121abd2bb110717925f2ec68f63cdc3f43e844687465ec4287bfab0"
+    },
+    {
+      "path": "src/competition_springs.c",
+      "sha256": "5e2dd732df5692724380b849926f481f807f43bb22f0efb758abaa92e202e781"
+    },
+    {
+      "path": "src/competition_stages.c",
+      "sha256": "3c3eaea987dae341a652376f64357b00a747ecedb1dce6c70628dce801a77d42"
+    },
+    {
+      "path": "src/continue_screen.c",
+      "sha256": "04a719623bd63b8cb7656292d8b7827252713d8091241dd15b3646b920d41b2d"
+    },
+    {
+      "path": "src/core.c",
+      "sha256": "83d2499604f9fb2452cbe68e61d8ee84b976f6655b569a7550073a66783b4c7e"
+    },
+    {
+      "path": "src/ddz_za_objects.c",
+      "sha256": "9c2d17d8c3f193614174fbcd00bf1f695aa088c38e60c02cb284de459523b429"
+    },
+    {
+      "path": "src/ddz_za_zone.c",
+      "sha256": "41169d2e07720a76ad54ac162cfdcf9d05f2d84766163466c94d6a4f56b8305f"
+    },
+    {
+      "path": "src/ddz_zb_boss.c",
+      "sha256": "af5655acdc483ac22c2ea974af164c21a9a8fc0632b863800ed6f3da24d04bc6"
+    },
+    {
+      "path": "src/debug_mode.c",
+      "sha256": "8eb533dffdb05cfbf08eded23c719442d0daf6cdd942809f3b39a4d07ae3923f"
+    },
+    {
+      "path": "src/dez3_zone.c",
+      "sha256": "9cf6535d493b32d6f6fe012c40a07f5ab25a7271abeb813c4a8440dcc773fef0"
+    },
+    {
+      "path": "src/dez_da_objects.c",
+      "sha256": "a3e1b5918504e56c03e2e1fe01b0e02b5309f42ea2d2fe92dd8823689ce568ce"
+    },
+    {
+      "path": "src/dez_da_zone.c",
+      "sha256": "ca5bc35fdc048f6ae7ab3cd3f7a41e3ecbbee04c11ecac703ca8dea3c2c13d42"
+    },
+    {
+      "path": "src/dez_db_objects.c",
+      "sha256": "0e541f658d081543ba042c3d6b8faa5cbe3d3a2552416539d7283fb9c5f4a31f"
+    },
+    {
+      "path": "src/dez_dc_gravity.c",
+      "sha256": "c8e3a161c382e12782b17e12479c8e0000e0403784ea0ee89c7e20777bea1a5e"
+    },
+    {
+      "path": "src/dez_dd_call.c",
+      "sha256": "dad089dc6e9a45f3a0f82eb9c1e7547d7898dee7679def4d524f102b6c17c243"
+    },
+    {
+      "path": "src/dez_dd_endboss.c",
+      "sha256": "bc10851d5965f709a18d4f212629022edc27958b5de577121ab8ba5d74089813"
+    },
+    {
+      "path": "src/dez_dd_final.c",
+      "sha256": "63c5e1fd6237c78b7f34f5edefca0ec8c3618b65ccb9b81f4920d2b886833962"
+    },
+    {
+      "path": "src/dez_dd_miniboss.c",
+      "sha256": "743d20740a362e584b41b6ee6d437abfd771f4f4c7b353a941afc7f88ebf10a6"
+    },
+    {
+      "path": "src/dma.c",
+      "sha256": "77302a0174dd304bd04244fd80df9ee3773a2055cc4d7e9a56b4155124ba9c77"
+    },
+    {
+      "path": "src/dropdash.c",
+      "sha256": "bb38294a993bf8572bbf082f7d0c5db10b3378d1f3f8502b89c39f68ae728b57"
+    },
+    {
+      "path": "src/edition_menu.c",
+      "sha256": "6db0cedffc110ffbd143c990c8fe95a91adafc079ec47b69a00b3ebbf76fabf2"
+    },
+    {
+      "path": "src/eggrobo.c",
+      "sha256": "aa9690cc70ac4185cbe220f87c9015aa12f71b34cdcd5def84778bf13495a212"
+    },
+    {
+      "path": "src/eggrobo_assets.c",
+      "sha256": "61efdbe91e5003f2328b31173a80a2a65f8afc2375a3536345536534bd1eaa2a"
+    },
+    {
+      "path": "src/ending_ea_zone.c",
+      "sha256": "b64961c027f10cc58f7c68e5fadf6f1c1f2aff44eeae634b0da349ebc2b8d216"
+    },
+    {
+      "path": "src/ending_eb_objects.c",
+      "sha256": "e88d86795460ff4f46020fd09edb60ee8b98ed0dd251c76e015bce6fc7c95203"
+    },
+    {
+      "path": "src/ending_ec_objects.c",
+      "sha256": "134f56324c3d557c04f3edb3726ac153af97b963d1b10a5fe7d3f174fe2bd12c"
+    },
+    {
+      "path": "src/ending_ed_objects.c",
+      "sha256": "a7850dddcc127a29073cf589d9d3594a4029d6de2f548135874562409c97b4ac"
+    },
+    {
+      "path": "src/ending_ee_objects.c",
+      "sha256": "912b1fdaeec8acf3a7a0e4a3c8ddd33c48be998af2be57a86b33a7cf09803955"
+    },
+    {
+      "path": "src/enigma.c",
+      "sha256": "c5340edd234bd9c6652df212bfc08ba28d3426e8186d025f688a9e13a071a7a1"
+    },
+    {
+      "path": "src/explosion.c",
+      "sha256": "346272de3e2449d7cfadfe1227b90df7039c89f048a5ff55a3c5d5f2e2f7efb1"
+    },
+    {
+      "path": "src/fbz_fa_objects.c",
+      "sha256": "8f83677395204888dd61b0af1aa009a6fc0e879f1f8acb68650dd7e05b4fd0cc"
+    },
+    {
+      "path": "src/fbz_fa_zone.c",
+      "sha256": "d16eea0731aa0bdae7df3694537f757b43a0b5e1bbbbae6c92a2a4332155f722"
+    },
+    {
+      "path": "src/fbz_fb_objects.c",
+      "sha256": "23c9324fad44d867e5e7c83a860bc9121eaf13eba74a230f3882c50929c3059d"
+    },
+    {
+      "path": "src/fbz_fc_badniks.c",
+      "sha256": "914fe165cd652500baeb9da72e87d380b42c0ac28c535bcf451876d16f6c5db7"
+    },
+    {
+      "path": "src/fbz_fc_objects.c",
+      "sha256": "63138e207771fad3c85b1fd986926a118dbbed821f6bdce9d7cbbec3ddacc1d6"
+    },
+    {
+      "path": "src/fbz_fd_boss.c",
+      "sha256": "4138f64c6f509f3243d6229f3f218bc60d2a1527524f96238f9e35ea85e2961f"
+    },
+    {
+      "path": "src/frame.c",
+      "sha256": "71e1b0da75b2cfe6d9ce0f1f1b3bce499e1a672c5c86f7e053cac7a5bd007264"
+    },
+    {
+      "path": "src/game.c",
+      "sha256": "bb831570260010757c253087b173ecacc1b409127c76c24e358ab46b5511bfdb"
+    },
+    {
+      "path": "src/hcz.c",
+      "sha256": "a27a9a5de0b9b821c195b4aec09b7ec637d8490236a38e5b53ee946739972dbf"
+    },
+    {
+      "path": "src/host_audio.c",
+      "sha256": "260af5b494bab4e3eb534168ca73f0292e57c5174ce74d378b11db50e172d6af"
+    },
+    {
+      "path": "src/host_io.c",
+      "sha256": "b7dd84642f014daa982f679b05850b10cc8fbe1c926a2b161e5eb8651d542de5"
+    },
+    {
+      "path": "src/hud.c",
+      "sha256": "192e8bbf466cd2f2910359ce83e6573f30591374d1f1d1b05ddb76c189122b07"
+    },
+    {
+      "path": "src/icz.c",
+      "sha256": "c12776d51e4537a584271eb2354597d5378a21d629254515d7c38c409e8b60da"
+    },
+    {
+      "path": "src/icz2.c",
+      "sha256": "6b2ba5357168c31f69ac82ec13c3e42c8ea23e8d07168d36e7ac0716c88ac83d"
+    },
+    {
+      "path": "src/intro_objects.c",
+      "sha256": "766b39e43d613c2812da8d94f8a5245bc3a3b174db9f373b907d5a374fdfc0a8"
+    },
+    {
+      "path": "src/knux_integration.c",
+      "sha256": "e2ee0926088dc5191ab58b9aa8006afd1986864bc49cb8c5b4402b62afdebe2b"
+    },
+    {
+      "path": "src/knux_k1.c",
+      "sha256": "02506705cf96ccc0403cfeb75f87cb8753b0ac965604c7b0952ad4a7e5c477d9"
+    },
+    {
+      "path": "src/knux_k3.c",
+      "sha256": "82679d8cf344945be797bde7655f8a47c5f96304ee9ec5543af997f347f5d123"
+    },
+    {
+      "path": "src/knux_zb_teleporter.c",
+      "sha256": "d08a94e56b49ec79a9b19465b4f6d7acdb5ff4ab122dbe1a35301edcdd11c2a0"
+    },
+    {
+      "path": "src/knux_zc_hyper.c",
+      "sha256": "cc2602c85efb4b0a349daf9a4fcd907e9198d4b9a49ec60c592c53e8b77ec613"
+    },
+    {
+      "path": "src/kosinski.c",
+      "sha256": "16f736120b4ad4657ca9626e7021d496f5096bee43bf4bee34e8f522d0fcf84c"
+    },
+    {
+      "path": "src/kosinski_moduled.c",
+      "sha256": "b10ce1dd4c9842afe51be5826995bb5bfe25c040bceb34c50ecdf62d0f7441da"
+    },
+    {
+      "path": "src/kosinski_queue.c",
+      "sha256": "cdfa5ac7e78fde04d6bfbdcf25cd0d873fb715c487b1edaae956589bd7e8f492"
+    },
+    {
+      "path": "src/lbz.c",
+      "sha256": "cb2a02bc3df044908af96b5a2720a4ac3a57b9042076eb7bae84222d0dd1e5b6"
+    },
+    {
+      "path": "src/lbz2_animation.c",
+      "sha256": "aa92c95b85e724e1010ec93a275b7aae3612f0f7d6a24300b4126a84567b1ce0"
+    },
+    {
+      "path": "src/lbz2_death_egg.c",
+      "sha256": "b82430bff26e25bb5884045d65e76b301e43cab3a73904738db5c691de10ff03"
+    },
+    {
+      "path": "src/lbz2_deformation.c",
+      "sha256": "83b22d4a81bb9d0678f2abf623de2ef6c21052cc690eefd22b7f0a78512f26ef"
+    },
+    {
+      "path": "src/level.c",
+      "sha256": "4dde5983c33522073e56f40ea18e51f6d69b673dae1555981dc252c274ac1d3d"
+    },
+    {
+      "path": "src/level_run.c",
+      "sha256": "afbc70f3203be41f59aa62da09b8ba4ee5401947378e5d2b3ebab300253e22cd"
+    },
+    {
+      "path": "src/level_select.c",
+      "sha256": "4f1bf0c89da4a693ba9d702e41992669b38ebbfc3d906fb10beb72839039f161"
+    },
+    {
+      "path": "src/lrz.c",
+      "sha256": "7a6191def4a741b79c97f8d56e58c0dfa92a758c59a395b9ea065a667bbab1b4"
+    },
+    {
+      "path": "src/lrz1_background.c",
+      "sha256": "5c4eb3d1415891981a00842d6d5e51b436db0d61acec89f0a1a185719131129a"
+    },
+    {
+      "path": "src/lrz2.c",
+      "sha256": "0c611e150783ce7ecc980ac7157521725e254c60364dc2eee7d6b27db4f815b2"
+    },
+    {
+      "path": "src/lrz3.c",
+      "sha256": "973efa321dda7fca8f50a2d3bd848df8abc6e70b6ff3eadbe0af7ba465747306"
+    },
+    {
+      "path": "src/lrz3_background.c",
+      "sha256": "1da6e00acc646bf1e1285d88a67664997fc861c789aac1813219f427ff2f5bdd"
+    },
+    {
+      "path": "src/lrz3_boss.c",
+      "sha256": "67a1d1a0e155884ad28f9110f1912e98ac74d252139a11f162623483e04dc074"
+    },
+    {
+      "path": "src/lrz3_boss_parts.c",
+      "sha256": "32fd8f376d96315d1b12bedb653e5f87e2d28d1d14bf2d8ff3596a7b602945fe"
+    },
+    {
+      "path": "src/lrz3_intro.c",
+      "sha256": "a2a7fcb0f0c16e9fc5bef5b5f8e0403d0b327cdd223f795ed74b9ff5a0b2e249"
+    },
+    {
+      "path": "src/lrz3_intro_parts.c",
+      "sha256": "7cdb936b517d7f55ae0e022e6ea05754df1f239c11aa1cc09dd8b1d979c035c7"
+    },
+    {
+      "path": "src/lrz3_lava.c",
+      "sha256": "7578a57554bfc355ff8322f593d1e307f6879d9056718713971bde95f220e761"
+    },
+    {
+      "path": "src/lrz3_platform.c",
+      "sha256": "27d2ef5019dd30adef4329055435164f27dfc08736fefd0a3c0c69a9e09f52f9"
+    },
+    {
+      "path": "src/lrz_bridge.c",
+      "sha256": "2eb5fa65730048bdf3391aae13b73bacb924789578e0e59349a4bf52b4b7c2bb"
+    },
+    {
+      "path": "src/lrz_chain.c",
+      "sha256": "caa91bc5d05f986a1990d60e3666d164d8ab290c4c2cecd26d7015a975d21aca"
+    },
+    {
+      "path": "src/lrz_crusher.c",
+      "sha256": "7df2b1be953f8a087d27a4b1ed4d351cddea646fea3b041da2b2dac6006d13aa"
+    },
+    {
+      "path": "src/lrz_cutscene.c",
+      "sha256": "07fd9d8443f9686bc446c4185f2d61bd58d8b4d0447d6980fc8a887ca9cc0274"
+    },
+    {
+      "path": "src/lrz_elevator.c",
+      "sha256": "6b2ce9dfb52d9b07ba54f5734b9107fa234705d2d26ed7df83977e80f4fd07b7"
+    },
+    {
+      "path": "src/lrz_fireworm.c",
+      "sha256": "edb670cb2cef7241064a1fbd6536a389a228742555b148196d4d196182079d28"
+    },
+    {
+      "path": "src/lrz_flame.c",
+      "sha256": "718180e203ce408f5191b1768922964360e860f64bba89ce540e92069d12a1cd"
+    },
+    {
+      "path": "src/lrz_iwamodoki.c",
+      "sha256": "da908676c638404de4c586054b47c5ee5b9c612e27e097ac2243a7d70414b0c8"
+    },
+    {
+      "path": "src/lrz_launcher.c",
+      "sha256": "84f7c81ffc2755975de82647a377a081f78d6c2faed71f4aeecf1cf80d076815"
+    },
+    {
+      "path": "src/lrz_lava_objects.c",
+      "sha256": "498968add520504d7d0f904b9ea472fc4b3841dcf9be51574b00f4312cf922be"
+    },
+    {
+      "path": "src/lrz_miniboss.c",
+      "sha256": "533cfa9d0cb9e258511fa5a9ac3d20c68f50af3eaa33ef288c1a0c8c633ac61d"
+    },
+    {
+      "path": "src/lrz_miniboss_parts.c",
+      "sha256": "b60e40201e78ffea7414735baa99925b89b402146d2cfee4c8f5c1371eade976"
+    },
+    {
+      "path": "src/lrz_orbit.c",
+      "sha256": "4ba6335bdf027f4db67579728e895abf1f2bba0a3996be4bba30a8215e5fcc49"
+    },
+    {
+      "path": "src/lrz_paths.c",
+      "sha256": "065d16a355f3adcabd3f1b27c3518b6ee9a35af244aed649d0b55001dbfe7488"
+    },
+    {
+      "path": "src/lrz_platform.c",
+      "sha256": "650916edc3525765f83044c888a42d8ab1e58e6b534477fa61e862e08ed1af29"
+    },
+    {
+      "path": "src/lrz_spike_ball.c",
+      "sha256": "8adb33da127c4647f284d6bf09113423cc4ff748756979d0fd4025b5ec2e7510"
+    },
+    {
+      "path": "src/lrz_swing_ball.c",
+      "sha256": "5a38be2609ebc3b49816cdaa7972976367b6535970ede593066100bf135dea26"
+    },
+    {
+      "path": "src/lrz_switches.c",
+      "sha256": "5e636a30c2b8fde171d245722347aa50811fd4a4cae93b3ed9650a9051b5c5e7"
+    },
+    {
+      "path": "src/lrz_toxomister.c",
+      "sha256": "3e3ec03d2a5da6ccb9e7c3b43115869ddd62c6afb42800108bb278d02f574606"
+    },
+    {
+      "path": "src/lrz_turbine.c",
+      "sha256": "28aa87bc1d7ac6217b061042600cfc5227b6da1f244d3de4b1e55c64d070a219"
+    },
+    {
+      "path": "src/main.c",
+      "sha256": "cf018567d6f32279c59a41ded4d78c9763b408c279c3a240aa6396b2f5e2bcac"
+    },
+    {
+      "path": "src/math.c",
+      "sha256": "3a0efc360703a2e1eaf3e344ce7b2f143e8aca7703ba643e1561980b52f6a281"
+    },
+    {
+      "path": "src/mgz.c",
+      "sha256": "6aa520c06e6d8489653c623bc14365d1a5e70cf8ecb8ba3e429c9aa78e15cbda"
+    },
+    {
+      "path": "src/mhz_ma_anim.c",
+      "sha256": "f4a153842a8f63b99a67e100b43f704abbfe9b23b0e388fcc5b6a7fbe5c4a8fc"
+    },
+    {
+      "path": "src/mhz_ma_cutscene.c",
+      "sha256": "aa7abebaaefa33dd9c9b3f0d376cecf6e01ef43fb9dae2e565175fb00beec795"
+    },
+    {
+      "path": "src/mhz_ma_objects.c",
+      "sha256": "0e8ed839641cc60352e8dd23352affe70df94ab6eb7835d5b27e00904a859668"
+    },
+    {
+      "path": "src/mhz_ma_zone.c",
+      "sha256": "bdc418329898fb4d040bc400ad46752ec32ce1ac211574e6f73efec7fca6caf3"
+    },
+    {
+      "path": "src/mhz_mb_objects.c",
+      "sha256": "bb5eec320a2e930f74e31be8202518c0ec3b0635be2258ccc6f6dbef42453b2e"
+    },
+    {
+      "path": "src/mhz_mc_badniks.c",
+      "sha256": "754922577174db0984cd58f61d686d7051670e58419aa1aa9680c4da8b8a6e12"
+    },
+    {
+      "path": "src/mhz_md_boss.c",
+      "sha256": "576de50fda8678b01a88bd4124d85eb53ce3338fea6d1f93a538a1988ccd43d2"
+    },
+    {
+      "path": "src/mhz_me_hpz_obj.c",
+      "sha256": "99436f6dd6c6d30b1f593ebf759b148fe4999d4d78b26eadb2a728ed6068ec08"
+    },
+    {
+      "path": "src/mhz_me_zone.c",
+      "sha256": "4ed64b924dc117b2f3ad5d308b81453c1d19d6991f7d2eace3f8329040ebf906"
+    },
+    {
+      "path": "src/mhz_mn_cutscene.c",
+      "sha256": "5a12546ce7bedaca50bcba9c0f1006b446efdfba9eef35335b56ad7309652a4d"
+    },
+    {
+      "path": "src/mhz_mo_skintro.c",
+      "sha256": "3fe40a9cbc4de948f4a63d31bd3e8b064fa2822f7857281b27d18751dfb7d49d"
+    },
+    {
+      "path": "src/nemesis.c",
+      "sha256": "d55fdc5c91ba4517992d742c0d0a07a7cd4c9bdcde430a00f5fd8553b026c031"
+    },
+    {
+      "path": "src/nemesis_queue.c",
+      "sha256": "3412df9f5a6ae419cfbafe85298230b3da146a56a329514eb3007bd97f83c3a0"
+    },
+    {
+      "path": "src/object.c",
+      "sha256": "42c7061f2c31e25a8d951b38538cbea2fd029352298124bb604109012edc439e"
+    },
+    {
+      "path": "src/objects_aiz.c",
+      "sha256": "58e61ff45603f9e5f517680a3db0f2ac85942ac0e7dcc46e8b28c907ae4b5f15"
+    },
+    {
+      "path": "src/objects_aiz2boss.c",
+      "sha256": "4dce2a19780d6f73a7fca033c6cb44f3325c6cf6f9acb353fb546f1be162ae9b"
+    },
+    {
+      "path": "src/objects_aiz2objs.c",
+      "sha256": "c7e792c57e3c25eb5cc5e32a1bf8ae14d77474ed9344534d2456859c55365707"
+    },
+    {
+      "path": "src/objects_aiz2ship.c",
+      "sha256": "9bbae97886b2d6b83f9b1a04bf9e219acd7a26add7b9bdd192b0f5438693a5b0"
+    },
+    {
+      "path": "src/objects_aizsets.c",
+      "sha256": "eb39c3f492548793ac178051676b405e020068901a06dff9cb53a3332a577b90"
+    },
+    {
+      "path": "src/objects_aiz_miniboss.c",
+      "sha256": "8721158509cc2559f7da0492b58756477422fa2e9f07e02a90432910de818203"
+    },
+    {
+      "path": "src/objects_automatic_tunnel.c",
+      "sha256": "f099bd7b06f6725c8bfd6f17498fbb8956754ba11ac02bea41887f0ab1a8628d"
+    },
+    {
+      "path": "src/objects_auto_tunnel.c",
+      "sha256": "e2e6a49326e3d8d09235ad02794323e01487239f11eeff0a546f88c71b988fd3"
+    },
+    {
+      "path": "src/objects_badniks.c",
+      "sha256": "56f768b1e095cc37a439d87f9aa611b0bf56424de3dbc4bb0d53a177d9efbaa2"
+    },
+    {
+      "path": "src/objects_cnz_miniboss.c",
+      "sha256": "daa2d3c199e8f25dc6eb0e7f51ce6a44a1a8950482ffdd385d403a7724aa0b12"
+    },
+    {
+      "path": "src/objects_common.c",
+      "sha256": "5700779922700a4ee305257eb334db96a1778841d862a7c0be630532dad99a85"
+    },
+    {
+      "path": "src/objects_endsign.c",
+      "sha256": "875d4ee83f43b2a445538973031fad983511c54186e74ff0f4f49aac04e9b5e7"
+    },
+    {
+      "path": "src/objects_framework.c",
+      "sha256": "6de6a5669664fdb6002c582f6bfe037cb740f0269c09b8daaad3949a807fa774"
+    },
+    {
+      "path": "src/objects_hcz_badniks.c",
+      "sha256": "4ddaa64163435a95c21d0c1f4dfe1af6a2791e4165e2da8584ca98916607da1b"
+    },
+    {
+      "path": "src/objects_hcz_boss.c",
+      "sha256": "4626e561c6a154b1f1b57fdaf0ef81edf121d2354b6f1aa2e29a5cf222d07695"
+    },
+    {
+      "path": "src/objects_hcz_misc.c",
+      "sha256": "b202c1c9e2bf99413c3ca1f1f5a43011d1952d1173ec53acae2291d14d3647ff"
+    },
+    {
+      "path": "src/objects_hcz_zone.c",
+      "sha256": "6005dac4a335b9a738c4a2a7690ef2dba2ef4985f5ccda7626c788f2fed58351"
+    },
+    {
+      "path": "src/objects_icz_cave_hazards.c",
+      "sha256": "1b0e062da4234a30c0bdea22208c07d9acd2a34913326b03e6d64c3bb4fff64f"
+    },
+    {
+      "path": "src/objects_icz_column.c",
+      "sha256": "4109c272740dfdacee1f27cb6ebd1707acb32dbd67e8389d6cf6cb0c11e054aa"
+    },
+    {
+      "path": "src/objects_icz_endboss.c",
+      "sha256": "865775ad1bb867485239664f413038b49a6c6e47a6476bf715a7babc619da424"
+    },
+    {
+      "path": "src/objects_icz_freezer.c",
+      "sha256": "d426de9e3b3ebfe6d29a3e4bc6d7fa3afe54c94eaab24581e0361f93b0f55a59"
+    },
+    {
+      "path": "src/objects_icz_harmful_ice.c",
+      "sha256": "8ff9c9c1c04130dd2831eeff7bea6bae99ee401fedd59f0fe4d4671a226244dc"
+    },
+    {
+      "path": "src/objects_icz_ice_cube.c",
+      "sha256": "8cde9f1c8544bbca01be3aee4345ba8324fc18a99c3ee102c070b32b77a351e7"
+    },
+    {
+      "path": "src/objects_icz_intro.c",
+      "sha256": "72649da1ef4e74e14d614e4d85dfab4ba2c3c4eda54ccbe22614e5110456f933"
+    },
+    {
+      "path": "src/objects_icz_miniboss.c",
+      "sha256": "67b32b3dbc90276734cde7f68bb36f1855133c989ede29796efebf78321f49b7"
+    },
+    {
+      "path": "src/objects_icz_path_platform.c",
+      "sha256": "56634669ec0e3a3a414cf5c878b67a4088158245850ad6db8ba1c237c2c0be2e"
+    },
+    {
+      "path": "src/objects_icz_penguinator.c",
+      "sha256": "cd3d423e63c1e8f756144c59cc9456a8f4960b1fb7d8c1d694b5df59388adbc6"
+    },
+    {
+      "path": "src/objects_icz_rider.c",
+      "sha256": "6f7c7050f4dec206710d36ebcb32bd36f9c821ff7f416233b5c7a9cc25531dcc"
+    },
+    {
+      "path": "src/objects_icz_segment.c",
+      "sha256": "b14b822d00a37d6f60ac669eca90f83e6963cfe1b271804f43fd3717ed97836a"
+    },
+    {
+      "path": "src/objects_icz_snowpile.c",
+      "sha256": "a97741407bfbfadc2d920a55c12abaa186d82b3bd9ef95d5fbc674ab9f042e0e"
+    },
+    {
+      "path": "src/objects_icz_snow_objects.c",
+      "sha256": "fa582988f836e14a073b302578421aef33bdb7f44f0075db58741df789d297f3"
+    },
+    {
+      "path": "src/objects_icz_star_pointer.c",
+      "sha256": "1ef1c9a1923b700e4c519fe52c033831379e81bf32577b784aea51731a0dc102"
+    },
+    {
+      "path": "src/objects_icz_swing.c",
+      "sha256": "1c8a504ccd78970e180a573ed8f39824b5b125673052f2c75152f9a27b2390f2"
+    },
+    {
+      "path": "src/objects_icz_tension_platform.c",
+      "sha256": "f57ec98a9f19646e743e4ff7702209224d8f8f755be1935c33dd913fe137e8e5"
+    },
+    {
+      "path": "src/objects_icz_wall.c",
+      "sha256": "d443da1b789b9323e3faa660b7ff0abd1c3d1bb4b796774e6500da6e4a4f4ed8"
+    },
+    {
+      "path": "src/objects_lbz1_box_pieces.c",
+      "sha256": "7bd296c259ed8b65468bbd905bac3d66043d7b901280ef5558691dbbae9b3fb5"
+    },
+    {
+      "path": "src/objects_lbz1_robotnik.c",
+      "sha256": "9526c996d8561f85196cb391ca6e90f642f98a59caa89078c8c5507efbaa078e"
+    },
+    {
+      "path": "src/objects_lbz1_route_box.c",
+      "sha256": "0d8c7d5a33ac9c494a2ab418b8c04e70bb048ffb0cb4a1fab86c0235aa32185a"
+    },
+    {
+      "path": "src/objects_lbz2_knuckles.c",
+      "sha256": "5b56a00b07c3d70decfd78b68e90400f136c4bee589fa302bc9dfe11e407511a"
+    },
+    {
+      "path": "src/objects_lbz2_robotnik_ship.c",
+      "sha256": "d236107447255cac4613bba6d68670e8fa8870ebda38b336ba66656aa231786a"
+    },
+    {
+      "path": "src/objects_lbz_boss_common.c",
+      "sha256": "df1cd5902fc7265f932b1025d70ddf3d8b88a17edef60f57ee81ff73f895b9c2"
+    },
+    {
+      "path": "src/objects_lbz_cannon_boss.c",
+      "sha256": "c5c2770cad36b63886c033e972fb5a1583a6b84b1cf213319f65d7a73a46cf7c"
+    },
+    {
+      "path": "src/objects_lbz_cannon_parts.c",
+      "sha256": "808b32782aab168460432b1298c93f5e5ef7c73150c61492dfa8b4b9b62ba333"
+    },
+    {
+      "path": "src/objects_lbz_cannon_projectile.c",
+      "sha256": "588aa61dbb87b2b0663558f64a3907413db9cd60ed0dd942ee7ebfb2e1b7d3b6"
+    },
+    {
+      "path": "src/objects_lbz_corkey.c",
+      "sha256": "65736be69240e542d627b08d83a5e882d57b10b14a25c6708692bede867d66b5"
+    },
+    {
+      "path": "src/objects_lbz_cup_elevator.c",
+      "sha256": "e39d94de6f84d194caef777232a11d3649a812f056e36e21dd302f0cbf597ccc"
+    },
+    {
+      "path": "src/objects_lbz_cutscene.c",
+      "sha256": "8f4ab24ec31d0d3bbf87aed9a3673db4f2fc047fd0cf4da76b95290748882ff0"
+    },
+    {
+      "path": "src/objects_lbz_ending.c",
+      "sha256": "943321681c769b3c32ba5b02a71d7d067e9c39c644577805dbee54eaacb3aa5a"
+    },
+    {
+      "path": "src/objects_lbz_exploding_trigger.c",
+      "sha256": "0440c095eee8552b0def4937dc39d0d2ba5b32343b846ed44665e689879cae86"
+    },
+    {
+      "path": "src/objects_lbz_final2.c",
+      "sha256": "6aa808d04b927e3e5b256f30d5bae19bfeb5a9b92e0f7a5b77059356d342b20a"
+    },
+    {
+      "path": "src/objects_lbz_final_attacks.c",
+      "sha256": "f84a8f5cc97c1792be720f91ba057542e4981b766e170d307e5b038e8c0ce2b6"
+    },
+    {
+      "path": "src/objects_lbz_final_boss.c",
+      "sha256": "6283618ab504a733ca9b1af41fb840d6360b6160c77b2bb6678cffe8e718ad06"
+    },
+    {
+      "path": "src/objects_lbz_final_parts.c",
+      "sha256": "32b0cda940f94c11114126b66c57b0fee85ab1ff4e5b6f12b8838b1829ae0dc5"
+    },
+    {
+      "path": "src/objects_lbz_flamethrower.c",
+      "sha256": "0ff9ae1e4e11d51e77f9e861222977f4c3ac2d960e83ee9dab15e762513582d1"
+    },
+    {
+      "path": "src/objects_lbz_flybot.c",
+      "sha256": "e5ee081ee360931e0702f038010878c8bee42338191503cd69118e462dae7c61"
+    },
+    {
+      "path": "src/objects_lbz_gate_laser.c",
+      "sha256": "f2a481f0103978f734384e4606eb4b30cfd09b0addfe8d6f02fa43595e7c545a"
+    },
+    {
+      "path": "src/objects_lbz_intro.c",
+      "sha256": "7efd8770c902c123d117160f7552e04e91ecee9006548334eaa69731fa472e29"
+    },
+    {
+      "path": "src/objects_lbz_knux.c",
+      "sha256": "8130459bb631dfb33d8a5b6e2e2339338fb50ccb0404a9f912520485de224347"
+    },
+    {
+      "path": "src/objects_lbz_lowering_grapple.c",
+      "sha256": "21f917e94f0e51f7c0b627c6aa88a16d6e4a683a835a13ad974327f1551e615a"
+    },
+    {
+      "path": "src/objects_lbz_miniboss.c",
+      "sha256": "6751cc8dc9d6b666921510e3a0790d3e460cbfbca5c97f5893e375605193abda"
+    },
+    {
+      "path": "src/objects_lbz_miniboss_parts.c",
+      "sha256": "428b4015dcf7c1bf65af6af1de4ef959a0a768e992f485ea42145a2e32e28bb0"
+    },
+    {
+      "path": "src/objects_lbz_moving_platform.c",
+      "sha256": "13e8692e8c1f86a09725248fcb7cba69957403ce9c53e7d2a83cc2e3dbebd660"
+    },
+    {
+      "path": "src/objects_lbz_orbinaut.c",
+      "sha256": "8f112d1a04cecb8455d3eef0f297471dbec4126ae94095c198d8a96f357dea34"
+    },
+    {
+      "path": "src/objects_lbz_pipe_plug.c",
+      "sha256": "ce031e73918a9f2d99c13c8447187b1cbc40588532a7be4bb11876f1da113ca2"
+    },
+    {
+      "path": "src/objects_lbz_player_launcher.c",
+      "sha256": "608140a6d60c6e4d93f8e36526828c90a944864d266d3325e2f4ddb5d274cc5b"
+    },
+    {
+      "path": "src/objects_lbz_ribot.c",
+      "sha256": "1d282d34b149cbee8f10a54475cca7b0413c8b95d4d0258fbca75fa731b3b03c"
+    },
+    {
+      "path": "src/objects_lbz_ride_grapple.c",
+      "sha256": "73202d2dd0bb7687cb8f7b4e06db4fba8c7a319a22b80acf1adc827b4a6e7f7e"
+    },
+    {
+      "path": "src/objects_lbz_rolling_drum.c",
+      "sha256": "55f0098fe21a261422f52cca24791ae9fb5e3862e1c2daae5779dbd45669dd63"
+    },
+    {
+      "path": "src/objects_lbz_snale_blaster.c",
+      "sha256": "f99587e5cdd3dffc2f9cf1360cf555fb08f697a7005f61625df657b27bf3c77a"
+    },
+    {
+      "path": "src/objects_lbz_spin_launcher.c",
+      "sha256": "c83e6f4574b3c4b8da3640ca3327d2e3eba3fce60e480822f1d1ded39d316e11"
+    },
+    {
+      "path": "src/objects_lbz_trigger_bridge.c",
+      "sha256": "cf93247d9f456de5480b4935e684582be5d0054a6b707437c40bd1373d7fab57"
+    },
+    {
+      "path": "src/objects_lbz_tube_elevator.c",
+      "sha256": "a95553b2199faa29a78915786eff2b9818975a2b5ee227bfe7c71126893c32e8"
+    },
+    {
+      "path": "src/objects_level.c",
+      "sha256": "cbad36e65c15b46ed45f1189eedf94e7965838ffb5c09f84e704adb1c59605ec"
+    },
+    {
+      "path": "src/objects_mgz_boss.c",
+      "sha256": "d9b9acd46c17001a09e45805cf6aff5eb4c4f82e854b10e56802dc01349959a6"
+    },
+    {
+      "path": "src/objects_platforms.c",
+      "sha256": "cde0e82c54f10f4b6affca068fd704c9db27ea899b0726cc47d6e976f32d4c08"
+    },
+    {
+      "path": "src/objects_robotnik_head3.c",
+      "sha256": "c27e0a6c0660ba45a0346fdebd8002c0ee1ab0c81aae7452868cdb3859353224"
+    },
+    {
+      "path": "src/objects_scenery.c",
+      "sha256": "f78f919cdf63a9956e1d23bd251af251de86a8b6c655a19935911492b5272243"
+    },
+    {
+      "path": "src/objects_shields.c",
+      "sha256": "81232f37b66785aa3e5c30c61c16e34e2bd0fe7bcb4550e79ce11b58b6d952c4"
+    },
+    {
+      "path": "src/objects_solid.c",
+      "sha256": "f6fdca32e056f5dfb46244159ea46666f85d15f917609c57b962f4148bed8ff6"
+    },
+    {
+      "path": "src/objects_tunnel_exhaust.c",
+      "sha256": "a774119dc424513a966b4166330b79349da3d29ceb602354a3bf44984580c275"
+    },
+    {
+      "path": "src/object_engine.c",
+      "sha256": "df4db938db03b1a6e0e2ae81ef2ca4fbff71e9ebb6bcef51ff8f75a77221fb76"
+    },
+    {
+      "path": "src/object_load.c",
+      "sha256": "ff2f5d24f7ab3abc986119ab642f7302ccf1b53b43c36bfc5b74a163b8d09df5"
+    },
+    {
+      "path": "src/object_manager.c",
+      "sha256": "03f9b0e4fc555e59faa6e9d1d96379794216bc87e94fe55f8a2f16015f060481"
+    },
+    {
+      "path": "src/origins_assets.c",
+      "sha256": "b1f68a411240dc25b3efb016f67a013f5b36399d3931ce1c5e7e0dddca285ad0"
+    },
+    {
+      "path": "src/palette.c",
+      "sha256": "c3cc91c15d5b5c18518b14cf8abde86a34f0a9c1d3fddf75fa9cceb6635f2976"
+    },
+    {
+      "path": "src/peelout.c",
+      "sha256": "335daaf4849eafaaff4aa8cc359bd030c45bb948aaabb46e76c2ceed243df06f"
+    },
+    {
+      "path": "src/plane.c",
+      "sha256": "9bf05ef083d9ce146cb6ffdab9f21d346a45e9cb78e808e8ce3b955b86caa051"
+    },
+    {
+      "path": "src/player_damage.c",
+      "sha256": "3da084bd3dc05e64cd24e15afd123327121ef05c6098a30e203fcc23ab33a084"
+    },
+    {
+      "path": "src/player_effects.c",
+      "sha256": "78ba95b71e4e0a3888bdbc34d8bd58917d98fc4de3dae2dba2d18274d425f20e"
+    },
+    {
+      "path": "src/player_knuckles_move.c",
+      "sha256": "67f514bc24358eec31091953dfd3e323ad3b8bf28ee2dd2aba94f20c561a5932"
+    },
+    {
+      "path": "src/player_landing.c",
+      "sha256": "4ad5eb661b9b9e1cb4bed1283751905b30c2000a83fa4585d9b99631830bc5f5"
+    },
+    {
+      "path": "src/preview.c",
+      "sha256": "7ca7251f8d7ea21d5234fce945ee7867479def984998fed6168589ceb19b2553"
+    },
+    {
+      "path": "src/psg.c",
+      "sha256": "79dd1d7aa44cf0824b98aaf556cf09ac81803732a2c67d77d38ede5387964ba5"
+    },
+    {
+      "path": "src/rings.c",
+      "sha256": "f7987d2868fec42605de36fd7fe62e4dd96582f19edf52e7b1a428bbe24980f5"
+    },
+    {
+      "path": "src/rings_collision.c",
+      "sha256": "dab45ad745087d36a4d56bdd05f8993430840d83ffd571fdd744561a0c932361"
+    },
+    {
+      "path": "src/rings_manager.c",
+      "sha256": "769d773de5608cd0f48e1d1b98837061a7416471340d45a31b7049bcbea0aba8"
+    },
+    {
+      "path": "src/ring_rewards.c",
+      "sha256": "5b6fd67219821334ae5789c8f079041cff47be56e72ae4d3e391dbd9c30ae74a"
+    },
+    {
+      "path": "src/savescreen.c",
+      "sha256": "ce1d81f82b1b3c0eda56cb3636c159737cfa91acca65d801c3fe787e51ebd7a5"
+    },
+    {
+      "path": "src/sk_title.c",
+      "sha256": "f9278e22fc9daf86c8bd0f02c8fcd6ed69bb92bf1079eb630ecdbd413915ceb8"
+    },
+    {
+      "path": "src/smps.c",
+      "sha256": "7c176b2f2b2ad65af75c9d7c65c4ae9e27cfb9254b9ec009826df8a571fb6cb1"
+    },
+    {
+      "path": "src/sound.c",
+      "sha256": "1b82f058dbdc0801faa4a9b72dd12be4b051305c77ca65f8aa947a46b28632a3"
+    },
+    {
+      "path": "src/soz.c",
+      "sha256": "406a5dba21b60b27d3b263de1947e4e588e2f7509359ddb56d0818d5255e6388"
+    },
+    {
+      "path": "src/soz2.c",
+      "sha256": "165be751717867bd43a07a2226b3bd17737d03d8b0e04b78aa0d3bb0b83793c4"
+    },
+    {
+      "path": "src/soz2_boss_background.c",
+      "sha256": "8f64d19cac9ccf42abfd43b3056e375c35851c3def4b27f8aa350ec5cf7fb0fa"
+    },
+    {
+      "path": "src/soz2_boss_scroll.c",
+      "sha256": "7346e1f923e81ecc8b084133e9a0c84d0a0a2981b2de3c01e5d809b8868e57f9"
+    },
+    {
+      "path": "src/soz2_boss_solids.c",
+      "sha256": "46834964543c1382a444411866b19e8eb276f2dbbcd49f7ee97e2b60ff23d046"
+    },
+    {
+      "path": "src/soz_capsule.c",
+      "sha256": "83c34293caffe48a0206a17f5df65a425fcef5cc7e518c23f5bb3a40232e854f"
+    },
+    {
+      "path": "src/soz_cork.c",
+      "sha256": "5271e41390746394b0143ee56eb266407a56df0d2228fc684c0c0f4d7d7de4d7"
+    },
+    {
+      "path": "src/soz_door.c",
+      "sha256": "5f0fdec23787a5afb1465368d847dfac80b9d84cbef75e3ee12864cec6fca9f7"
+    },
+    {
+      "path": "src/soz_endboss.c",
+      "sha256": "341ad6401a67c9317c7de9a7717c8027ca19d0482ad013f7e271cfc5068dc3f3"
+    },
+    {
+      "path": "src/soz_endboss_attack.c",
+      "sha256": "58aaf6f6828889ec0ca77357a64623867fee24245ce46508c684934f5975b556"
+    },
+    {
+      "path": "src/soz_endboss_body.c",
+      "sha256": "b2541dcba56785c3b34bfede1a23513963045e2a18a4e9b8500a81e328e865d4"
+    },
+    {
+      "path": "src/soz_endboss_escape.c",
+      "sha256": "3806a1f0f4aa7c8023f568d6c0f1961f1f44504f361073883503580098d4a2cc"
+    },
+    {
+      "path": "src/soz_endboss_parts.c",
+      "sha256": "273c68d909ea0c06884be433f06c59e274c7a5ba66c7d2fc9636bc6a068c06cf"
+    },
+    {
+      "path": "src/soz_ghost.c",
+      "sha256": "ab280c63e6a4fe7c0e8ddb92f0f5822b88e0b15ebf843f7bd4835e446009305f"
+    },
+    {
+      "path": "src/soz_intro.c",
+      "sha256": "31516e4f40e1f1045928a32b3cfeb906732560e9b4dbe61bb6a632da335588d9"
+    },
+    {
+      "path": "src/soz_light.c",
+      "sha256": "31f4dc44281e46c4901f11e7a1ec183d1aaf412870670ba194c46d1b940ea96b"
+    },
+    {
+      "path": "src/soz_miniboss.c",
+      "sha256": "7dfc1f449194d785ac0478618fa14068b1c51751c60ca6bf6dde92630ec67418"
+    },
+    {
+      "path": "src/soz_pathswap.c",
+      "sha256": "5974e64b8eabc5c969c6287b58fa849630ec6424d7074bb36197973ca0f8d532"
+    },
+    {
+      "path": "src/soz_pillar.c",
+      "sha256": "8306827ed99e9e01857eb73f3a438d99f13e0e8f8a6210f0dd7305a62eba8e73"
+    },
+    {
+      "path": "src/soz_pushrock.c",
+      "sha256": "709754807b578d3d9e09b061ed4147e525c2869c2baa58bc2c310dab72d3563f"
+    },
+    {
+      "path": "src/soz_pushswitch.c",
+      "sha256": "06e67b96050f12eafce72a43ca49a638fc0c141deed4a10c20dd7697c7d8450c"
+    },
+    {
+      "path": "src/soz_rock.c",
+      "sha256": "a2992f427090bd3bf5693ade881e4f27ad7bc003f2ddc72f336127e7f3c0cd04"
+    },
+    {
+      "path": "src/soz_rockn.c",
+      "sha256": "2ffdff03276aa98f48f33a37992ee104b77154145923781c84d9072a02e57a84"
+    },
+    {
+      "path": "src/soz_room.c",
+      "sha256": "b3a5760e4fc8e2a7e53e8b53425e20ae02b86a625371c2a4399e0c18b62ebeb0"
+    },
+    {
+      "path": "src/soz_sand.c",
+      "sha256": "d5e70cd211db4e7f26374a4d481fae66beb1ec54252fff9c59cd9bbf61440c8e"
+    },
+    {
+      "path": "src/soz_sandwall.c",
+      "sha256": "961007a8cf2cd220af4df76da19e3ba23c682c8d31f2bc584233e5ac3b48cf19"
+    },
+    {
+      "path": "src/soz_sandworm.c",
+      "sha256": "ac86ab121c0eda2b9c11c23ae4e98f9b0e7848e88379746b5519eed72bf2094f"
+    },
+    {
+      "path": "src/soz_skorp.c",
+      "sha256": "d455b43c1a1e8db93ecadf04a180a3596c150c008c6b7785bc3e37574953b74d"
+    },
+    {
+      "path": "src/soz_solids.c",
+      "sha256": "6de904880aa9a7e13b4a740828ef95fde757ac8aba4957be54a7d8ea08a4640d"
+    },
+    {
+      "path": "src/soz_spawnblock.c",
+      "sha256": "8dbf98a12258e756b1a890c1d60f3ac27d0491c81673e365a7e277946a97a7b4"
+    },
+    {
+      "path": "src/soz_swing.c",
+      "sha256": "eab58d9e3d214ae0c638ea2b1a434cec8d6a8d887987c5d45b2e9e80631f0a74"
+    },
+    {
+      "path": "src/soz_vine.c",
+      "sha256": "9075e4349e5a3a236f01aeed6aa865b6f31600583a50e42e5696d0b20e78259e"
+    },
+    {
+      "path": "src/soz_wire.c",
+      "sha256": "20a5d0f250d0a50c4099c0078d8e12d9813ce778499b4465e9fff512818897c0"
+    },
+    {
+      "path": "src/special_stage_a.c",
+      "sha256": "d4441a63675407794777ec8915b31b3fbc8cb15e044a308b755e7cdbd03ca375"
+    },
+    {
+      "path": "src/special_stage_a_mode.c",
+      "sha256": "b3b54ca45386da680ba52546044effcaf3512ed6f2b2ef688b080e72e22118b2"
+    },
+    {
+      "path": "src/special_stage_b.c",
+      "sha256": "5030594627aa5801d1c03ae5bfd6cf778b92ad48f0a4a8ffc770064ee33df493"
+    },
+    {
+      "path": "src/special_stage_c.c",
+      "sha256": "2f1e17bc57c7e9cf289f2aeb1601607d79c754d128c689aaeea38dffab97c501"
+    },
+    {
+      "path": "src/special_stage_d.c",
+      "sha256": "02ad0f164b387e7cf89ea4739aeb949a1c109482b9cebf01f16c401d77a35067"
+    },
+    {
+      "path": "src/special_stage_e.c",
+      "sha256": "b85f3963dbe890dece22d94a0892aeb9f77fd9884592b5f5817d12224db383cd"
+    },
+    {
+      "path": "src/sprite.c",
+      "sha256": "1625f41321532b81eb0c770b0aaae4392791743b23d77190f0b86902cfa5a82e"
+    },
+    {
+      "path": "src/ssz.c",
+      "sha256": "e60b3107d1c262a68f2062329914f351c5dc6b1c10b429cac9b5998ec0ccab79"
+    },
+    {
+      "path": "src/ssz2_background.c",
+      "sha256": "a8006d7fa3cf38c42c5ab9482ad1303dc7b4f1594c4624889b4c17dcf5e562aa"
+    },
+    {
+      "path": "src/ssz2_ending.c",
+      "sha256": "a5555d216f50ab6bf2973a3b8df5abf53364540a72e494549dc917b37fcdb1f3"
+    },
+    {
+      "path": "src/ssz2_screen.c",
+      "sha256": "dbf007d747cf4451f13d708a68788de6cf7a2c611ddc9d1c0dbbd8690e8d46ad"
+    },
+    {
+      "path": "src/ssz_ascent.c",
+      "sha256": "9bdda4485912587a7cd9e0a25bcad52c2ea2ac5b42c97d94cd75eca546c52793"
+    },
+    {
+      "path": "src/ssz_bouncy_cloud.c",
+      "sha256": "8be60981302807bdd7304ff035cee9d1bb1feaf48396b741eb1c3d83a63dc1d6"
+    },
+    {
+      "path": "src/ssz_eggrobo.c",
+      "sha256": "220b0c7921aafa055394ca62872e3d800986b6ba11a363eb9ce2229d4c66da95"
+    },
+    {
+      "path": "src/ssz_ghz_boss.c",
+      "sha256": "05963eb4b532a7057d6c2fc467cd5aa9dcf192791dce7794d3024b4817a77df0"
+    },
+    {
+      "path": "src/ssz_gimmicks.c",
+      "sha256": "4d8cfb2f7434a9e4c2c22e64e0bee05405a83d27e9c0896e4825c6e88a3d460c"
+    },
+    {
+      "path": "src/ssz_intro.c",
+      "sha256": "b08c11a598a2c64eea1cd0996feef0cdd02086a3213cd3a64552e9eea65f9872"
+    },
+    {
+      "path": "src/ssz_knux_crane.c",
+      "sha256": "89d93b522b141b7c02d36e740803468d4e313a0ec6cadc8ed5eba2c9b5167dd1"
+    },
+    {
+      "path": "src/ssz_knux_crane_body.c",
+      "sha256": "46dcab39749fcb4e731b59305f8422a42c5388e59f4f62a9e5b9198f2ac302da"
+    },
+    {
+      "path": "src/ssz_mecha.c",
+      "sha256": "cca881570e2a9f71b62c7aa7e755377b7a69ca3e744ec1eba30fe7fb37323c26"
+    },
+    {
+      "path": "src/ssz_mecha_ending.c",
+      "sha256": "74512a0e51aaf0820ccc1aef43d307d7b168ff631aa9f7caf320c124a6220b09"
+    },
+    {
+      "path": "src/ssz_mtz_boss.c",
+      "sha256": "6a40b4baef0f4b9cf11a942ad2c5b6a31f2d4d30a77efdb3afdc49be39d1d4a5"
+    },
+    {
+      "path": "src/ssz_retracting_spring.c",
+      "sha256": "b72a72f71c9803f62c4b3c99076f8b8df26839bf7902c0e04a769383963982f7"
+    },
+    {
+      "path": "src/ssz_rotating_platform.c",
+      "sha256": "468436ca3989dbdd907e181489a4b63ad4b772e58a086303ed007dc913d6034b"
+    },
+    {
+      "path": "src/ssz_super_children.c",
+      "sha256": "7fd401f5ae3d66f033834f08bdd1cfffba040dcc5ec100e0b4edf2ae4ce7e11b"
+    },
+    {
+      "path": "src/ssz_super_mecha.c",
+      "sha256": "e13f855b8c47573f8729245be6ab2cc1c01c60b07c57116d6a7958d691db1ef2"
+    },
+    {
+      "path": "src/ssz_swinging_carrier.c",
+      "sha256": "5c2dc23c613ce88139ff56bfa1974d4c8750d8e12f4988219a62ec5263689b09"
+    },
+    {
+      "path": "src/terrain.c",
+      "sha256": "9cdf9a59c815d6cfd43d0e099b12a03905a1acd9ad305bb35d7c26b45ddce81e"
+    },
+    {
+      "path": "src/tiles.c",
+      "sha256": "4eb8d5fbe5648955b49976e53ec1ce5ffc8fc35d2fc6aa493683fde2d0b6c36b"
+    },
+    {
+      "path": "src/title.c",
+      "sha256": "54ede35a9b5a4437f2bf558abb6e4ad0c297fe74b5b41f509694a275937139bf"
+    },
+    {
+      "path": "src/title_card.c",
+      "sha256": "c722700a399acc2fe0c2f194c49082e131411c80d5d37c1a3ec84cd033dc5ecf"
+    },
+    {
+      "path": "src/title_final.c",
+      "sha256": "80330df03b4a71b59690a6e18129358f50a120126a5fa4a2441827f4ecedaf7c"
+    },
+    {
+      "path": "src/title_logo_mask.inc",
+      "sha256": "a74680a9c1890aa63b6b080879c85b3a78c10ab4e5310c6f062745dc09123871"
+    },
+    {
+      "path": "src/title_objects.c",
+      "sha256": "1049c8d14ed67af0c8d248e026820f35aef5bef99d8ac9438aa2bcfc446ccceb"
+    },
+    {
+      "path": "src/title_scene.c",
+      "sha256": "98ee3c252a5066b169228f2d4765355124a6b5a411e33155bbe7f346bc64a476"
+    },
+    {
+      "path": "src/title_screen.c",
+      "sha256": "9754aa710d9f55f271223ba27c5149b4884337636ec5f3cec3523a4620607b37"
+    },
+    {
+      "path": "src/title_user_logo.inc",
+      "sha256": "d695f621b621a1a8b8f6aed94a018a0dbb8dd8fc6aca90b5f933820d54a13b84"
+    },
+    {
+      "path": "src/touch_response.c",
+      "sha256": "6630a24206704280e1a4701b2f88e762f538d30027933f7762c91c97d7a013b2"
+    },
+    {
+      "path": "src/unused_objects.c",
+      "sha256": "5d20af9e151e53431d805874bc8e74e988eed6e5fdfb44ba2eacd2ad9c1fa61b"
+    },
+    {
+      "path": "src/vdp.c",
+      "sha256": "cf096dcca85d5c37e43772170cdea0af166a5e357c3a57ad79d3e3f5f8575de3"
+    },
+    {
+      "path": "src/ym2612.c",
+      "sha256": "2aff3515ae75cf239bfe4ba282bf60b3aff92c6a0bc7f10c3b8ed9a687f50fe6"
+    },
+    {
+      "path": "include/s3k.h",
+      "sha256": "3e088af3ef09c0be2b5aa36ccb9e9f1d7ad84c776f7784afde5375e489dbbbc2"
+    },
+    {
+      "path": "include/s3k_aiz2boss.h",
+      "sha256": "33d23ffb0d776084bef24bbda77be5afbdb7e905a56369e2d3d3bc366f9490c4"
+    },
+    {
+      "path": "include/s3k_aiz2objs.h",
+      "sha256": "0c182309cedb94fc7154f7c67584b97636ec1036a7f1d7ce2c9f862db3d598bb"
+    },
+    {
+      "path": "include/s3k_aiz2ship.h",
+      "sha256": "85e2850d464aa31f142c2e9e10d3dae5de042a1b3ea4a1c4d13ac42251954e46"
+    },
+    {
+      "path": "include/s3k_aizsets.h",
+      "sha256": "cebc6346cba422671afde704fbc3558852b46487e1bbca136890b2d32ab31437"
+    },
+    {
+      "path": "include/s3k_audio_mix.h",
+      "sha256": "dfd7b5aadf5990dfe34fb150a83cda3c40df6bea3548c572e2d02d0dd131413e"
+    },
+    {
+      "path": "include/s3k_badniks.h",
+      "sha256": "ebf65c04f81d60ae093d88c2dc65538a3fc82940fa50a1fb13c665eb669b6cf2"
+    },
+    {
+      "path": "include/s3k_bonus_g.h",
+      "sha256": "b973f610a24e90abd92e368c1a3460261b71d16d79c386d463233232f9d77961"
+    },
+    {
+      "path": "include/s3k_bonus_p.h",
+      "sha256": "016947afba25c3ea46e0e172629192d9ac4ba56633e04c04fd16cc1ed1f3604b"
+    },
+    {
+      "path": "include/s3k_bonus_s.h",
+      "sha256": "b59476384274ae7df1ce8d4e5a800e3706485a3a7a5a70722a47cb2f337286e2"
+    },
+    {
+      "path": "include/s3k_cnz.h",
+      "sha256": "4734126081f1423c30fafef8cc7f98c7fca9e0d6b923f3e302907bb4ebda34b8"
+    },
+    {
+      "path": "include/s3k_cnz_endboss.h",
+      "sha256": "247af54b22de0ebe1a3101bb68fe1c24b2940b3e57828db01a8c36f9096ae1e0"
+    },
+    {
+      "path": "include/s3k_cnz_miniboss.h",
+      "sha256": "ed430485da5a6d35f8af150904ec5b91df029732ceb954bb71fd8eb0b0cd08ef"
+    },
+    {
+      "path": "include/s3k_competition_cgz.h",
+      "sha256": "0e723bda88ad5bce7b1a73b09ba06f28e2d6c8c0874fb5f608a874cdfa6dfe4a"
+    },
+    {
+      "path": "include/s3k_competition_dpz.h",
+      "sha256": "1f38f2cabf7f7ed814c6acd6d1e885446a93b614a0cadc5bebd79a06ec4a91bf"
+    },
+    {
+      "path": "include/s3k_competition_emz.h",
+      "sha256": "589a5b27a5ea55f8a74f3ebed4c12826540037702f670b06d2340cfab6e5b935"
+    },
+    {
+      "path": "include/s3k_competition_items.h",
+      "sha256": "0b99ddc08c8df0e23829d62b408f059fa097058dcc844440daad657a9bb913c7"
+    },
+    {
+      "path": "include/s3k_competition_menu.h",
+      "sha256": "3b9b77400fd24d561d3b15e540dbb9d193625f70858009a842f04a493b627807"
+    },
+    {
+      "path": "include/s3k_competition_players.h",
+      "sha256": "66ca4ebac39c8368fc114d8882e9bb4afb4b2e3b302d2da2c573c58612bb0d13"
+    },
+    {
+      "path": "include/s3k_competition_race.h",
+      "sha256": "f6e52bd24a4a8bc2496cae004723422924d39a324c06ab299eb6bda5398e0905"
+    },
+    {
+      "path": "include/s3k_competition_springs.h",
+      "sha256": "181c003a7ee9fceb1b686271afe31181efe70c064742b2cd4c05aa5c2b077476"
+    },
+    {
+      "path": "include/s3k_competition_stages.h",
+      "sha256": "b4ebce55d66d6a109945dd612c702d9f4a007b83dc9c0130e855241606765add"
+    },
+    {
+      "path": "include/s3k_continue_symbols.h",
+      "sha256": "ee751673c915624cde790b1930dc2f3a7c7ab8dfd78fe54aad3b17e19708943c"
+    },
+    {
+      "path": "include/s3k_ddz_za.h",
+      "sha256": "7ccf8dab8990f8faf3c4ef10b4e98715421529f357394c06ab5b37827b641fdb"
+    },
+    {
+      "path": "include/s3k_ddz_za_syms.h",
+      "sha256": "804d43d9d9721629886b4178c60ba170b3471509ad3304e3c0332a5f1ae7890e"
+    },
+    {
+      "path": "include/s3k_ddz_zb.h",
+      "sha256": "b7a2b7d9350f239c148a59b95756fa33a1288f9eb184b94a03df7d017d609dda"
+    },
+    {
+      "path": "include/s3k_debug_symbols.h",
+      "sha256": "f4ff4504d9742d1b8eac83e3af2a0fa3dc88c903713ec8e40be4b3b2fce6156d"
+    },
+    {
+      "path": "include/s3k_dez3.h",
+      "sha256": "197fcd51c606c85713d4481d9443c0562d6960a8d5932816fada29bc1e071f47"
+    },
+    {
+      "path": "include/s3k_dez_da.h",
+      "sha256": "9305f71f819038ff49318423bc3a07c4f53e81d2074fdffab1f4791f693f3d76"
+    },
+    {
+      "path": "include/s3k_dez_da_syms.h",
+      "sha256": "221d5631fb2cd32b5f7866eb8711f61e4a0356213e91aa23c518c375cbbb221f"
+    },
+    {
+      "path": "include/s3k_dez_db.h",
+      "sha256": "bda307df7d9c190bfca4bf920d3b0553664b8746ce1d241bfe2aa5f19aa28b69"
+    },
+    {
+      "path": "include/s3k_dez_db_syms.h",
+      "sha256": "ffbf615d695056bc03691c5a805d3400736176d7ed680ed3a724c25f4fd8e096"
+    },
+    {
+      "path": "include/s3k_dez_dc.h",
+      "sha256": "7c76ca9426335275c6fda08b68b87ca1244a2a37f7d05a989bb45ec4efaabd78"
+    },
+    {
+      "path": "include/s3k_dez_dd.h",
+      "sha256": "33d11cdb6709e4c5b2ecab24b39d7651ee7b59b7b4816bbd1960a82d7d6c6248"
+    },
+    {
+      "path": "include/s3k_dez_dd_util.h",
+      "sha256": "d3031e61f8c9ab9dc4db31ef53e60d9f510202ad0620bb2ca780d0705193cfd4"
+    },
+    {
+      "path": "include/s3k_dropdash.h",
+      "sha256": "6b44466999febd2b02a97f0102b74b62f83bdf843084a12ab0326e7f42fd9512"
+    },
+    {
+      "path": "include/s3k_eggrobo.h",
+      "sha256": "5d0b96c1f8eae3ab5dcdd4c163291a593c85260a1da9a5bf9981dde39597d317"
+    },
+    {
+      "path": "include/s3k_ending_ea.h",
+      "sha256": "4c590ffbd91b4f20de702d6f1841a2c57f352f9c2bfcb05cc8dcfd230f0815bd"
+    },
+    {
+      "path": "include/s3k_ending_ea_syms.h",
+      "sha256": "8678798cbad83da3b59d4055a4c0ff1ca52e1005a8a1d866f010d8fc1c289d96"
+    },
+    {
+      "path": "include/s3k_ending_eb.h",
+      "sha256": "fe2c8f4c6e1a5843d999ff0d049a8d98d856514b39a4b053c05aec4ae3a48381"
+    },
+    {
+      "path": "include/s3k_ending_ec.h",
+      "sha256": "60c769700a9c291cc7d5ed467103e7f0cbef4b14f56dd74173fc86a2b9d2cfbf"
+    },
+    {
+      "path": "include/s3k_ending_ed.h",
+      "sha256": "e84914f399964e6e2b31cb51c1a0504c9722109e37c00e23df5cc441b0b1feef"
+    },
+    {
+      "path": "include/s3k_ending_ee.h",
+      "sha256": "f6a66f272bd71d1b3a1e94baaec17cb2b3bbc831c369701a2433d1beba1210f5"
+    },
+    {
+      "path": "include/s3k_endsign.h",
+      "sha256": "e29248e31a1e9191f044833dc7087f347707c01267cc998733767e16c117d150"
+    },
+    {
+      "path": "include/s3k_fbz_fa.h",
+      "sha256": "9dbac8e256c8d78aad45d98c0a3fe7a882eaadd903a47e64741b0b8da8d4899c"
+    },
+    {
+      "path": "include/s3k_fbz_fa_syms.h",
+      "sha256": "a5532887e717e4ebddcfff552f33cb7118f6341ff5c36102ddffe6e7b61be128"
+    },
+    {
+      "path": "include/s3k_fbz_fb.h",
+      "sha256": "f3dc91c8b456c2b58fc3470285a808333ed453a5f4988009addcf637e9696f86"
+    },
+    {
+      "path": "include/s3k_fbz_fc.h",
+      "sha256": "dc9ff79185214549c3ac5d5f77be8e25fbc61923b4f91d8719bdadd55fec1e9e"
+    },
+    {
+      "path": "include/s3k_fbz_fd.h",
+      "sha256": "9eab83b64dca3d789e592d0ae8c85f7a77622bb2e16bb5e43030849ea972ecc9"
+    },
+    {
+      "path": "include/s3k_hcz.h",
+      "sha256": "7f2a0d921b20a6380ae97e445f42f7b90ad2f7ab82c08cd29be9427ed40eb08e"
+    },
+    {
+      "path": "include/s3k_hcz_badniks.h",
+      "sha256": "7ce999deebb037251f02ae2c0c18f2894cd31e70dc8cf813095f8a276639a0c8"
+    },
+    {
+      "path": "include/s3k_hcz_boss.h",
+      "sha256": "e65427420eaf2805103be1524d95df1b3e6c2c9e15b1aca433cbd6fdde82f28c"
+    },
+    {
+      "path": "include/s3k_hcz_misc.h",
+      "sha256": "1cc017cdd7109872cbb28e83dbe2b997844d5669891b988b16b2619447fbb0ee"
+    },
+    {
+      "path": "include/s3k_hcz_zone.h",
+      "sha256": "4aff1b8996ff9237b519ab6519a327af9105b7ab29427f62d04314121149d81b"
+    },
+    {
+      "path": "include/s3k_hcz_zone_infra.h",
+      "sha256": "c7acb10738f70466be68b443e53511f17f4629f9e5d42bdf0cc5cc8cf7e57617"
+    },
+    {
+      "path": "include/s3k_host_audio.h",
+      "sha256": "d6982640e23ca1c22694b7c651d3986e6ecbd17255c452fec3c20adfbe2c2bcf"
+    },
+    {
+      "path": "include/s3k_icz.h",
+      "sha256": "03b80fe80331199e5e9b1d76175c76efbc40e159b2f9a78dd5d6031c6e2c5a52"
+    },
+    {
+      "path": "include/s3k_knux.h",
+      "sha256": "be2cb92107dbd9af01da7e812663ab3e358838b9a3d68b35bd7b80b199107743"
+    },
+    {
+      "path": "include/s3k_knux_k1.h",
+      "sha256": "c99e15ae4a90209b6053ae85f4028a1e96f42ce757e48c350b3d4cb5116ef359"
+    },
+    {
+      "path": "include/s3k_knux_k2.h",
+      "sha256": "84497fda9b62eec652c21d735a5c1ac1b1df926258b11d5ee5770489a777e1ba"
+    },
+    {
+      "path": "include/s3k_knux_k3.h",
+      "sha256": "2d1639c4a91223541597c4ecbf85cf5885b1837c3666d809c2fe0cc04b8fd60b"
+    },
+    {
+      "path": "include/s3k_knux_zb.h",
+      "sha256": "027c0adb23ff6d5e67854c85d9985ea78b1ed9b06cfba34388793b418e13e261"
+    },
+    {
+      "path": "include/s3k_knux_zc.h",
+      "sha256": "25a1fc28c1517b4468d2399f5e5426547e12a2725df566c899e7c8c6f63a887f"
+    },
+    {
+      "path": "include/s3k_lbz.h",
+      "sha256": "d7dce7f72be03e2e2013f720ea45cdfca981be2b8cec9c06ebe76c35e4fab291"
+    },
+    {
+      "path": "include/s3k_lbz_ending.h",
+      "sha256": "59e4e3eb3914392ebd1dac9e06b15fac8f766bac8db45dc820221d0099a200c1"
+    },
+    {
+      "path": "include/s3k_lbz_final2.h",
+      "sha256": "8af6051be3980145a76430b4638a180a4bd72ff923bbc8c1aa38c53e7122c5de"
+    },
+    {
+      "path": "include/s3k_lbz_knux.h",
+      "sha256": "7e1766ca3104960d3dfb6c16cb84925aaaf81987bb80300bdcd3b4b579cf0757"
+    },
+    {
+      "path": "include/s3k_lrz_crusher_symbols.h",
+      "sha256": "652b7576da619b88b6e6557986b9d83874b21ad1a99f10c031098ed46b4e0b3e"
+    },
+    {
+      "path": "include/s3k_mgz.h",
+      "sha256": "62be9821a942a8d79e65e6d9daa251edfb4ae3cc3102cf5a6356953fca06d500"
+    },
+    {
+      "path": "include/s3k_mhz_ma.h",
+      "sha256": "a4509534a7a1bb6ae452bc54410e352f5563c8e50ef8cafb2c69753b2d28ad19"
+    },
+    {
+      "path": "include/s3k_mhz_ma_syms.h",
+      "sha256": "929b4f1107e16fb00d28b29861b48fc4fa712a9c1e4336d7882628336d0796f9"
+    },
+    {
+      "path": "include/s3k_mhz_mb.h",
+      "sha256": "88c1af167e899aec70026dacf863f463b95464081349da3ea1a2b5ab61a352ae"
+    },
+    {
+      "path": "include/s3k_mhz_mc.h",
+      "sha256": "431a20ac7b9e08bfd4a2003467a912b00fb6b851b39a17e3ada391700cf62ec2"
+    },
+    {
+      "path": "include/s3k_mhz_md.h",
+      "sha256": "353d81aa401dde432fe81f8471c8a55696e4b941bbd0e1ecdf2138a337d31916"
+    },
+    {
+      "path": "include/s3k_mhz_me.h",
+      "sha256": "5b6cc5255273a35027d002eae25f8e469c77cdb8e141ffc7e9a30c64637451d5"
+    },
+    {
+      "path": "include/s3k_mhz_me_obj.h",
+      "sha256": "a20ba834e0dd94667870180f2e32f16eff0d552c1f24cc1424174de2f8ef0b46"
+    },
+    {
+      "path": "include/s3k_mhz_mn.h",
+      "sha256": "07004a54906f501c60daca32d359bac524827be8c3070a643a6eb252f64f7bdb"
+    },
+    {
+      "path": "include/s3k_mhz_mn_syms.h",
+      "sha256": "966b981d0a29d40c5d149b9c35b1a8dcd02f2f48ebdc8f4d8ee6488d98b1f8e6"
+    },
+    {
+      "path": "include/s3k_mhz_mo.h",
+      "sha256": "a8fe54839e37f19286f17c38e05341ec1e4de4f4ede67384f0fbb77221083d65"
+    },
+    {
+      "path": "include/s3k_mhz_mo_syms.h",
+      "sha256": "9394d92c12585ebc49b55a9bad8e1f9a734c5a9a275e0d042d7b219cd4230605"
+    },
+    {
+      "path": "include/s3k_origins.h",
+      "sha256": "e8220aa231dc6f49cea533c53b0eeca3e949864388e1074a877e427796ed2284"
+    },
+    {
+      "path": "include/s3k_platforms.h",
+      "sha256": "a4916d5f4c0c4a5f92a6e216dd0a7c04974892bb09e9e941252ce6a76f063c5c"
+    },
+    {
+      "path": "include/s3k_psg.h",
+      "sha256": "bc5c577e74d4449e8de7b9908cf5ebfaeb17a956b397fe23f88b423c67bc406d"
+    },
+    {
+      "path": "include/s3k_rom_symbols.h",
+      "sha256": "1308bd3b36f9e8b476879792df51db8cd50fd1ea50233887188d70ff368187b1"
+    },
+    {
+      "path": "include/s3k_savescreen.h",
+      "sha256": "fff54c98e6ef6bf3a5ee7cde356e1533a89e1080bee76356e4ed8618a6ebf674"
+    },
+    {
+      "path": "include/s3k_scenery.h",
+      "sha256": "e0b6e4f706d863012627bc7d384fbf7b7842551e6c057df662dcc39edcf28ab0"
+    },
+    {
+      "path": "include/s3k_shields.h",
+      "sha256": "2f2a39bb273ce1539d4162ba5d500750b19ea7b4ab758963a2e40ddfe88df7f0"
+    },
+    {
+      "path": "include/s3k_sk_title_symbols.h",
+      "sha256": "f4675dea8ebf9f12cdacc8c51dd638174f7b74a431bb2bf04d736c6d4ecd366e"
+    },
+    {
+      "path": "include/s3k_smps.h",
+      "sha256": "4146d6f9d96bffc2cf188939d455acc7e99f4c3bf606238ef2025d8dc4cf8846"
+    },
+    {
+      "path": "include/s3k_soz.h",
+      "sha256": "1d085ec6e2dbde76f582d7d553912b20860ea360752538543d18a59b21cea2d4"
+    },
+    {
+      "path": "include/s3k_ssz_eggrobo_symbols.h",
+      "sha256": "07ae4542bd96d83f789ebb1875cb4b6947ada9d37228af3ef26c3ec7223cd75f"
+    },
+    {
+      "path": "include/s3k_ssz_scene_symbols.h",
+      "sha256": "271c46c4150460a1a800c4096f06445c44166d808c807e99eab77a037398cf53"
+    },
+    {
+      "path": "include/s3k_ss_a.h",
+      "sha256": "9c45da695d350e6921c878814070097bf6317d29a925990f05ca4e175c938465"
+    },
+    {
+      "path": "include/s3k_ss_b.h",
+      "sha256": "e2fe0d409ca8cda3196d823c1a0b24a272027b46871a2d820d48f8cc91adf7ff"
+    },
+    {
+      "path": "include/s3k_ss_c.h",
+      "sha256": "b910b2e45cb7a9aa6ba76a1260da7a33f21e18c676552ce4856ace91d081f26f"
+    },
+    {
+      "path": "include/s3k_ss_d.h",
+      "sha256": "9279a63f618a0202a6a6469f87d60788a41f15e577be94026e0266094fd753da"
+    },
+    {
+      "path": "include/s3k_ss_e.h",
+      "sha256": "69a3bd91a9755e2f9b21e1fac659909f1b7b20f49a4c82c6dc318d0bbee1dc24"
+    },
+    {
+      "path": "include/s3k_ss_regs.h",
+      "sha256": "fe97b58d96ce7ea3661c4b851d4c180521b5c900b2a2104a0e3663e71a1cbd67"
+    },
+    {
+      "path": "include/s3k_unused_objects.h",
+      "sha256": "e749ae9133c4d9454edfc825071afb454d2da91b340bb079db03d95360d52cc6"
+    },
+    {
+      "path": "include/s3k_ym2612.h",
+      "sha256": "e7cc9b1e2ddff4e08c2108b563d9681c0d1ae18686060f889982d80eec08cbd5"
+    }
+  ]
+}

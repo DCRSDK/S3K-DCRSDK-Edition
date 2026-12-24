@@ -1,0 +1,9 @@
+{
+  "frames": 640000,
+  "scenarios": "AIZ, Data Select, pause/resume, left/right/both pan",
+  "v6_relative_rms_error": 0.0684228279254863,
+  "v7_relative_rms_error": 4.4460185268567656e-05,
+  "v7_max_pcm_error": 1,
+  "reference": "DAC-only YM software renderer minus separately rendered idle baseline",
+  "hardware_verified": false
+}

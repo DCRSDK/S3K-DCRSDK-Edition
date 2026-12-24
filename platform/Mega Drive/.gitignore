@@ -1,0 +1,28 @@
+SonLVL INI Files/dllcache
+SonLVL INI Files/SonLVL.log
+SonLVL INI Files/SonPLN.log
+/result
+s3built.bin
+s3built.prev.bin
+skbuilt.bin
+skbuilt.prev.bin
+sonic3k.bin
+sonic3k.prev.bin
+s3kdcrsdk.bin
+s3kdcrsdk.prev.bin
+s3kdcrsdk.lst
+s3.log
+s3.lst
+sonic3k.log
+sonic3k.lst
+
+# Automatically-generated (D)PCM data.
+Sound/DAC/generated/*.inc
+Sound/DAC/generated/*.dpcm
+Sound/DAC/generated/hashes.lua
+Sound/PCM/generated/*.inc
+Sound/PCM/generated/*.pcm
+Sound/PCM/generated/hashes.lua
+
+# Packed level layouts, made by the build.
+DCRSDK/Layout *.pak

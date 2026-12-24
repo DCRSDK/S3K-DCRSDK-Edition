@@ -1,0 +1,13 @@
+DC samples46: direct PCM8 FM; LZ4 pool in main RAM; resident PCM percussion; one ARM timeline; no PCM stream; 32 channels; 843840 AICA bytes; 1064236 RAM metadata bytes; 1959572 RAM pool bytes
+DC PCM37: resident_bytes=114368 total_aica_bytes=958208 FM_host_bytes=1959572; four one-shot voices
+STREAM86 request=5 submitted=260257 late=0 waits=0 buffer_waits=0 pending_max=0 hash=80b41f9567a44eed
+DC sample commands: submitted=260257 late=0 waits=0 pending_peak=99
+DC sample gaps: load_mutes=0 muted=0; sample_ram=958208 metadata=1064236 pool_ram=1959572
+DC sample sync36: groups_queued=2817 pcm_reuse_waits=0 pitch_floor=0; stock KOS firmware
+DC sample clock36: wall_us=120209977 arm_ticks=529950 stamp_lead_ticks=-754 pending=0
+DC sample rates36: fm_rate_min=5286 fm_rate_max=66947
+DC sample PCM46: buffers=786432 decodes=148 cache_hits=12700 upload_bytes=82944 prepare_peak_us=0; no ADPCM playback channels
+DC PCM37 timing: starts=726 committed_frames=2646000 rebases=0 rebase_ticks=0
+DC clock38: slew_steps=0 slew_ticks=0 recovery_count=0 recovery_ticks=0 target_lead_ticks=176
+DC audio86: resident_loops=148 evictions=0 late_peak_ticks=0 buffer_block_us=0 queue_block_us=0 producer_block_us=0
+DC sample voices: starts=3212 releases=501 patch_restarts=0 frames=2646000

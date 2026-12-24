@@ -1,0 +1,184 @@
+{
+ "stems": 183,
+ "resident_stems": 59,
+ "resident_bytes": 894944,
+ "ram_bytes": 1912544,
+ "file_bytes": 3188256,
+ "banks": {
+  "oneshots": {
+   "stage_stems": 16,
+   "stage_bytes": 223456
+  },
+  "zone00": {
+   "stage_stems": 34,
+   "stage_bytes": 515520
+  },
+  "zone01": {
+   "stage_stems": 42,
+   "stage_bytes": 608256
+  },
+  "zone02": {
+   "stage_stems": 33,
+   "stage_bytes": 494784
+  },
+  "zone03": {
+   "stage_stems": 36,
+   "stage_bytes": 540352
+  },
+  "zone04": {
+   "stage_stems": 35,
+   "stage_bytes": 537792
+  },
+  "zone05": {
+   "stage_stems": 39,
+   "stage_bytes": 572928
+  },
+  "zone06": {
+   "stage_stems": 28,
+   "stage_bytes": 433440
+  },
+  "zone07": {
+   "stage_stems": 33,
+   "stage_bytes": 565472
+  },
+  "zone08": {
+   "stage_stems": 33,
+   "stage_bytes": 562624
+  },
+  "zone09": {
+   "stage_stems": 45,
+   "stage_bytes": 705184
+  },
+  "zone0a": {
+   "stage_stems": 31,
+   "stage_bytes": 530080
+  },
+  "zone0b": {
+   "stage_stems": 32,
+   "stage_bytes": 518752
+  },
+  "zone0c": {
+   "stage_stems": 17,
+   "stage_bytes": 295968
+  },
+  "zone0d": {
+   "stage_stems": 5,
+   "stage_bytes": 109632
+  },
+  "zone0e": {
+   "stage_stems": 4,
+   "stage_bytes": 72480
+  },
+  "zone0f": {
+   "stage_stems": 7,
+   "stage_bytes": 94592
+  },
+  "zone10": {
+   "stage_stems": 4,
+   "stage_bytes": 72480
+  },
+  "zone11": {
+   "stage_stems": 6,
+   "stage_bytes": 97984
+  },
+  "zone12": {
+   "stage_stems": 8,
+   "stage_bytes": 123200
+  },
+  "zone13": {
+   "stage_stems": 1,
+   "stage_bytes": 3744
+  },
+  "zone14": {
+   "stage_stems": 5,
+   "stage_bytes": 38848
+  },
+  "zone15": {
+   "stage_stems": 0,
+   "stage_bytes": 0
+  },
+  "zone16": {
+   "stage_stems": 35,
+   "stage_bytes": 649824
+  },
+  "zone17": {
+   "stage_stems": 32,
+   "stage_bytes": 611456
+  },
+  "zone18": {
+   "stage_stems": 13,
+   "stage_bytes": 280416
+  }
+ },
+ "continuous": {
+  "bc": [
+   0
+  ],
+  "bd": [
+   0,
+   1
+  ],
+  "be": [
+   0
+  ],
+  "bf": [
+   0
+  ],
+  "c0": [
+   0
+  ],
+  "c1": [
+   0
+  ],
+  "c3": [
+   0
+  ],
+  "c4": [
+   0
+  ],
+  "c7": [
+   0
+  ],
+  "c8": [
+   0
+  ],
+  "c9": [
+   0
+  ],
+  "ca": [
+   0
+  ],
+  "cb": [
+   0,
+   1
+  ],
+  "cc": [
+   0,
+   1
+  ],
+  "d2": [
+   0
+  ],
+  "d6": [
+   0
+  ],
+  "d7": [
+   0
+  ],
+  "d9": [
+   0
+  ],
+  "db": [
+   6
+  ],
+  "dd": [
+   6
+  ],
+  "de": [
+   6
+  ],
+  "df": [
+   6
+  ]
+ }
+}

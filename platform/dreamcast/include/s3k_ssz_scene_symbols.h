@@ -1,0 +1,53 @@
+/* Original Sky Sanctuary NPC scene addresses; metadata only. */
+#ifndef S3K_SSZ_SCENE_SYMBOLS_H
+#define S3K_SSZ_SCENE_SYMBOLS_H
+#define SZ_ArtKosM_SSZDeathEggSmall 0x17dbc2u
+#define SZ_ArtTile_SSZDeathEggSmall 0x500u
+#define SZ_ChildObjDat_665C4 0x665c4u
+#define SZ_ChildObjDat_665F0 0x665f0u
+#define SZ_ChildObjDat_665F6 0x665f6u
+#define SZ_CutsceneKnux_SSZ 0x656dau
+#define SZ_DPLCPtr_SSZDeathEggCloud 0x66692u
+#define SZ_Events_bg 0xffffeed2u
+#define SZ_Last_star_post_hit 0xfffffe2au
+#define SZ_Map_SSZKnucklesTired 0x66b6au
+#define SZ_Normal_palette_line_4 0xfffffc60u
+#define SZ_ObjDat3_664AA 0x664aau
+#define SZ_ObjDat3_664C8 0x664c8u
+#define SZ_ObjDat_SSZCutsceneButton 0x6649eu
+#define SZ_ObjSlot_664B6 0x664b6u
+#define SZ_ObjSlot_CutsceneKnux 0x663bau
+#define SZ_Obj_SSZCutsceneButton 0x659b6u
+#define SZ_PLC_Monitors 0x83d48u
+#define SZ_Pal_KnuxSSZEnd 0x669b2u
+#define SZ_Saved_X_pos 0xfffffe2eu
+#define SZ_Saved_Y_pos 0xfffffe30u
+#define SZ_Spritemask_flag 0xffffef3au
+#define SZ_Target_palette_line_4 0xfffffce0u
+#define SZ__unkEE9C 0xffffee9cu
+#define SZ__unkFA84 0xfffffa84u
+#define SZ_byte_66719 0x66719u
+#define SZ_byte_6671F 0x6671fu
+#define SZ_byte_6672A 0x6672au
+#define SZ_byte_66739 0x66739u
+#define SZ_byte_66760 0x66760u
+#define SZ_byte_66824 0x66824u
+#define SZ_loc_659C6 0x659c6u
+#define SZ_loc_659CC 0x659ccu
+#define SZ_loc_65A30 0x65a30u
+#define SZ_loc_65A4A 0x65a4au
+#define SZ_loc_65A8C 0x65a8cu
+#define SZ_loc_65B0E 0x65b0eu
+#define SZ_loc_65B24 0x65b24u
+#define SZ_loc_65B42 0x65b42u
+#define SZ_loc_65B5A 0x65b5au
+#define SZ_loc_65B70 0x65b70u
+#define SZ_loc_65BAE 0x65baeu
+#define SZ_loc_66072 0x66072u
+#define SZ_loc_6607E 0x6607eu
+#define SZ_sfx_DeathEggRiseQuiet 0xd3u
+#define SZ_sfx_MissileShoot 0xa0u
+#define SZ_sfx_Switch 0x5bu
+#define SZ_word_664D4 0x664d4u
+#define SZ_word_664DA 0x664dau
+#endif

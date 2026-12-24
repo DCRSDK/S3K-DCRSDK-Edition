@@ -1,0 +1,3 @@
+#include <stdint.h>
+uint64_t timer_us_gettime64(void);
+void thd_sleep(int);

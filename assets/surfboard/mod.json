@@ -1,0 +1,28 @@
+{
+	"Metadata":
+	{
+		"Name": "S3 Surfboard Sprites",
+		"Author": "iCloudius",
+		"Description": "Adds Sonic 3 sprites to the surfboard intro",
+		"ModVersion": "1.21",
+		"GameVersion": "21.09.28.0"
+ 	},
+	 "Settings":
+	 {
+		 "Group1":
+		 [
+			 {
+				 "InternalName": "Sonic sprites",
+				 "DisplayName": "Sonic Sprites:",
+				 "Variable": "S_sprite_type",
+				 "DefaultValue": "1",
+				 "Category": "General",
+				 "Options":
+				 {
+					 "0": "Proto",
+					 "1": "Final"
+				 }
+			 }						
+		 ]
+	 }
+ }

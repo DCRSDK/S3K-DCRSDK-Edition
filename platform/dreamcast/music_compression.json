@@ -1,0 +1,722 @@
+[
+  {
+    "signal": 5304796740142,
+    "error": 8914533012,
+    "max_error": 2428,
+    "file": "01-00.s3p",
+    "snr_db": 27.74570150443486,
+    "raw_loop_delta": 149
+  },
+  {
+    "signal": 4829853427661,
+    "error": 7830946859,
+    "max_error": 2915,
+    "file": "01-08.s3p",
+    "snr_db": 27.901196745026624,
+    "raw_loop_delta": 85
+  },
+  {
+    "signal": 6594506021897,
+    "error": 12407667433,
+    "max_error": 2930,
+    "file": "02-00.s3p",
+    "snr_db": 27.254921247610362,
+    "raw_loop_delta": 385
+  },
+  {
+    "signal": 6105749160599,
+    "error": 11170049442,
+    "max_error": 2565,
+    "file": "02-08.s3p",
+    "snr_db": 27.37683862990918,
+    "raw_loop_delta": 32
+  },
+  {
+    "signal": 5069897532449,
+    "error": 9580484747,
+    "max_error": 2375,
+    "file": "03-00.s3p",
+    "snr_db": 27.23611698130901,
+    "raw_loop_delta": 112
+  },
+  {
+    "signal": 4618419098705,
+    "error": 8520262812,
+    "max_error": 3948,
+    "file": "03-08.s3p",
+    "snr_db": 27.34040349431327,
+    "raw_loop_delta": 56
+  },
+  {
+    "signal": 6125244869090,
+    "error": 15465598603,
+    "max_error": 2923,
+    "file": "04-00.s3p",
+    "snr_db": 25.977567209574097,
+    "raw_loop_delta": 11
+  },
+  {
+    "signal": 5398856291071,
+    "error": 13569571562,
+    "max_error": 2293,
+    "file": "04-08.s3p",
+    "snr_db": 25.997356316926886,
+    "raw_loop_delta": 13
+  },
+  {
+    "signal": 5866871859267,
+    "error": 13681489964,
+    "max_error": 2750,
+    "file": "05-00.s3p",
+    "snr_db": 26.32273206509881,
+    "raw_loop_delta": 71
+  },
+  {
+    "signal": 5230763228645,
+    "error": 12988287520,
+    "max_error": 3349,
+    "file": "05-08.s3p",
+    "snr_db": 26.050131680816456,
+    "raw_loop_delta": 734
+  },
+  {
+    "signal": 5242240841408,
+    "error": 12535876114,
+    "max_error": 2492,
+    "file": "06-00.s3p",
+    "snr_db": 26.213622780636825,
+    "raw_loop_delta": 85
+  },
+  {
+    "signal": 4590015665436,
+    "error": 11321188614,
+    "max_error": 2142,
+    "file": "06-08.s3p",
+    "snr_db": 26.079221418436298,
+    "raw_loop_delta": 7
+  },
+  {
+    "signal": 8317713860221,
+    "error": 30119984842,
+    "max_error": 3214,
+    "file": "07-00.s3p",
+    "snr_db": 24.411492270432127,
+    "raw_loop_delta": 556
+  },
+  {
+    "signal": 7758232930157,
+    "error": 29406045396,
+    "max_error": 4750,
+    "file": "07-08.s3p",
+    "snr_db": 24.213261912027136,
+    "raw_loop_delta": 12
+  },
+  {
+    "signal": 7246170901970,
+    "error": 30671562659,
+    "max_error": 3358,
+    "file": "08-00.s3p",
+    "snr_db": 23.73372669675101,
+    "raw_loop_delta": 558
+  },
+  {
+    "signal": 6911903878150,
+    "error": 29435786686,
+    "max_error": 4709,
+    "file": "08-08.s3p",
+    "snr_db": 23.707220428662268,
+    "raw_loop_delta": 28
+  },
+  {
+    "signal": 4519064694305,
+    "error": 17833724289,
+    "max_error": 3286,
+    "file": "09-00.s3p",
+    "snr_db": 24.038065105498845,
+    "raw_loop_delta": 43
+  },
+  {
+    "signal": 3900521495318,
+    "error": 16250066122,
+    "max_error": 3679,
+    "file": "09-08.s3p",
+    "snr_db": 23.802675431145104,
+    "raw_loop_delta": 150
+  },
+  {
+    "signal": 5973891775772,
+    "error": 24364219258,
+    "max_error": 3179,
+    "file": "0a-00.s3p",
+    "snr_db": 23.89504851431689,
+    "raw_loop_delta": 206
+  },
+  {
+    "signal": 5169166068216,
+    "error": 21795806502,
+    "max_error": 3549,
+    "file": "0a-08.s3p",
+    "snr_db": 23.75047541151909,
+    "raw_loop_delta": 360
+  },
+  {
+    "signal": 25527685141175,
+    "error": 25581765690,
+    "max_error": 6599,
+    "file": "0b-00.s3p",
+    "snr_db": 29.99080917821785,
+    "raw_loop_delta": 321
+  },
+  {
+    "signal": 24104383507509,
+    "error": 21389665087,
+    "max_error": 4944,
+    "file": "0b-08.s3p",
+    "snr_db": 30.518920438961832,
+    "raw_loop_delta": 409
+  },
+  {
+    "signal": 18796863343648,
+    "error": 25099100846,
+    "max_error": 5281,
+    "file": "0c-00.s3p",
+    "snr_db": 28.74427220512153,
+    "raw_loop_delta": 161
+  },
+  {
+    "signal": 17571468340886,
+    "error": 21975949583,
+    "max_error": 5761,
+    "file": "0c-08.s3p",
+    "snr_db": 29.028604043041305,
+    "raw_loop_delta": 214
+  },
+  {
+    "signal": 10773656378200,
+    "error": 32828722890,
+    "max_error": 3954,
+    "file": "0d-00.s3p",
+    "snr_db": 25.161091317272422,
+    "raw_loop_delta": 59
+  },
+  {
+    "signal": 9474961279776,
+    "error": 30327046582,
+    "max_error": 3159,
+    "file": "0d-08.s3p",
+    "snr_db": 24.947473255269934,
+    "raw_loop_delta": 875
+  },
+  {
+    "signal": 7591932460998,
+    "error": 26032821122,
+    "max_error": 3274,
+    "file": "0e-00.s3p",
+    "snr_db": 24.648311016478416,
+    "raw_loop_delta": 15
+  },
+  {
+    "signal": 6829314661804,
+    "error": 24608944604,
+    "max_error": 3251,
+    "file": "0e-08.s3p",
+    "snr_db": 24.432841347170616,
+    "raw_loop_delta": 1
+  },
+  {
+    "signal": 3902431988242,
+    "error": 5522638432,
+    "max_error": 3145,
+    "file": "0f-00.s3p",
+    "snr_db": 28.49188732069994,
+    "raw_loop_delta": 15
+  },
+  {
+    "signal": 3532664118845,
+    "error": 5411241806,
+    "max_error": 2896,
+    "file": "0f-08.s3p",
+    "snr_db": 28.148054060485585,
+    "raw_loop_delta": 8
+  },
+  {
+    "signal": 4635643716415,
+    "error": 5988610800,
+    "max_error": 2770,
+    "file": "10-00.s3p",
+    "snr_db": 28.887839606341036,
+    "raw_loop_delta": 472
+  },
+  {
+    "signal": 4194597946880,
+    "error": 5647886094,
+    "max_error": 2808,
+    "file": "10-08.s3p",
+    "snr_db": 28.708044106150655,
+    "raw_loop_delta": 30
+  },
+  {
+    "signal": 4288544139820,
+    "error": 17319039351,
+    "max_error": 2457,
+    "file": "11-00.s3p",
+    "snr_db": 23.937860854203414,
+    "raw_loop_delta": 135
+  },
+  {
+    "signal": 3828768613194,
+    "error": 15108316085,
+    "max_error": 2408,
+    "file": "11-08.s3p",
+    "snr_db": 24.038430588629787,
+    "raw_loop_delta": 112
+  },
+  {
+    "signal": 5198743664482,
+    "error": 22691426769,
+    "max_error": 2620,
+    "file": "12-00.s3p",
+    "snr_db": 23.600366002339253,
+    "raw_loop_delta": 69
+  },
+  {
+    "signal": 4472002393013,
+    "error": 19792329698,
+    "max_error": 2726,
+    "file": "12-08.s3p",
+    "snr_db": 23.540051105086164,
+    "raw_loop_delta": 71
+  },
+  {
+    "signal": 3256814299595,
+    "error": 6706812956,
+    "max_error": 2645,
+    "file": "13-00.s3p",
+    "snr_db": 26.862768015989445,
+    "raw_loop_delta": 360
+  },
+  {
+    "signal": 3019064988983,
+    "error": 5963597842,
+    "max_error": 2619,
+    "file": "13-08.s3p",
+    "snr_db": 27.043641129140216,
+    "raw_loop_delta": 28
+  },
+  {
+    "signal": 2414994777138,
+    "error": 7227050834,
+    "max_error": 2410,
+    "file": "14-00.s3p",
+    "snr_db": 25.239550863568585,
+    "raw_loop_delta": 303
+  },
+  {
+    "signal": 2282926390069,
+    "error": 6115967524,
+    "max_error": 2134,
+    "file": "14-08.s3p",
+    "snr_db": 25.720267378392986,
+    "raw_loop_delta": 5
+  },
+  {
+    "signal": 7229815377742,
+    "error": 124636229173,
+    "max_error": 4361,
+    "file": "15-00.s3p",
+    "snr_db": 17.634829060961263,
+    "raw_loop_delta": 1217
+  },
+  {
+    "signal": 6609577846487,
+    "error": 106861115183,
+    "max_error": 4571,
+    "file": "15-08.s3p",
+    "snr_db": 17.91354019909489,
+    "raw_loop_delta": 1170
+  },
+  {
+    "signal": 4802584990472,
+    "error": 11430626340,
+    "max_error": 3062,
+    "file": "16-00.s3p",
+    "snr_db": 26.234050310631392,
+    "raw_loop_delta": 36
+  },
+  {
+    "signal": 4456775822784,
+    "error": 10301255990,
+    "max_error": 3975,
+    "file": "16-08.s3p",
+    "snr_db": 26.3613060980448,
+    "raw_loop_delta": 108
+  },
+  {
+    "signal": 2574498800101,
+    "error": 9006925391,
+    "max_error": 2891,
+    "file": "17-00.s3p",
+    "snr_db": 24.561161284773977,
+    "raw_loop_delta": 61
+  },
+  {
+    "signal": 2271313434584,
+    "error": 7741985960,
+    "max_error": 2808,
+    "file": "17-08.s3p",
+    "snr_db": 24.674246903226962,
+    "raw_loop_delta": 452
+  },
+  {
+    "signal": 2767855260184,
+    "error": 8266906835,
+    "max_error": 2675,
+    "file": "18-00.s3p",
+    "snr_db": 25.248003324442934,
+    "raw_loop_delta": 53
+  },
+  {
+    "signal": 2432977636347,
+    "error": 7249569429,
+    "max_error": 2183,
+    "file": "18-08.s3p",
+    "snr_db": 25.258259035186526,
+    "raw_loop_delta": 49
+  },
+  {
+    "signal": 3758353923655,
+    "error": 14350760537,
+    "max_error": 3328,
+    "file": "19-00.s3p",
+    "snr_db": 24.18122757465747,
+    "raw_loop_delta": 69
+  },
+  {
+    "signal": 3327307625782,
+    "error": 12133634408,
+    "max_error": 2514,
+    "file": "19-08.s3p",
+    "snr_db": 24.381020500512392,
+    "raw_loop_delta": 30
+  },
+  {
+    "signal": 9762716994751,
+    "error": 31876507463,
+    "max_error": 4400,
+    "file": "1a-00.s3p",
+    "snr_db": 24.860999679779503,
+    "raw_loop_delta": 2092
+  },
+  {
+    "signal": 8642386904108,
+    "error": 27295107760,
+    "max_error": 3836,
+    "file": "1a-08.s3p",
+    "snr_db": 25.00548891770076,
+    "raw_loop_delta": 706
+  },
+  {
+    "signal": 10091549892097,
+    "error": 11542030236,
+    "max_error": 4556,
+    "file": "1b-00.s3p",
+    "snr_db": 29.41675664006613,
+    "raw_loop_delta": 23
+  },
+  {
+    "signal": 8577370527879,
+    "error": 9631966577,
+    "max_error": 3792,
+    "file": "1b-08.s3p",
+    "snr_db": 29.496392043578318,
+    "raw_loop_delta": 679
+  },
+  {
+    "signal": 6063038395462,
+    "error": 12796801099,
+    "max_error": 2672,
+    "file": "1c-00.s3p",
+    "snr_db": 26.755888987535457,
+    "raw_loop_delta": 1105
+  },
+  {
+    "signal": 5756013356085,
+    "error": 11324571923,
+    "max_error": 2784,
+    "file": "1c-08.s3p",
+    "snr_db": 27.06099998639972,
+    "raw_loop_delta": 446
+  },
+  {
+    "signal": 6337267483460,
+    "error": 22221516875,
+    "max_error": 3161,
+    "file": "1d-00.s3p",
+    "snr_db": 24.551283369910756,
+    "raw_loop_delta": 1390
+  },
+  {
+    "signal": 5754621920997,
+    "error": 20149051970,
+    "max_error": 3585,
+    "file": "1d-08.s3p",
+    "snr_db": 24.557621786959764,
+    "raw_loop_delta": 568
+  },
+  {
+    "signal": 4393856935081,
+    "error": 12179519642,
+    "max_error": 2891,
+    "file": "1e-00.s3p",
+    "snr_db": 25.57215751953084,
+    "raw_loop_delta": 80
+  },
+  {
+    "signal": 1482115943056,
+    "error": 6303199036,
+    "max_error": 2411,
+    "file": "1f-00.s3p",
+    "snr_db": 23.7132115793634,
+    "raw_loop_delta": 49
+  },
+  {
+    "signal": 1306315049420,
+    "error": 5326721542,
+    "max_error": 3134,
+    "file": "1f-08.s3p",
+    "snr_db": 23.895879358353106,
+    "raw_loop_delta": 4
+  },
+  {
+    "signal": 8399825569948,
+    "error": 48852709618,
+    "max_error": 3739,
+    "file": "20-00.s3p",
+    "snr_db": 22.353816107456737,
+    "raw_loop_delta": 13
+  },
+  {
+    "signal": 7372736734016,
+    "error": 41411109312,
+    "max_error": 3953,
+    "file": "20-08.s3p",
+    "snr_db": 22.505118619283614,
+    "raw_loop_delta": 1
+  },
+  {
+    "signal": 8022686240581,
+    "error": 25080305036,
+    "max_error": 3491,
+    "file": "21-00.s3p",
+    "snr_db": 25.04986993459976,
+    "raw_loop_delta": 213
+  },
+  {
+    "signal": 7212963543684,
+    "error": 21746427985,
+    "max_error": 2958,
+    "file": "21-08.s3p",
+    "snr_db": 25.207258061501555,
+    "raw_loop_delta": 114
+  },
+  {
+    "signal": 3922874976719,
+    "error": 15681856079,
+    "max_error": 2280,
+    "file": "22-00.s3p",
+    "snr_db": 23.98207003466268,
+    "raw_loop_delta": 192
+  },
+  {
+    "signal": 3638431746956,
+    "error": 13014591845,
+    "max_error": 2175,
+    "file": "22-08.s3p",
+    "snr_db": 24.464836798359215,
+    "raw_loop_delta": 109
+  },
+  {
+    "signal": 10447745712319,
+    "error": 21082309703,
+    "max_error": 2381,
+    "file": "23-00.s3p",
+    "snr_db": 26.95104404857772,
+    "raw_loop_delta": 150
+  },
+  {
+    "signal": 9612082360430,
+    "error": 18523651607,
+    "max_error": 2474,
+    "file": "23-08.s3p",
+    "snr_db": 27.15090879184261,
+    "raw_loop_delta": 288
+  },
+  {
+    "signal": 5286363473547,
+    "error": 11631191600,
+    "max_error": 2506,
+    "file": "24-00.s3p",
+    "snr_db": 26.57532810634571,
+    "raw_loop_delta": 47
+  },
+  {
+    "signal": 4734628347078,
+    "error": 10220748837,
+    "max_error": 2201,
+    "file": "24-08.s3p",
+    "snr_db": 26.65803177835759,
+    "raw_loop_delta": 52
+  },
+  {
+    "signal": 2412058297455,
+    "error": 8250032088,
+    "max_error": 2707,
+    "file": "25-00.s3p",
+    "snr_db": 24.659321624182713,
+    "raw_loop_delta": 38
+  },
+  {
+    "signal": 2273951831196,
+    "error": 7226842352,
+    "max_error": 4115,
+    "file": "25-08.s3p",
+    "snr_db": 24.978326798281117,
+    "raw_loop_delta": 41
+  },
+  {
+    "signal": 11365874480994,
+    "error": 24048203208,
+    "max_error": 3039,
+    "file": "26-00.s3p",
+    "snr_db": 26.745202225461426,
+    "raw_loop_delta": 58
+  },
+  {
+    "signal": 10713819152628,
+    "error": 22481629398,
+    "max_error": 4042,
+    "file": "26-08.s3p",
+    "snr_db": 26.781165269447833,
+    "raw_loop_delta": 9
+  },
+  {
+    "signal": 547270276428,
+    "error": 1694005394,
+    "max_error": 2336,
+    "file": "27-00.s3p",
+    "snr_db": 25.09287072335551,
+    "raw_loop_delta": 15
+  },
+  {
+    "signal": 948682879124,
+    "error": 2057525974,
+    "max_error": 3260,
+    "file": "28-00.s3p",
+    "snr_db": 26.637757365321136,
+    "raw_loop_delta": 32
+  },
+  {
+    "signal": 488500732692,
+    "error": 841197046,
+    "max_error": 2313,
+    "file": "29-00.s3p",
+    "snr_db": 27.63967480523084,
+    "raw_loop_delta": 90
+  },
+  {
+    "signal": 478702436738,
+    "error": 1577604041,
+    "max_error": 2039,
+    "file": "2a-00.s3p",
+    "snr_db": 24.820676281409963,
+    "raw_loop_delta": 434
+  },
+  {
+    "signal": 250214152922,
+    "error": 2097832492,
+    "max_error": 3583,
+    "file": "2b-00.s3p",
+    "snr_db": 20.765410635131193,
+    "raw_loop_delta": 91
+  },
+  {
+    "signal": 1752888125797,
+    "error": 6922541171,
+    "max_error": 3101,
+    "file": "2c-00.s3p",
+    "snr_db": 24.034886517539952,
+    "raw_loop_delta": 201
+  },
+  {
+    "signal": 1579984476797,
+    "error": 5966529015,
+    "max_error": 3363,
+    "file": "2c-08.s3p",
+    "snr_db": 24.22931063149379,
+    "raw_loop_delta": 218
+  },
+  {
+    "signal": 4202074743283,
+    "error": 11616088595,
+    "max_error": 2749,
+    "file": "2d-00.s3p",
+    "snr_db": 25.58403857337098,
+    "raw_loop_delta": 89
+  },
+  {
+    "signal": 2767855260184,
+    "error": 8266906835,
+    "max_error": 2675,
+    "file": "2e-00.s3p",
+    "snr_db": 25.248003324442934,
+    "raw_loop_delta": 53
+  },
+  {
+    "signal": 4216284844178,
+    "error": 5170506505,
+    "max_error": 2940,
+    "file": "2f-00.s3p",
+    "snr_db": 29.113968544554304,
+    "raw_loop_delta": 533
+  },
+  {
+    "signal": 7447772769456,
+    "error": 21681858349,
+    "max_error": 3285,
+    "file": "30-00.s3p",
+    "snr_db": 25.359299151292575,
+    "raw_loop_delta": 1140
+  },
+  {
+    "signal": 1567331377736,
+    "error": 11729580660,
+    "max_error": 3839,
+    "file": "31-00.s3p",
+    "snr_db": 21.258783421018904,
+    "raw_loop_delta": 89
+  },
+  {
+    "signal": 1487430983797,
+    "error": 6066483117,
+    "max_error": 3775,
+    "file": "32-00.s3p",
+    "snr_db": 23.894998304815516,
+    "raw_loop_delta": 28
+  },
+  {
+    "signal": 18133789820109,
+    "error": 93250840836,
+    "max_error": 3083,
+    "file": "dc-00.s3p",
+    "snr_db": 22.888358212281933,
+    "raw_loop_delta": 51
+  },
+  {
+    "signal": 160142617484,
+    "error": 960774008,
+    "max_error": 1426,
+    "file": "ff-00.s3p",
+    "snr_db": 22.21885677141341,
+    "raw_loop_delta": 110
+  }
+]

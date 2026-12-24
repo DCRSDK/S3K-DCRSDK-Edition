@@ -1,0 +1,4 @@
+#ifndef S3K_WIN32_RESOURCE_H
+#define S3K_WIN32_RESOURCE_H
+#define IDI_DCRSDK 101
+#endif

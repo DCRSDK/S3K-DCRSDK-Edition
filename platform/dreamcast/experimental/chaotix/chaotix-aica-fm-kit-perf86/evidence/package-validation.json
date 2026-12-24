@@ -1,0 +1,88 @@
+{
+  "date": "2026-10-16",
+  "status": "package-verified; not a receiving-port integration or hardware acceptance",
+  "source": "37 reference files byte-identical to sealed component-checkpoint86/source",
+  "archive_extraction": "Host transport and generator commands ran from a fresh extracted package",
+  "host": "macOS arm64; Clang ASan/UBSan; Python 3.14; NumPy 2.4.2; host liblz4",
+  "transport": {
+    "status": "host-model-passed-not-hardware-acceptance",
+    "inputs": {
+      "rom": "70e1a92a982f2684be3bc315267e545fb9c530d533fd62b6d38bb625541ed957",
+      "bank": "c4682eb2511c80e0118c9694246b40b96e28baaeac1ff2387cbd59b8f2850b34",
+      "reference_pcm8": "8bebf44d8d3567390c977d3f1a832cb1f8344b01a8b7cb4eedf1deb269798233"
+    },
+    "runs": [
+      "transport",
+      "stream-1",
+      "stream-3",
+      "stream-5",
+      "stream-35"
+    ]
+  },
+  "streams": [
+    {
+      "request": "1",
+      "submitted": "254096",
+      "late": "0",
+      "waits": "0",
+      "buffer_waits": "0",
+      "pending_max": "0",
+      "hash": "c3a7a315e704c9e3"
+    },
+    {
+      "request": "3",
+      "submitted": "295496",
+      "late": "0",
+      "waits": "0",
+      "buffer_waits": "0",
+      "pending_max": "0",
+      "hash": "54f72a13fa9be97a"
+    },
+    {
+      "request": "5",
+      "submitted": "260257",
+      "late": "0",
+      "waits": "0",
+      "buffer_waits": "0",
+      "pending_max": "0",
+      "hash": "80b41f9567a44eed"
+    },
+    {
+      "request": "35",
+      "submitted": "163165",
+      "late": "0",
+      "waits": "0",
+      "buffer_waits": "0",
+      "pending_max": "0",
+      "hash": "3b250ee3032847d5"
+    }
+  ],
+  "bank_generation_smoke": {
+    "input": "One actual normalized instrument/octave/group from the existing bank; no invented timbre",
+    "patches": 1,
+    "waves": 4,
+    "bank_sha256": "8dee638200837833657e700908f7b52d0a328d382673c13a7cbe52f50da1c68a",
+    "inventory_sha256": "a0d1963a2c39f1bfefcdc385b8db1ae1a1e8293f116d15782bb3dff4c3339d61",
+    "decode": "Production loader/decoder: all 4 waves equal precompression PCM8 under ASan/UBSan",
+    "scope": "Packaging/build/decoder smoke only; not a complete inventory or synthesis fidelity test"
+  },
+  "sh4": {
+    "kos_commit": "4109f29dea93c3f1706dce2181d572ea4c4e8b0d",
+    "result": "sample_bank.c, sample_voices.c, sample_aica.c, aica.c and examples/runtime_hooks.c compile with -Wall -Wextra -Werror",
+    "scope": "Object compilation, not a newly linked receiving game"
+  },
+  "excluded": [
+    "ROM",
+    "generated sound banks",
+    "sample audio",
+    "SDK/firmware",
+    "compiled objects/executables",
+    "saves"
+  ],
+  "not_performed": [
+    "New connected gameplay",
+    "Physical Dreamcast audio acceptance",
+    "Linux host execution",
+    "Another game integration"
+  ]
+}

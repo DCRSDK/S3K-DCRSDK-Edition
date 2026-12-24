@@ -1,0 +1,10 @@
+# Your own dumps and packs: never committed.
+*.md
+!README.md
+*.bin
+*.gen
+*.smd
+*.iso
+*.gcm
+/jam/
+/build/
