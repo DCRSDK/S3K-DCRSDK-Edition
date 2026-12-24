@@ -94,8 +94,8 @@ On Linux and macOS the command is `sudo dkp-pacman -S --needed switch-dev`. The 
 ### 2. Get the source
 
 ```sh
-git clone https://github.com/press-enter-studios/Sonic3K-C-DCRSDK-Edition.git
-cd Sonic3K-C-DCRSDK-Edition
+git clone https://github.com/DCRSDK/S3K-DCRSDK-Edition.git
+cd S3K-DCRSDK-Edition
 ```
 
 ### 3. Build

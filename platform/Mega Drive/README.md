@@ -191,7 +191,7 @@ Then put the new `.bps` in this folder in place of the old one.
   what it makes and how to run it. For example, in the skdisasm folder, this makes the title screen's words again:
 
 ```sh
-python3 DCRSDK/tools/build_sk_title_md.py /path/to/Sonic3K-C-DCRSDK-Edition
+python3 DCRSDK/tools/build_sk_title_md.py /path/to/S3K-DCRSDK-Edition
 ```
 
 - About 14 KB of the ROM is free.

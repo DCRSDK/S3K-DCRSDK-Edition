@@ -101,8 +101,8 @@ Python 3 makes the disc. On Linux and macOS, use the system's own.
 ### 2. Get the source
 
 ```sh
-git clone https://github.com/press-enter-studios/Sonic3K-C-DCRSDK-Edition.git
-cd Sonic3K-C-DCRSDK-Edition
+git clone https://github.com/DCRSDK/S3K-DCRSDK-Edition.git
+cd S3K-DCRSDK-Edition
 ```
 
 ### 3. Build the disc

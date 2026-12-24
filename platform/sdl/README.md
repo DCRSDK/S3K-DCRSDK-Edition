@@ -18,7 +18,7 @@ This folder's frontend, `s3k_sdl.c`, is shared with Linux, which has [its own pa
 ## Testers wanted
 
 This version builds, but nobody has played it on a Mac yet, so there's no ready-made app to download. If you have a Mac,
-please [build it](#building) and [tell us how it goes](https://github.com/press-enter-studios/Sonic3K-C-DCRSDK-Edition/issues), good or bad. It helps to know:
+please [build it](#building) and [tell us how it goes](https://github.com/DCRSDK/S3K-DCRSDK-Edition/issues), good or bad. It helps to know:
 
 - your Mac and its macOS version
 - whether it starts, finds your ROM, and runs at full speed
@@ -108,8 +108,8 @@ brew install sdl2
 ### 2. Get the source
 
 ```sh
-git clone https://github.com/press-enter-studios/Sonic3K-C-DCRSDK-Edition.git
-cd Sonic3K-C-DCRSDK-Edition
+git clone https://github.com/DCRSDK/S3K-DCRSDK-Edition.git
+cd S3K-DCRSDK-Edition
 ```
 
 ### 3. Build

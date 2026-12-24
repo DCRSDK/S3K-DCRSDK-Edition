@@ -25,7 +25,7 @@ Each page has everything for that platform: how to play, the controls, and how t
 
 ## Download
 
-These are ready to play, on the **[releases page](https://github.com/press-enter-studios/Sonic3K-C-DCRSDK-Edition/releases)**. None of them includes a ROM.
+These are ready to play, on the **[releases page](https://github.com/DCRSDK/S3K-DCRSDK-Edition/releases)**. None of them includes a ROM.
 
 | Platform | Download |
 |---|---|
@@ -102,8 +102,8 @@ menu.
 Every platform's page has its own build instructions. Get the source first:
 
 ```sh
-git clone https://github.com/press-enter-studios/Sonic3K-C-DCRSDK-Edition.git
-cd Sonic3K-C-DCRSDK-Edition
+git clone https://github.com/DCRSDK/S3K-DCRSDK-Edition.git
+cd S3K-DCRSDK-Edition
 ```
 
 | Platform | Tools | Command |
@@ -159,7 +159,7 @@ The Dreamcast has its own copy of the game, tuned for the console, and the Mega 
 
 ## Reporting a problem
 
-[Open an issue](https://github.com/press-enter-studios/Sonic3K-C-DCRSDK-Edition/issues) with your platform, the edition and character, the zone and act, and what happened. If the
+[Open an issue](https://github.com/DCRSDK/S3K-DCRSDK-Edition/issues) with your platform, the edition and character, the zone and act, and what happened. If the
 game stopped with a message, include it, and the `s3k-unmapped.txt` file if there is one. **Please don't attach a ROM.**
 
 ## Credits and licences

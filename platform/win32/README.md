@@ -100,8 +100,8 @@ pacman -S --needed mingw-w64-ucrt-x86_64-gcc
 ### 2. Get the source
 
 ```sh
-git clone https://github.com/press-enter-studios/Sonic3K-C-DCRSDK-Edition.git
-cd Sonic3K-C-DCRSDK-Edition
+git clone https://github.com/DCRSDK/S3K-DCRSDK-Edition.git
+cd S3K-DCRSDK-Edition
 ```
 
 ### 3. Build
