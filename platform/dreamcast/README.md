@@ -11,7 +11,7 @@ made from it.
 <!-- Replace AUTOBUILDER_LINK_HERE with the real address -->
 ### [Open the Dreamcast disc builder](https://colab.research.google.com/drive/1g0d2M3d1r5fLLA4CSCnpzs5f-lfobivL?usp=sharing)
 
-Choose **Runtime > Run all**, give it your ROM, and leave the tab open. It takes about half an hour, most
+Choose **Runtime > Run all**, give it your ROM, and leave the tab open. It takes about an hour, most
 of it recording the music from your ROM. The disc image (a `.cdi`, about 295 MB) downloads at the end.
 
 To build it yourself, see [Building](#building).
