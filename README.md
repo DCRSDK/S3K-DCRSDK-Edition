@@ -8,6 +8,19 @@ everything below. The Mega Drive version brings the same edition back to the ori
 
 **It comes without a ROM. You need your own copy of the game.**
 
+## AI Disclosure
+
+This project was made with the help of AI. The original game was translated to C from Sonic Retro's disassembly, and brought
+to each platform, using Claude (mostly Opus 5.5, with some Opus 5.6 towards the end) and a little Sol 6.2. Tongara's
+additions, which include the options screen, the longer openings, the bug fixes, the sound work and the console timing, were
+made with Claude Code (using Opus 5.5 and Opus 5.6).
+
+The PC version's console timing was checked against the original game running in Genesis Plus GX, a Mega Drive emulator. The
+game has also been played by people throughout, on PC and on real consoles. The table below says how each platform has been
+tested.
+
+If this use of AI is in conflict with your personal beliefs or values, please leave this page now. Thanks.
+
 ## Platforms
 
 Each page has everything for that platform: how to play, the controls, and how to build it.
