@@ -31,6 +31,16 @@ rom = pathlib.Path(o.rom).resolve()
 music, work, tools = root / 'disc/music', root / 'music_work', root / 'tools'
 sums = root / 'music_checksums.json'
 ROM_MD5 = 'c5b1c655c19f462ade0ac4e17a844d10'
+# TONGARA-EXTRAS: the ROM from Steam: that one but for a letter in Sonic 3's header, put right in a copy (src/dcrsdk_rom.c)
+STEAM_MD5 = 'cfcc692427348e58682230a27d9e365d'
+STEAM_LETTER = 0x2001f0
+
+def steam_rom_put_right(data):
+    data = bytearray(data)
+    data[STEAM_LETTER:STEAM_LETTER + 1] = b'U'
+    copy = work / 'steam-rom.bin'
+    copy.write_bytes(data)
+    return copy
 
 def stop(text):
     sys.exit('\nSTOPPED: ' + text)
@@ -101,12 +111,16 @@ def finished(name, full_quality):
         return f.read(4) == (b'S3P2' if name in full_quality else b'S3A4')
 
 def main():
+    global rom
     jobs, full_quality = song_jobs(), kept()
     if o.list:
         print('\n'.join(jobs))
         return
     if not rom.exists():
         stop('no ROM at %s' % rom)
+    if hashlib.md5(rom.read_bytes()).hexdigest() == STEAM_MD5:         # TONGARA-EXTRAS
+        work.mkdir(exist_ok=True)
+        rom = steam_rom_put_right(rom.read_bytes())
     if hashlib.md5(rom.read_bytes()).hexdigest() != ROM_MD5:
         stop('%s is not the 4 MB Sonic 3 & Knuckles ROM (its MD5 should be %s).' % (rom.name, ROM_MD5))
     known = json.loads(sums.read_text()) if sums.exists() else {}

@@ -406,7 +406,7 @@ static int find_roms(int *sk_alone) {
         while ((e=readdir(d)) && !(combo||(sk&&s3))) {
             char p[256];snprintf(p,sizeof p,"%s/%s",dirs[i],e->d_name);size_t n=file_size(p);
             if (n==0x400000u) {                                   /* Sonic 3 & Knuckles lock-on combination */
-                if (!combo && read_exact(p,rom_image,n) && s3k_crc32(rom_image,n)==UINT32_C(0x63522553)) combo=1;
+                if (!combo && read_exact(p,rom_image,n) && dcrsdk_rom_crc32(rom_image,n)==UINT32_C(0x63522553)) combo=1;   /* TONGARA-EXTRAS: Steam's ROM too */
             } else if (n==0x200000u) {                            /* Sonic & Knuckles or Sonic 3 */
 #if DCRSDK_ROM_NO_STAGE
                 /* TONGARA-EXTRAS: read into the half not yet holding a found image (Sonic 3's upper half while it is
@@ -414,13 +414,13 @@ static int find_roms(int *sk_alone) {
                    or anything else, is left where nothing found lives */
                 uint8_t *at=s3?rom_image:rom_image+0x200000;
                 if (read_exact(p,at,n)) {
-                    uint32_t crc=s3k_crc32(at,n);
+                    uint32_t crc=dcrsdk_rom_crc32(at,n);
                     if (crc==UINT32_C(0x0658f691) && !sk) {if(at!=rom_image)memcpy(rom_image,at,n);sk=1;}
                     else if (crc==UINT32_C(0x9bc192ce) && !s3) {s3=1;}
                 }
 #else
                 if (read_exact(p,rom_half,n)) {
-                    uint32_t crc=s3k_crc32(rom_half,n);
+                    uint32_t crc=dcrsdk_rom_crc32(rom_half,n);
                     if (crc==UINT32_C(0x0658f691) && !sk) {memcpy(rom_image,rom_half,n);sk=1;}
                     else if (crc==UINT32_C(0x9bc192ce) && !s3) {memcpy(rom_image+0x200000,rom_half,n);s3=1;}
                 }

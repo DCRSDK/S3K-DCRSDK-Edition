@@ -76,19 +76,22 @@ static S3kResult title_header(S3kVdp *v) {
 }
 #if S3K_TONGARA_EXTRAS && DCRSDK_CREDITS_SCREEN
 /* TONGARA-EXTRAS: with CREDITS as a third choice the lines sit closer: ORIGINAL EDITION where it was, the rest under
- * it a row nearer (two where the frontend offers SCREEN) */
+ * it a row nearer. The choices are on the same rows everywhere; where the frontend offers SCREEN only the help lines
+ * close up, to leave room for its keys */
 #define EDITION_CHOICES 3u
 #define CREDITS_CHOICE 2u
-static unsigned dcrsdk_row(void) {return 16u-rows_up();}
-static unsigned credits_row(void) {return 21u-2u*rows_up();}
+static unsigned dcrsdk_row(void) {return 16u;}
+static unsigned credits_row(void) {return 21u;}
 static S3kResult credits_line(S3kVdp *v,unsigned selected) {
     return text(v,credits_row(),selected==CREDITS_CHOICE?"* CREDITS *":"  CREDITS  ",selected==CREDITS_CHOICE?0x6000:0);
 }
-#define HELP_ROW (24u-2u*rows_up())
+#define HELP_ROW (24u-rows_up())
+#define KEYS_ROW 26u
 #else
 #define EDITION_CHOICES 2u
 #define dcrsdk_row() (17u-rows_up())
 #define HELP_ROW (23u-2u*rows_up())
+#define KEYS_ROW 25u
 #endif
 S3kResult s3k_edition_menu_draw(S3kVdp *v,unsigned selected) {
     if(!v||!v->memory||selected>=EDITION_CHOICES)return S3K_BAD_ARGUMENT;
@@ -127,7 +130,7 @@ S3kResult s3k_edition_menu_draw(S3kVdp *v,unsigned selected) {
     TRY(text(v,HELP_ROW+2u,"START OR FACE BUTTONS TO BEGIN",0));
 #endif
 #if S3K_TONGARA_EXTRAS
-    if (rows_up()) TRY(text(v,25,"F4 WINDOW SIZE   F5 SCREEN TYPE",0));                                             /* TONGARA-EXTRAS: SCREEN key */
+    if (rows_up()) TRY(text(v,KEYS_ROW,"F4 WINDOW SIZE   F5 SCREEN TYPE",0));                                             /* TONGARA-EXTRAS: SCREEN key */
 #endif
     return S3K_OK;
 }
