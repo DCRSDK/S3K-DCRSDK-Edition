@@ -13,7 +13,8 @@ everything below. The Mega Drive version brings the same edition back to the ori
 This project was made with the help of AI. The original game was translated to C from Sonic Retro's disassembly, and brought
 to each platform, using Claude (mostly Opus 5.5, with some Opus 5.6 towards the end) and a little Sol 6.2. Tongara's
 additions, which include the options screen, the longer openings, the bug fixes, the sound work and the console timing, were
-made with the help of Claude Code (using Opus 5.5 and Opus 5.6).
+made with the help of Claude Code (using Opus 5.5 and Opus 5.6). The options screen is based on Tongara's own code
+from earlier projects.
 
 The PC version's console timing was checked against the original game running in Genesis Plus GX, a Mega Drive emulator. The
 game has also been played by people throughout, on PC and on real consoles. The table below says how each platform has been
