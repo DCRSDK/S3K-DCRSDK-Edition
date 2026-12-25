@@ -98,7 +98,7 @@ the Mega Drive patch needs the 4 MB ROM. ROM hacks and `.smd` files won't work.
   Super runs out in a boss fight, and Egg Robo never shows up with Robotnik's head.
 - **Full speed or the Mega Drive's:** play without slowdown, or with it just as the console has it.
 - **Clearer sound:** effects no longer cut into the music, on platforms with the power for it.
-- **And there's more to unlock.**
+- **And there's possibly more to unlock too,** if you work hard enough.
 
 Everything is set in **OPTIONS**, on the title screen, and a line along the bottom explains each choice. Some options depend
 on the platform, and each platform's page says what differs.
