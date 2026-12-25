@@ -53,7 +53,18 @@ for i,v in enumerate(manifest):
  box=v['source'];a=np.rot90(sheet[box[1]:box[3],box[0]:box[2]],v['rotation']);h,w=a.shape;b=np.zeros((80,80),np.uint8);x=v['x']+40;y=v['y']+40;b[y:y+h,x:x+w]=a;frames.append(b)
 # The eight peel-out poses, with each foot planted on the normal standing baseline.
 normal=indexed('sonic-sheet.png');ncells=json.loads((out/'sonic-cells.json').read_text());peels=[]
+# TONGARA-EXTRAS: PEEL_AS_THE_SHEET places each pose by its box on the sheet, where the body keeps still and only the
+# feet move, at the place the game's own running frames have there ($21-$24 flat, $25-$28 on a slope, which match the
+# sheet's boxes 38-45 pixel for pixel). The feet hanging under a slope pose's box are kept too. False: as it was, each
+# pose centred by its own width with its lowest pixel on the baseline, which moved the body from pose to pose.
+PEEL_AS_THE_SHEET=True
+PEEL_FLAT=(16,12);PEEL_SLOPE=(14,14)     # where a box's top left goes
+PEEL_HANGING=8                          # rows under the box to look in
 for c in range(46,54):
+ if PEEL_AS_THE_SHEET:
+  x,y,x1,y1=ncells[c]['box'];left,top=PEEL_FLAT if c<50 else PEEL_SLOPE
+  a=normal[y:y1+PEEL_HANGING,x:x1];h,w=a.shape;b=np.zeros((80,80),np.uint8);b[top:top+h,left:left+w]=a;peels.append(b)
+  continue
  x,y,x1,y1=ncells[c]['crop'];a=normal[y:y1,x:x1];h,w=a.shape;b=np.zeros((80,80),np.uint8);b[59-h:59,40-w//2:40-w//2+w]=a;peels.append(b)
 # Native map tables use signed relative 16-bit offsets. Both tables and tiles
 # are embedded in the executable at a read-only virtual ROM address.
@@ -78,6 +89,8 @@ def frame_data(a):
  assert len(tiles)<=32*32,(len(tiles)//32,a.shape)
  return struct.pack('>H',len(pieces))+b''.join(pieces),bytes(tiles)
 peels += [np.rot90(a,1).copy() for a in peels]
+if PEEL_AS_THE_SHEET:                    # TONGARA-EXTRAS: the game's steep slope frames, $2D-$30, are turned and a pixel up and left
+ peels[12:]=[np.roll(a,(-1,-1),(0,1)) for a in peels[12:]]
 mapcursor=534;max_tiles=0
 for i,a in enumerate(frames+peels):
  mapping,tiles=frame_data(a);base=0 if i<251 else 502;f=i if i<251 else i-251;offset=mapcursor-base;assert offset<32768
