@@ -80,15 +80,25 @@ the Mega Drive patch needs the 4 MB ROM. ROM hacks and `.smd` files won't work.
 ## What's new
 
 - **More moves for Sonic:** the Drop Dash and the Super Peel Out, alongside the Insta-Shield and Spin Dash.
+- **Sonic CD's moves:** its own Spin Dash and Super Peel Out, and their sounds, if you prefer them.
 - **More for Tails:** Super and Hyper Tails when he plays alone, and Tails can carry Sonic without a second player.
 - **Sonic Origins' sprites** for Super and Hyper Sonic, the Eggrobos and more.
 - **Longer openings** for Sonic, Tails and Knuckles, which can be skipped, including two with Sonic on his surfboard.
 - **Big Arm** at the end of Launch Base for Sonic and Tails as well as Knuckles, in Sonic 3's version or Sonic & Knuckles'.
+- **Sonic Origins' Launch Base ending:** Robotnik flies up to the Death Egg, and it comes down on Angel Island.
 - **Sonic Jam's Normal and Easy modes:** its layouts, and its shorter route through the game.
+- **No Time Over:** the 10 minute limit can be turned off.
 - **Five title screens:** Sonic 3 & Knuckles, Sonic 3, Sonic & Knuckles, Blue Sphere, and the Sonic 3 prototype's.
-- **A choice of soundtrack:** Sonic 3's, Sonic & Knuckles' or the prototypes', song by song.
-- **Bug fixes:** 25 of the original game's own bugs, each of which can be put back.
+- **Four sets of demos:** each game's own, and the prototype's, with Sonic arriving on his surfboard.
+- **A choice of soundtrack:** Sonic 3's, Sonic & Knuckles' or the prototypes', song by song. That includes the prototype's
+  own music for Carnival Night, IceCap and Launch Base, later heard in the PC Collection.
+- **Unused content brought back:** Sonic falls asleep if you leave him alone, and the sealed rooms in Lava Reef and Death Egg
+  are open. The giant rings can also glow with a colour cycle the game never used.
+- **Bug fixes:** 25 of the original game's own bugs, each of which can be put back. The Super theme no longer plays on after
+  Super runs out in a boss fight, and Egg Robo never shows up with Robotnik's head.
+- **Full speed or the Mega Drive's:** play without slowdown, or with it just as the console has it.
 - **Clearer sound:** effects no longer cut into the music, on platforms with the power for it.
+- **And there's more to unlock.**
 
 Everything is set in **OPTIONS**, on the title screen, and a line along the bottom explains each choice. Some options depend
 on the platform, and each platform's page says what differs.
