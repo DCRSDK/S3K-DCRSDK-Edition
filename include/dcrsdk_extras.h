@@ -120,6 +120,18 @@ extern int dcrsdk_gumball_from_select;                                          
 #define DCRSDK_SAMPLE_FILL S3K_TONGARA_EXTRAS
 #endif
 
+/* The Sonic 3 & Knuckles ROM that comes with SEGA Mega Drive and Genesis Classics on Steam, and the Sonic 3 half of it,
+ * accepted as well: they are the ROMs the game knows but for one letter, the first region in Sonic 3's header (J, not U).
+ * dcrsdk_rom_crc32 is s3k_crc32, and puts that letter right first (src/dcrsdk_rom.c). 0: refused, as before. */
+#ifndef DCRSDK_STEAM_ROM
+#define DCRSDK_STEAM_ROM S3K_TONGARA_EXTRAS
+#endif
+#if DCRSDK_STEAM_ROM
+uint32_t dcrsdk_rom_crc32(uint8_t *rom, size_t size);
+#else
+#define dcrsdk_rom_crc32 s3k_crc32
+#endif
+
 /* The code book's Action Replay codes, switched on and off on the options
  * screen's AR/GG CODES pages (src/dcrsdk_codes.c). */
 #ifndef DCRSDK_CODES

@@ -582,7 +582,7 @@ static S3kResult object_fallback(void *user,S3kMemory *m,uint32_t code,uint32_t 
 typedef struct { uint8_t *combo,*sk,*s3; } RomSet;
 static int romset_done(const RomSet *r) {return r->combo || (r->sk && r->s3);}
 static void rom_offer(RomSet *r,uint8_t *d,size_t n) {   /* takes ownership of d */
-    uint32_t crc=(n==HALF_ROM||n==ROM_SIZE)?s3k_crc32(d,n):0;
+    uint32_t crc=(n==HALF_ROM||n==ROM_SIZE)?dcrsdk_rom_crc32(d,n):0;   /* TONGARA-EXTRAS: Steam's ROM too */
     if (n==ROM_SIZE && crc==CRC_COMBO && !r->combo) {r->combo=d;return;}
     if (n==HALF_ROM && crc==CRC_SK && !r->sk) {r->sk=d;return;}
     if (n==HALF_ROM && crc==CRC_S3 && !r->s3) {r->s3=d;return;}

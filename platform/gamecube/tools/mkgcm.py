@@ -19,6 +19,9 @@ KNOWN = {
     (0x400000, 0x63522553): "Sonic 3 & Knuckles lock-on combination",
     (0x200000, 0x0658F691): "Sonic & Knuckles",
     (0x200000, 0x9BC192CE): "Sonic 3",
+    # TONGARA-EXTRAS: the ROMs from Steam, one byte apart, which the game puts right (src/dcrsdk_rom.c)
+    (0x400000, 0x0C06AA82): "Sonic 3 & Knuckles lock-on combination",
+    (0x200000, 0xF4951D1F): "Sonic 3",
 }
 GC_MAGIC = 0xC2339F3D
 ALIGN_FILE = 0x8000

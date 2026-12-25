@@ -480,7 +480,7 @@ static uint8_t *read_file(const char *path,size_t *size) {
 /* Identify a ROM file by size and CRC-32 and keep it in the matching slot (first one found wins). */
 static void rom_consider(const char *path,uint8_t **combo,uint8_t **skrom,uint8_t **s3rom) {
     size_t n=0;uint8_t *d=read_file(path,&n);if (!d) return;
-    uint32_t crc=(n==0x200000u||n==0x400000u)?s3k_crc32(d,n):0;
+    uint32_t crc=(n==0x200000u||n==0x400000u)?dcrsdk_rom_crc32(d,n):0;   /* TONGARA-EXTRAS: Steam's ROM too */
     if (n==0x400000u && crc==UINT32_C(0x63522553) && !*combo) {*combo=d;return;}
     if (n==0x200000u && crc==UINT32_C(0x0658f691) && !*skrom) {*skrom=d;return;}
     if (n==0x200000u && crc==UINT32_C(0x9bc192ce) && !*s3rom) {*s3rom=d;return;}
