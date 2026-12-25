@@ -9,7 +9,7 @@
 TARGET = s3k-dc.elf
 SRC_DIR = src
 OBJ_DIR = obj
-GAME_SRCS = $(filter-out $(SRC_DIR)/main.c,$(wildcard $(SRC_DIR)/*.c))
+GAME_SRCS = $(filter-out $(SRC_DIR)/main.c,$(sort $(wildcard $(SRC_DIR)/*.c)))
 
 # Video mode (see the video-mode comment at the top of s3k_dreamcast.c):
 #   make MODE=auto -> 480 on VGA, otherwise 240 (DM_320x240_NTSC)
