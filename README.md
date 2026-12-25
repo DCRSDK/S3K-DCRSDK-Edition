@@ -16,9 +16,9 @@ additions, which include the options screen, the longer openings, the bug fixes,
 several other extras, were made with the help of Claude Code (using Opus 5.5 and Opus 5.6). The options screen is based on
 Tongara's own code from earlier projects.
 
-The PC version's console timing was checked against the original game running in Genesis Plus GX, a Mega Drive emulator. The
-game has also been played by people throughout, on PC and on real consoles. The table below says how each platform has been
-tested.
+The console timing was checked on the PC version, against the original game running in Genesis Plus GX, a Mega Drive
+emulator. The Dreamcast version has the same timing, carried over from the PC version. The game has also been played by
+people throughout, on PC and on real consoles. The table below says how each platform has been tested.
 
 If this use of AI is in conflict with your personal beliefs or values, please leave this page now. Thanks.
 
