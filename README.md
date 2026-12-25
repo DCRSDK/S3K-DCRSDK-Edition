@@ -38,7 +38,7 @@ These are ready to play, on the **[releases page](https://github.com/DCRSDK/S3K-
 The Dreamcast and GameCube discs have your ROM on them, so they can't be shared and you make your own:
 
 <!-- Replace AUTOBUILDER_LINK_HERE with the real address (also in platform/dreamcast/README.md) -->
-- **Dreamcast:** use the **[online disc builder](https://colab.research.google.com/drive/1PbHkrkTnNTDVUJGGgS5jcRiiyrgS3T1L)**. It runs in your browser, with nothing to install.
+- **Dreamcast:** use the **[online disc builder](https://colab.research.google.com/drive/1g0d2M3d1r5fLLA4CSCnpzs5f-lfobivL?usp=sharing)**. It runs in your browser, with nothing to install.
 - **GameCube:** [build the disc](platform/gamecube/README.md#building) on your PC.
 
 There's no macOS download yet, as nobody has tested it on a Mac. You can
