@@ -9,7 +9,7 @@ made from it.
 **The easy way is the autobuilder.** It runs in your browser, on Google Colab, with nothing to install:
 
 <!-- Replace AUTOBUILDER_LINK_HERE with the real address -->
-### [Open the Dreamcast disc builder](https://colab.research.google.com/drive/1PbHkrkTnNTDVUJGGgS5jcRiiyrgS3T1L#scrollTo=Z3VIeLA1-FYc)
+### [Open the Dreamcast disc builder](https://colab.research.google.com/drive/1g0d2M3d1r5fLLA4CSCnpzs5f-lfobivL?usp=sharing)
 
 Choose **Runtime > Run all**, give it your ROM, and leave the tab open. It takes about half an hour, most
 of it recording the music from your ROM. The disc image (a `.cdi`, about 295 MB) downloads at the end.
