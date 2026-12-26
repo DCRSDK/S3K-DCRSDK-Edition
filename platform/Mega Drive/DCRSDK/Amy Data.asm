@@ -3,6 +3,7 @@
 Amy_MAP =	Amy_Data+$0
 Amy_PEEL_MAP =	Amy_Data+$1F6
 Amy_HAMMER_MAP =	Amy_Data+$216
+Amy_IDLE_MAP =	Amy_Data+$232
 Amy_LIFE_NEM =	Amy_Data+$41A0
 Amy_DS_FRAME =	Amy_Data+$43BC
 Amy_DS_TILES =	Amy_Data+$43F4
@@ -50,669 +51,1457 @@ AMY_SLOT_ART_SIZE =	512
 AMY_SSR_ICON_SIZE =	288
 AMY_WATER_SIZE =	90
 
-Amy_Art:		; where each frame's tiles are, and how many words
-		dc.l Amy_Data+$0
+Amy_Art:		; where each frame's tiles are, and how many words; or its list, and $8000 + how many more
+		dc.l Amy_Data
 		dc.w 0
-		dc.l Amy_Data+$18068
+		dc.l Amy_Runs0
+		dc.w $8000+3
+		dc.l Amy_Data+$15968
 		dc.w 240
-		dc.l Amy_Data+$1823E
+		dc.l Amy_Data+$1FD68
 		dc.w 240
-		dc.l Amy_Data+$1841C
+		dc.l Amy_Data+$1FF48
 		dc.w 240
-		dc.l Amy_Data+$185FA
+		dc.l Amy_Runs1
+		dc.w $8000+1
+		dc.l Amy_Runs2
+		dc.w $8000+3
+		dc.l Amy_Data+$1ABA8
 		dc.w 240
-		dc.l Amy_Data+$1EDA0
-		dc.w 224
-		dc.l Amy_Data+$187D4
-		dc.w 240
-		dc.l Amy_Data+$189AE
-		dc.w 240
-		dc.l Amy_Data+$18B8C
-		dc.w 240
-		dc.l Amy_Data+$D4A6
+		dc.l Amy_Runs3
+		dc.w $8000+1
+		dc.l Amy_Data+$B328
 		dc.w 304
-		dc.l Amy_Data+$14558
-		dc.w 256
-		dc.l Amy_Data+$1EF4A
+		dc.l Amy_Runs4
+		dc.w $8000+1
+		dc.l Amy_Data+$C4C8
 		dc.w 224
-		dc.l Amy_Data+$14752
+		dc.l Amy_Data+$E148
 		dc.w 256
-		dc.l Amy_Data+$1494C
+		dc.l Amy_Data+$B728
 		dc.w 256
-		dc.l Amy_Data+$14B36
-		dc.w 256
-		dc.l Amy_Data+$18D52
-		dc.w 240
-		dc.l Amy_Data+$104A6
+		dc.l Amy_Runs5
+		dc.w $8000+1
+		dc.l Amy_Runs6
+		dc.w $8000+1
+		dc.l Amy_Data+$DC68
 		dc.w 272
-		dc.l Amy_Data+$D6FA
-		dc.w 304
-		dc.l Amy_Data+$18F32
+		dc.l Amy_Runs7
+		dc.w $8000+1
+		dc.l Amy_Data+$260C8
 		dc.w 240
-		dc.l Amy_Data+$1F10A
+		dc.l Amy_Data+$26668
 		dc.w 224
-		dc.l Amy_Data+$19112
+		dc.l Amy_Data+$26488
 		dc.w 240
-		dc.l Amy_Data+$1F2C4
+		dc.l Amy_Data+$173A8
 		dc.w 224
-		dc.l Amy_Data+$192F2
+		dc.l Amy_Data+$262A8
 		dc.w 240
-		dc.l Amy_Data+$23EA2
+		dc.l Amy_Data+$24648
 		dc.w 208
-		dc.l Amy_Data+$194D2
+		dc.l Amy_Data+$24468
 		dc.w 240
-		dc.l Amy_Data+$EC48
+		dc.l Amy_Data+$1BCC8
 		dc.w 288
-		dc.l Amy_Data+$14D34
-		dc.w 256
-		dc.l Amy_Data+$1F47E
+		dc.l Amy_Runs8
+		dc.w $8000+1
+		dc.l Amy_Data+$7EA8
 		dc.w 224
-		dc.l Amy_Data+$14F1E
+		dc.l Amy_Data+$C028
 		dc.w 256
-		dc.l Amy_Data+$15110
+		dc.l Amy_Data+$9A08
 		dc.w 256
-		dc.l Amy_Data+$196A4
-		dc.w 240
-		dc.l Amy_Data+$1987E
-		dc.w 240
-		dc.l Amy_Data+$106C4
+		dc.l Amy_Runs9
+		dc.w $8000+3
+		dc.l Amy_Runs10
+		dc.w $8000+1
+		dc.l Amy_Data+$BE08
 		dc.w 272
-		dc.l Amy_Data+$19A54
+		dc.l Amy_Runs11
+		dc.w $8000+3
+		dc.l Amy_Runs12
+		dc.w $8000+3
+		dc.l Amy_Data+$161A8
 		dc.w 240
-		dc.l Amy_Data+$15302
+		dc.l Amy_Data+$10EC8
 		dc.w 256
-		dc.l Amy_Data+$19C2A
+		dc.l Amy_Runs13
+		dc.w $8000+1
+		dc.l Amy_Data+$BAE8
+		dc.w 256
+		dc.l Amy_Data+$A028
+		dc.w 256
+		dc.l Amy_Runs14
+		dc.w $8000+3
+		dc.l Amy_Runs15
+		dc.w $8000+2
+		dc.l Amy_Runs16
+		dc.w $8000+2
+		dc.l Amy_Runs17
+		dc.w $8000+3
+		dc.l Amy_Data+$24188
 		dc.w 240
-		dc.l Amy_Data+$154F8
-		dc.w 256
-		dc.l Amy_Data+$108CE
+		dc.l Amy_Runs18
+		dc.w $8000+3
+		dc.l Amy_Runs19
+		dc.w $8000+1
+		dc.l Amy_Data+$E848
 		dc.w 272
-		dc.l Amy_Data+$156EE
-		dc.w 256
-		dc.l Amy_Data+$158EC
-		dc.w 256
-		dc.l Amy_Data+$19E00
+		dc.l Amy_Data+$EBE8
+		dc.w 272
+		dc.l Amy_Data+$1BAE8
 		dc.w 240
-		dc.l Amy_Data+$15AEC
-		dc.w 256
-		dc.l Amy_Data+$15CEC
-		dc.w 256
-		dc.l Amy_Data+$15EEC
-		dc.w 256
-		dc.l Amy_Data+$19FE0
-		dc.w 240
-		dc.l Amy_Data+$10ADC
-		dc.w 272
-		dc.l Amy_Data+$10CEA
-		dc.w 272
-		dc.l Amy_Data+$10EF8
-		dc.w 272
-		dc.l Amy_Data+$11106
-		dc.w 272
-		dc.l Amy_Data+$1A1BE
-		dc.w 240
-		dc.l Amy_Data+$1F634
+		dc.l Amy_Data+$13E08
 		dc.w 224
-		dc.l Amy_Data+$274AE
-		dc.w 176
-		dc.l Amy_Data+$1F7DA
+		dc.l Amy_Runs20
+		dc.w $8000+1
+		dc.l Amy_Runs21
+		dc.w $8000+2
+		dc.l Amy_Data+$9848
 		dc.w 224
-		dc.l Amy_Data+$1F980
-		dc.w 224
-		dc.l Amy_Data+$24040
+		dc.l Amy_Data+$1D888
 		dc.w 208
-		dc.l Amy_Data+$11324
+		dc.l Amy_Runs22
+		dc.w $8000+2
+		dc.l Amy_Data+$20B88
+		dc.w 192
+		dc.l Amy_Data+$229C8
+		dc.w 176
+		dc.l Amy_Data+$B008
+		dc.w 192
+		dc.l Amy_Data+$22828
+		dc.w 208
+		dc.l Amy_Data+$213A8
+		dc.w 240
+		dc.l Amy_Data+$1BAE8
+		dc.w 240
+		dc.l Amy_Runs23
+		dc.w $8000+2
+		dc.l Amy_Runs20
+		dc.w $8000+1
+		dc.l Amy_Data+$8FA8
+		dc.w 224
+		dc.l Amy_Data+$9848
+		dc.w 224
+		dc.l Amy_Data+$1D888
+		dc.w 208
+		dc.l Amy_Data+$220A8
 		dc.w 272
-		dc.l Amy_Data+$25E90
+		dc.l Amy_Data+$20B88
 		dc.w 192
-		dc.l Amy_Data+$2760C
+		dc.l Amy_Data+$229C8
 		dc.w 176
-		dc.l Amy_Data+$2600E
+		dc.l Amy_Data+$B008
 		dc.w 192
-		dc.l Amy_Data+$241DE
+		dc.l Amy_Data+$22828
 		dc.w 208
-		dc.l Amy_Data+$1A39C
-		dc.w 240
-		dc.l Amy_Data+$1A1BE
-		dc.w 240
-		dc.l Amy_Data+$1FB36
-		dc.w 224
-		dc.l Amy_Data+$274AE
-		dc.w 176
-		dc.l Amy_Data+$1FCDC
-		dc.w 224
-		dc.l Amy_Data+$1F980
-		dc.w 224
-		dc.l Amy_Data+$24040
-		dc.w 208
-		dc.l Amy_Data+$11542
-		dc.w 272
-		dc.l Amy_Data+$25E90
-		dc.w 192
-		dc.l Amy_Data+$2760C
-		dc.w 176
-		dc.l Amy_Data+$2600E
-		dc.w 192
-		dc.l Amy_Data+$241DE
-		dc.w 208
-		dc.l Amy_Data+$1A57A
-		dc.w 240
-		dc.l Amy_Data+$EE7A
+		dc.l Amy_Runs24
+		dc.w $8000+2
+		dc.l Amy_Data+$E608
 		dc.w 288
-		dc.l Amy_Data+$1FE98
+		dc.l Amy_Data+$1C5E8
 		dc.w 224
-		dc.l Amy_Data+$24368
+		dc.l Amy_Data+$8468
 		dc.w 208
-		dc.l Amy_Data+$26184
+		dc.l Amy_Data+$16708
 		dc.w 192
-		dc.l Amy_Data+$27766
+		dc.l Amy_Data+$18328
 		dc.w 176
-		dc.l Amy_Data+$244FE
+		dc.l Amy_Data+$10D28
 		dc.w 208
-		dc.l Amy_Data+$160E2
+		dc.l Amy_Data+$16888
 		dc.w 256
-		dc.l Amy_Data+$F0B0
+		dc.l Amy_Data+$8608
 		dc.w 288
-		dc.l Amy_Data+$20056
+		dc.l Amy_Data+$1D368
 		dc.w 224
-		dc.l Amy_Data+$28F4A
+		dc.l Amy_Data+$D348
 		dc.w 144
-		dc.l Amy_Data+$262FE
+		dc.l Amy_Data+$117C8
 		dc.w 192
-		dc.l Amy_Data+$1A744
+		dc.l Amy_Runs25
+		dc.w $8000+1
+		dc.l Amy_Runs26
+		dc.w $8000+1
+		dc.l Amy_Runs27
+		dc.w $8000+3
+		dc.l Amy_Runs28
+		dc.w $8000+1
+		dc.l Amy_Data+$16DC8
 		dc.w 240
-		dc.l Amy_Data+$1A91E
-		dc.w 240
-		dc.l Amy_Data+$1AAF8
-		dc.w 240
-		dc.l Amy_Data+$1ACD2
-		dc.w 240
-		dc.l Amy_Data+$1AEAA
-		dc.w 240
-		dc.l Amy_Data+$20216
-		dc.w 224
-		dc.l Amy_Data+$2469E
+		dc.l Amy_Runs29
+		dc.w $8000+1
+		dc.l Amy_Data+$22CC8
 		dc.w 208
-		dc.l Amy_Data+$1B082
-		dc.w 240
-		dc.l Amy_Data+$11762
+		dc.l Amy_Runs30
+		dc.w $8000+3
+		dc.l Amy_Data+$24B88
 		dc.w 272
-		dc.l Amy_Data+$2647E
+		dc.l Amy_Data+$230C8
 		dc.w 192
-		dc.l Amy_Data+$1B250
+		dc.l Amy_Data+$101C8
 		dc.w 240
-		dc.l Amy_Data+$F2EE
+		dc.l Amy_Data+$103A8
 		dc.w 288
-		dc.l Amy_Data+$265EE
+		dc.l Amy_Data+$10BA8
 		dc.w 192
-		dc.l Amy_Data+$1B426
-		dc.w 240
-		dc.l Amy_Data+$11980
+		dc.l Amy_Runs31
+		dc.w $8000+1
+		dc.l Amy_Data+$1EDC8
 		dc.w 272
-		dc.l Amy_Data+$11BA0
+		dc.l Amy_Data+$25428
 		dc.w 272
-		dc.l Amy_Data+$2676A
+		dc.l Amy_Data+$1C0E8
 		dc.w 192
-		dc.l Amy_Data+$1B604
-		dc.w 240
-		dc.l Amy_Data+$F52C
+		dc.l Amy_Runs32
+		dc.w $8000+1
+		dc.l Amy_Data+$20D08
 		dc.w 288
-		dc.l Amy_Data+$268E8
+		dc.l Amy_Data+$21108
 		dc.w 192
-		dc.l Amy_Data+$1B7D2
+		dc.l Amy_Data+$FDC8
 		dc.w 240
-		dc.l Amy_Data+$2483C
+		dc.l Amy_Data+$224A8
 		dc.w 208
-		dc.l Amy_Data+$249D2
+		dc.l Amy_Data+$14808
 		dc.w 208
-		dc.l Amy_Data+$26A5A
+		dc.l Amy_Data+$C848
 		dc.w 192
-		dc.l Amy_Data+$203C6
-		dc.w 224
-		dc.l Amy_Data+$162D2
+		dc.l Amy_Runs33
+		dc.w $8000+1
+		dc.l Amy_Data+$10788
 		dc.w 256
-		dc.l Amy_Data+$278C6
+		dc.l Amy_Data+$273A8
 		dc.w 176
-		dc.l Amy_Data+$27A22
+		dc.l Amy_Data+$AEA8
 		dc.w 176
-		dc.l Amy_Data+$28920
+		dc.l Amy_Data+$1DF48
 		dc.w 160
-		dc.l Amy_Data+$26BD0
+		dc.l Amy_Data+$15CA8
 		dc.w 192
-		dc.l Amy_Data+$1B9B2
+		dc.l Amy_Data+$235E8
 		dc.w 240
-		dc.l Amy_Data+$2057E
+		dc.l Amy_Data+$171E8
 		dc.w 224
-		dc.l Amy_Data+$20728
-		dc.w 224
-		dc.l Amy_Data+$27B80
+		dc.l Amy_Runs34
+		dc.w $8000+1
+		dc.l Amy_Data+$1E088
 		dc.w 176
-		dc.l Amy_Data+$26D44
+		dc.l Amy_Data+$139A8
 		dc.w 192
-		dc.l Amy_Data+$28A5E
+		dc.l Amy_Data+$1D228
 		dc.w 160
-		dc.l Amy_Data+$11DBE
+		dc.l Amy_Data+$19DE8
 		dc.w 272
-		dc.l Amy_Data+$C104
+		dc.l Amy_Data+$1B868
 		dc.w 320
-		dc.l Amy_Data+$11FD2
+		dc.l Amy_Data+$13788
 		dc.w 272
-		dc.l Amy_Data+$AEDE
+		dc.l Amy_Data+$9D88
 		dc.w 336
-		dc.l Amy_Data+$F762
+		dc.l Amy_Data+$164C8
 		dc.w 288
-		dc.l Amy_Data+$D958
+		dc.l Amy_Data+$21E48
 		dc.w 304
-		dc.l Amy_Data+$121DE
+		dc.l Amy_Data+$D128
 		dc.w 272
-		dc.l Amy_Data+$A6C4
+		dc.l Amy_Data+$DE88
 		dc.w 352
-		dc.l Amy_Data+$1BB8E
+		dc.l Amy_Data+$1BF08
 		dc.w 240
-		dc.l Amy_Data+$164C4
+		dc.l Amy_Data+$11B08
 		dc.w 256
-		dc.l Amy_Data+$166C2
+		dc.l Amy_Runs35
+		dc.w $8000+3
+		dc.l Amy_Data+$26CE8
 		dc.w 256
-		dc.l Amy_Data+$168C2
+		dc.l Amy_Data+$11D08
 		dc.w 256
-		dc.l Amy_Data+$16AB4
-		dc.w 256
-		dc.l Amy_Data+$F9A0
-		dc.w 288
-		dc.l Amy_Data+$24B5C
+		dc.l Amy_Runs36
+		dc.w $8000+3
+		dc.l Amy_Data+$B188
 		dc.w 208
-		dc.l Amy_Data+$24CFA
+		dc.l Amy_Runs37
+		dc.w $8000+3
+		dc.l Amy_Data+$D468
 		dc.w 208
-		dc.l Amy_Data+$24E94
-		dc.w 208
-		dc.l Amy_Data+$2502E
-		dc.w 208
+		dc.l Amy_Runs38
+		dc.w $8000+3
+		dc.l Amy_Runs39
+		dc.w $8000+3
+		dc.l Amy_Runs40
+		dc.w $8000+3
+		dc.l Amy_Data+$11F08
+		dc.w 224
+		dc.l Amy_Runs41
+		dc.w $8000+1
+		dc.l Amy_Runs42
+		dc.w $8000+3
+		dc.l Amy_Runs43
+		dc.w $8000+1
+		dc.l Amy_Runs44
+		dc.w $8000+2
+		dc.l Amy_Runs45
+		dc.w $8000+3
+		dc.l Amy_Data+$20828
+		dc.w 240
+		dc.l Amy_Runs46
+		dc.w $8000+2
+		dc.l Amy_Data+$25428
+		dc.w 272
 		dc.l Amy_Data+$251C8
-		dc.w 208
-		dc.l Amy_Data+$25362
-		dc.w 208
-		dc.l Amy_Data+$208DA
-		dc.w 224
-		dc.l Amy_Data+$254FC
-		dc.w 208
-		dc.l Amy_Data+$20A98
-		dc.w 224
-		dc.l Amy_Data+$1BD6C
-		dc.w 240
-		dc.l Amy_Data+$16CB2
-		dc.w 256
-		dc.l Amy_Data+$16EB0
-		dc.w 256
-		dc.l Amy_Data+$1BF4A
-		dc.w 240
-		dc.l Amy_Data+$20C56
-		dc.w 224
-		dc.l Amy_Data+$11BA0
-		dc.w 272
-		dc.l Amy_Data+$DBB8
 		dc.w 304
-		dc.l Amy_Data+$27CDE
+		dc.l Amy_Data+$17B88
 		dc.w 176
-		dc.l Amy_Data+$28B9C
+		dc.l Amy_Data+$1CF28
 		dc.w 160
-		dc.l Amy_Data+$27E3C
+		dc.l Amy_Data+$149A8
 		dc.w 176
-		dc.l Amy_Data+$28CD6
+		dc.l Amy_Data+$1B4A8
 		dc.w 160
-		dc.l Amy_Data+$28E14
+		dc.l Amy_Data+$131E8
 		dc.w 160
-		dc.l Amy_Data+$1C128
+		dc.l Amy_Runs47
+		dc.w $8000+1
+		dc.l Amy_Data+$1FC08
+		dc.w 176
+		dc.l Amy_Data+$18928
 		dc.w 240
-		dc.l Amy_Data+$27F9A
-		dc.w 176
-		dc.l Amy_Data+$1C302
-		dc.w 240
-		dc.l Amy_Data+$20E10
-		dc.w 224
-		dc.l Amy_Data+$2569A
+		dc.l Amy_Runs48
+		dc.w $8000+3
+		dc.l Amy_Data+$1D528
 		dc.w 208
-		dc.l Amy_Data+$26EBA
+		dc.l Amy_Data+$157E8
 		dc.w 192
-		dc.l Amy_Data+$20FCA
+		dc.l Amy_Data+$15E28
 		dc.w 224
-		dc.l Amy_Data+$1C4E0
+		dc.l Amy_Data+$15448
 		dc.w 240
-		dc.l Amy_Data+$21180
+		dc.l Amy_Data+$14648
 		dc.w 224
-		dc.l Amy_Data+$FBCA
+		dc.l Amy_Data+$8BC8
 		dc.w 288
-		dc.l Amy_Data+$123EA
+		dc.l Amy_Runs49
+		dc.w $8000+2
+		dc.l Amy_Data+$10988
 		dc.w 272
-		dc.l Amy_Data+$125FC
+		dc.l Amy_Data+$142E8
 		dc.w 272
-		dc.l Amy_Data+$12812
+		dc.l Amy_Data+$15068
 		dc.w 272
-		dc.l Amy_Data+$12A2C
+		dc.l Amy_Data+$13568
 		dc.w 272
-		dc.l Amy_Data+$12C46
-		dc.w 272
-		dc.l Amy_Data+$2133A
+		dc.l Amy_Data+$18008
 		dc.w 224
-		dc.l Amy_Data+$214F8
+		dc.l Amy_Data+$1E908
 		dc.w 224
-		dc.l Amy_Data+$216B4
+		dc.l Amy_Data+$11408
 		dc.w 224
-		dc.l Amy_Data+$1C6BA
+		dc.l Amy_Runs50
+		dc.w $8000+1
+		dc.l Amy_Data+$1A508
 		dc.w 240
-		dc.l Amy_Data+$1C894
-		dc.w 240
-		dc.l Amy_Data+$1C6BA
-		dc.w 240
-		dc.l Amy_Data+$1CA72
-		dc.w 240
-		dc.l Amy_Data+$280F8
-		dc.w 176
-		dc.l Amy_Data+$1CC44
-		dc.w 240
-		dc.l Amy_Data+$1CE1E
-		dc.w 240
-		dc.l Amy_Data+$21874
+		dc.l Amy_Runs50
+		dc.w $8000+1
+		dc.l Amy_Runs51
+		dc.w $8000+2
+		dc.l Amy_Runs52
+		dc.w $8000+1
+		dc.l Amy_Runs53
+		dc.w $8000+1
+		dc.l Amy_Runs54
+		dc.w $8000+3
+		dc.l Amy_Data+$26EE8
 		dc.w 224
-		dc.l Amy_Data+$21A34
+		dc.l Amy_Data+$23248
 		dc.w 224
-		dc.l Amy_Data+$1CFF8
+		dc.l Amy_Data+$1A008
 		dc.w 240
-		dc.l Amy_Data+$21BF2
+		dc.l Amy_Data+$215A8
 		dc.w 224
-		dc.l Amy_Data+$1D1D6
+		dc.l Amy_Runs55
+		dc.w $8000+3
+		dc.l Amy_Runs56
+		dc.w $8000+2
+		dc.l Amy_Runs27
+		dc.w $8000+3
+		dc.l Amy_Runs57
+		dc.w $8000+2
+		dc.l Amy_Runs50
+		dc.w $8000+1
+		dc.l Amy_Data+$1A508
 		dc.w 240
-		dc.l Amy_Data+$21DB0
+		dc.l Amy_Runs50
+		dc.w $8000+1
+		dc.l Amy_Data+$18C48
+		dc.w 240
+		dc.l Amy_Data+$1EAC8
 		dc.w 224
-		dc.l Amy_Data+$1AAF8
+		dc.l Amy_Runs58
+		dc.w $8000+3
+		dc.l Amy_Runs59
+		dc.w $8000+3
+		dc.l Amy_Data+$11228
 		dc.w 240
-		dc.l Amy_Data+$21F6A
+		dc.l Amy_Data+$D9A8
 		dc.w 224
-		dc.l Amy_Data+$1C6BA
-		dc.w 240
-		dc.l Amy_Data+$1C894
-		dc.w 240
-		dc.l Amy_Data+$1C6BA
-		dc.w 240
-		dc.l Amy_Data+$1D3B0
-		dc.w 240
-		dc.l Amy_Data+$22128
+		dc.l Amy_Data+$1AD88
 		dc.w 224
-		dc.l Amy_Data+$222E6
-		dc.w 224
-		dc.l Amy_Data+$1D582
+		dc.l Amy_Data+$16A88
 		dc.w 240
-		dc.l Amy_Data+$1D754
-		dc.w 240
-		dc.l Amy_Data+$22494
-		dc.w 224
-		dc.l Amy_Data+$2264E
-		dc.w 224
-		dc.l Amy_Data+$1D92C
-		dc.w 240
-		dc.l Amy_Data+$2469E
+		dc.l Amy_Data+$22CC8
 		dc.w 208
-		dc.l Amy_Data+$25828
+		dc.l Amy_Data+$FC28
 		dc.w 208
-		dc.l Amy_Data+$2703A
+		dc.l Amy_Data+$C9C8
 		dc.w 192
-		dc.l Amy_Data+$29062
-		dc.w 144
-		dc.l Amy_Data+$271B8
+		dc.l Amy_Runs60
+		dc.w $8000+2
+		dc.l Amy_Data+$1CDA8
 		dc.w 192
-		dc.l Amy_Data+$27338
-		dc.w 192
-		dc.l Amy_Data+$28256
+		dc.l Amy_Runs61
+		dc.w $8000+1
+		dc.l Amy_Data+$1E7A8
 		dc.w 176
-		dc.l Amy_Data+$2917A
-		dc.w 144
-		dc.l Amy_Data+$283B0
+		dc.l Amy_Runs62
+		dc.w $8000+1
+		dc.l Amy_Data+$181C8
 		dc.w 176
-		dc.l Amy_Data+$22800
+		dc.l Amy_Runs63
+		dc.w $8000+2
+		dc.l Amy_Runs41
+		dc.w $8000+1
+		dc.l Amy_Data+$247E8
+		dc.w 176
+		dc.l Amy_Data+$22648
+		dc.w 240
+		dc.l Amy_Runs64
+		dc.w $8000+2
+		dc.l Amy_Runs65
+		dc.w $8000+2
+		dc.l Amy_Runs65
+		dc.w $8000+2
+		dc.l Amy_Data+$11F08
 		dc.w 224
-		dc.l Amy_Data+$254FC
+		dc.l Amy_Runs66
+		dc.w $8000+3
+		dc.l Amy_Runs50
+		dc.w $8000+1
+		dc.l Amy_Data+$222E8
+		dc.w 224
+		dc.l Amy_Data+$222E8
+		dc.w 224
+		dc.l Amy_Data+$222E8
+		dc.w 224
+		dc.l Amy_Data+$222E8
+		dc.w 224
+		dc.l Amy_Data+$222E8
+		dc.w 224
+		dc.l Amy_Data+$222E8
+		dc.w 224
+		dc.l Amy_Data+$17088
+		dc.w 176
+		dc.l Amy_Data+$19308
+		dc.w 176
+		dc.l Amy_Runs67
+		dc.w $8000+1
+		dc.l Amy_Data+$115C8
+		dc.w 256
+		dc.l Amy_Data+$19708
+		dc.w 256
+		dc.l Amy_Data+$20488
+		dc.w 256
+		dc.l Amy_Data+$23408
+		dc.w 240
+		dc.l Amy_Runs68
+		dc.w $8000+1
+		dc.l Amy_Data+$1E1E8
+		dc.w 256
+		dc.l Amy_Data+$25648
+		dc.w 256
+		dc.l Amy_Runs69
+		dc.w $8000+1
+		dc.l Amy_Runs70
+		dc.w $8000+1
+		dc.l Amy_Data+$89E8
+		dc.w 240
+		dc.l Amy_Data+$25848
+		dc.w 240
+		dc.l Amy_Data+$12FC8
+		dc.w 272
+		dc.l Amy_Data+$15628
+		dc.w 224
+		dc.l Amy_Data+$15FE8
+		dc.w 224
+		dc.l Amy_Runs71
+		dc.w $8000+3
+		dc.l Amy_Runs72
+		dc.w $8000+1
+		dc.l Amy_Data+$237C8
 		dc.w 208
-		dc.l Amy_Data+$28510
-		dc.w 176
-		dc.l Amy_Data+$1DB0A
-		dc.w 240
-		dc.l Amy_Data+$12E58
-		dc.w 272
-		dc.l Amy_Data+$13066
-		dc.w 272
-		dc.l Amy_Data+$13066
-		dc.w 272
-		dc.l Amy_Data+$208DA
+		dc.l Amy_Runs73
+		dc.w $8000+1
+		dc.l Amy_Data+$23B08
 		dc.w 224
-		dc.l Amy_Data+$259B6
-		dc.w 208
-		dc.l Amy_Data+$1C6BA
-		dc.w 240
-		dc.l Amy_Data+$229BE
+		dc.l Amy_Runs74
+		dc.w $8000+1
+		dc.l Amy_Data+$23E28
 		dc.w 224
-		dc.l Amy_Data+$229BE
-		dc.w 224
-		dc.l Amy_Data+$229BE
-		dc.w 224
-		dc.l Amy_Data+$229BE
-		dc.w 224
-		dc.l Amy_Data+$229BE
-		dc.w 224
-		dc.l Amy_Data+$229BE
-		dc.w 224
-		dc.l Amy_Data+$28668
-		dc.w 176
-		dc.l Amy_Data+$287C2
-		dc.w 176
-		dc.l Amy_Data+$13280
-		dc.w 272
-		dc.l Amy_Data+$170A2
-		dc.w 256
-		dc.l Amy_Data+$1729C
-		dc.w 256
-		dc.l Amy_Data+$1749A
-		dc.w 256
-		dc.l Amy_Data+$1DCEA
-		dc.w 240
-		dc.l Amy_Data+$FE0A
-		dc.w 288
-		dc.l Amy_Data+$17698
-		dc.w 256
-		dc.l Amy_Data+$17898
-		dc.w 256
-		dc.l Amy_Data+$134A0
-		dc.w 272
-		dc.l Amy_Data+$136BE
-		dc.w 272
-		dc.l Amy_Data+$1DECA
-		dc.w 240
-		dc.l Amy_Data+$1E0AA
-		dc.w 240
-		dc.l Amy_Data+$138D0
-		dc.w 272
-		dc.l Amy_Data+$22B7C
-		dc.w 224
-		dc.l Amy_Data+$22D32
-		dc.w 224
-		dc.l Amy_Data+$22EEC
-		dc.w 224
-		dc.l Amy_Data+$29294
+		dc.l Amy_Data+$21288
 		dc.w 144
-		dc.l Amy_Data+$25B56
-		dc.w 208
-		dc.l Amy_Data+$230AC
+		dc.l Amy_Runs75
+		dc.w $8000+3
+		dc.l Amy_Data+$1B088
 		dc.w 224
-		dc.l Amy_Data+$2326C
-		dc.w 224
-		dc.l Amy_Data+$2342C
-		dc.w 224
-		dc.l Amy_Data+$235EC
-		dc.w 224
-		dc.l Amy_Data+$293B2
-		dc.w 144
-		dc.l Amy_Data+$237AA
-		dc.w 224
-		dc.l Amy_Data+$23964
-		dc.w 224
-		dc.l Amy_Data+$19A54
+		dc.l Amy_Runs11
+		dc.w $8000+3
+		dc.l Amy_Runs12
+		dc.w $8000+3
+		dc.l Amy_Data+$161A8
 		dc.w 240
-		dc.l Amy_Data+$15302
+		dc.l Amy_Data+$10EC8
 		dc.w 256
-		dc.l Amy_Data+$19C2A
+		dc.l Amy_Runs13
+		dc.w $8000+1
+		dc.l Amy_Data+$BAE8
+		dc.w 256
+		dc.l Amy_Data+$A028
+		dc.w 256
+		dc.l Amy_Runs14
+		dc.w $8000+3
+		dc.l Amy_Runs15
+		dc.w $8000+2
+		dc.l Amy_Runs16
+		dc.w $8000+2
+		dc.l Amy_Runs17
+		dc.w $8000+3
+		dc.l Amy_Data+$24188
 		dc.w 240
-		dc.l Amy_Data+$154F8
-		dc.w 256
-		dc.l Amy_Data+$108CE
+		dc.l Amy_Runs18
+		dc.w $8000+3
+		dc.l Amy_Runs19
+		dc.w $8000+1
+		dc.l Amy_Data+$E848
 		dc.w 272
-		dc.l Amy_Data+$156EE
-		dc.w 256
-		dc.l Amy_Data+$158EC
-		dc.w 256
-		dc.l Amy_Data+$19E00
-		dc.w 240
-		dc.l Amy_Data+$15AEC
-		dc.w 256
-		dc.l Amy_Data+$15CEC
-		dc.w 256
-		dc.l Amy_Data+$15EEC
-		dc.w 256
-		dc.l Amy_Data+$19FE0
-		dc.w 240
-		dc.l Amy_Data+$10ADC
+		dc.l Amy_Data+$EBE8
 		dc.w 272
-		dc.l Amy_Data+$10CEA
+		dc.l Amy_Runs76
+		dc.w $8000+2
+		dc.l Amy_Data+$17568
 		dc.w 272
-		dc.l Amy_Data+$10EF8
-		dc.w 272
-		dc.l Amy_Data+$11106
-		dc.w 272
-		dc.l Amy_Data+$79E8
-		dc.w 512
-		dc.l Amy_Data+$13AE8
-		dc.w 272
-		dc.l Amy_Data+$7DE6
+		dc.l Amy_Data+$F2C8
 		dc.w 480
-		dc.l Amy_Data+$13D06
-		dc.w 272
-		dc.l Amy_Data+$8194
+		dc.l Amy_Runs77
+		dc.w $8000+1
+		dc.l Amy_Data+$9488
 		dc.w 480
-		dc.l Amy_Data+$17A96
-		dc.w 256
-		dc.l Amy_Data+$854A
+		dc.l Amy_Runs78
+		dc.w $8000+1
+		dc.l Amy_Data+$F688
 		dc.w 480
-		dc.l Amy_Data+$13F1C
-		dc.w 272
-		dc.l Amy_Data+$B178
+		dc.l Amy_Runs79
+		dc.w $8000+3
+		dc.l Amy_Data+$18688
 		dc.w 336
-		dc.l Amy_Data+$8900
+		dc.l Amy_Data+$13FE8
 		dc.w 384
-		dc.l Amy_Data+$8BFE
+		dc.l Amy_Data+$CB48
 		dc.w 384
-		dc.l Amy_Data+$B412
+		dc.l Amy_Data+$AC08
 		dc.w 336
-		dc.l Amy_Data+$C376
+		dc.l Amy_Data+$A988
 		dc.w 320
-		dc.l Amy_Data+$8EFC
+		dc.l Amy_Data+$9188
 		dc.w 384
+		dc.l Amy_Runs27
+		dc.w $8000+3
+		dc.l Amy_Runs57
+		dc.w $8000+2
+		dc.l Amy_Runs50
+		dc.w $8000+1
+		dc.l Amy_Data+$1A508
+		dc.w 240
+		dc.l Amy_Data+$18C48
+		dc.w 240
+		dc.l Amy_Data+$1EAC8
+		dc.w 224
+		dc.l Amy_Runs59
+		dc.w $8000+3
+		dc.l Amy_Runs80
+		dc.w $8000+3
+		dc.l Amy_Runs81
+		dc.w $8000+3
+		dc.l Amy_Runs82
+		dc.w $8000+1
+		dc.l Amy_Runs83
+		dc.w $8000+3
+		dc.l Amy_Runs84
+		dc.w $8000+3
+		dc.l Amy_Runs85
+		dc.w $8000+3
 
-Amy_BSArt:		; where each frame's tiles are, and how many words
-		dc.l Amy_Data+$0
+Amy_BSArt:		; where each frame's tiles are, and how many words; or its list, and $8000 + how many more
+		dc.l Amy_Data
 		dc.w 0
-		dc.l Amy_Data+$14134
+		dc.l Amy_Data+$17788
 		dc.w 272
-		dc.l Amy_Data+$DE18
+		dc.l Amy_Data+$26828
 		dc.w 304
-		dc.l Amy_Data+$1004A
+		dc.l Amy_Data+$24948
 		dc.w 288
-		dc.l Amy_Data+$C5F4
+		dc.l Amy_Data+$21BC8
 		dc.w 320
-		dc.l Amy_Data+$C872
+		dc.l Amy_Data+$1DA28
 		dc.w 320
-		dc.l Amy_Data+$CAF2
-		dc.w 320
-		dc.l Amy_Data+$E078
+		dc.l Amy_Runs86
+		dc.w $8000+1
+		dc.l Amy_Data+$26A88
 		dc.w 304
-		dc.l Amy_Data+$B6B0
+		dc.l Amy_Data+$1DCA8
 		dc.w 336
-		dc.l Amy_Data+$17C90
+		dc.l Amy_Data+$17CE8
 		dc.w 256
-		dc.l Amy_Data+$1434E
-		dc.w 272
-		dc.l Amy_Data+$1E284
+		dc.l Amy_Runs87
+		dc.w $8000+3
+		dc.l Amy_Data+$179A8
 		dc.w 240
 
-Amy_SnowboardArt:		; where each frame's tiles are, and how many words
-		dc.l Amy_Data+$0
+Amy_SnowboardArt:		; where each frame's tiles are, and how many words; or its list, and $8000 + how many more
+		dc.l Amy_Data
 		dc.w 0
-		dc.l Amy_Data+$91F6
+		dc.l Amy_Data+$19AE8
 		dc.w 384
-		dc.l Amy_Data+$B946
+		dc.l Amy_Runs88
+		dc.w $8000+3
+		dc.l Amy_Data+$C228
 		dc.w 336
-		dc.l Amy_Data+$BBD0
-		dc.w 336
-		dc.l Amy_Data+$A972
+		dc.l Amy_Data+$E348
 		dc.w 352
-		dc.l Amy_Data+$A3E6
+		dc.l Amy_Data+$CE48
 		dc.w 368
-		dc.l Amy_Data+$94F2
+		dc.l Amy_Data+$1CAA8
 		dc.w 384
-		dc.l Amy_Data+$AC2C
+		dc.l Amy_Data+$7BE8
 		dc.w 352
-		dc.l Amy_Data+$BE6A
+		dc.l Amy_Data+$19468
 		dc.w 336
-		dc.l Amy_Data+$97F2
+		dc.l Amy_Data+$270A8
 		dc.w 384
-		dc.l Amy_Data+$9AEE
+		dc.l Amy_Data+$1C7A8
 		dc.w 384
-		dc.l Amy_Data+$9DE8
-		dc.w 384
-		dc.l Amy_Data+$A0E8
+		dc.l Amy_Runs89
+		dc.w $8000+1
+		dc.l Amy_Data+$27508
 		dc.w 384
 
-Amy_LogoArt:		; where each frame's tiles are, and how many words
-		dc.l Amy_Data+$0
+Amy_LogoArt:		; where each frame's tiles are, and how many words; or its list, and $8000 + how many more
+		dc.l Amy_Data
 		dc.w 0
-		dc.l Amy_Data+$1AAF8
-		dc.w 240
-		dc.l Amy_Data+$21F6A
-		dc.w 224
-		dc.l Amy_Data+$1CC44
-		dc.w 240
-		dc.l Amy_Data+$1EBC6
+		dc.l Amy_Runs27
+		dc.w $8000+3
+		dc.l Amy_Runs57
+		dc.w $8000+2
+		dc.l Amy_Runs53
+		dc.w $8000+1
+		dc.l Amy_Data+$12DE8
 		dc.w 240
 
-Amy_DoomsdayArt:		; where each frame's tiles are, and how many words
-		dc.l Amy_Data+$23B22
+Amy_DoomsdayArt:		; where each frame's tiles are, and how many words; or its list, and $8000 + how many more
+		dc.l Amy_Data+$15288
 		dc.w 224
-		dc.l Amy_Data+$1E45E
+		dc.l Amy_Data+$19908
 		dc.w 240
-		dc.l Amy_Data+$1E638
-		dc.w 240
-		dc.l Amy_Data+$17E72
+		dc.l Amy_Runs90
+		dc.w $8000+1
+		dc.l Amy_Data+$79E8
 		dc.w 256
-		dc.l Amy_Data+$E2D6
-		dc.w 304
-		dc.l Amy_Data+$E534
-		dc.w 304
-		dc.l Amy_Data+$E792
-		dc.w 304
-		dc.l Amy_Data+$CD70
-		dc.w 320
-		dc.l Amy_Data+$23CE2
+		dc.l Amy_Runs91
+		dc.w $8000+3
+		dc.l Amy_Runs92
+		dc.w $8000+3
+		dc.l Amy_Runs93
+		dc.w $8000+3
+		dc.l Amy_Runs94
+		dc.w $8000+1
+		dc.l Amy_Data+$25A28
 		dc.w 224
-		dc.l Amy_Data+$1E818
+		dc.l Amy_Data+$25BE8
 		dc.w 240
-		dc.l Amy_Data+$25CF2
+		dc.l Amy_Data+$1C268
 		dc.w 208
-		dc.l Amy_Data+$1E9F4
+		dc.l Amy_Data+$1C408
 		dc.w 240
-		dc.l Amy_Data+$E9EC
+		dc.l Amy_Data+$1B248
 		dc.w 304
-		dc.l Amy_Data+$CFD6
-		dc.w 320
-		dc.l Amy_Data+$10274
+		dc.l Amy_Runs95
+		dc.w $8000+3
+		dc.l Amy_Data+$8228
 		dc.w 288
-		dc.l Amy_Data+$D23C
+		dc.l Amy_Data+$A548
 		dc.w 320
+
+Amy_Runs0:
+		dc.l Amy_Data+$15968
+		dc.w 32
+		dc.l Amy_Data+$15B48
+		dc.w 48
+		dc.l Amy_Data+$15A08
+		dc.w 32
+		dc.l Amy_Data+$15BA8
+		dc.w 128
+
+Amy_Runs1:
+		dc.l Amy_Data+$18E28
+		dc.w 208
+		dc.l Amy_Data+$A4E8
+		dc.w 16
+
+Amy_Runs2:
+		dc.l Amy_Data+$18FC8
+		dc.w 80
+		dc.l Amy_Data+$18EC8
+		dc.w 32
+		dc.l Amy_Data+$19068
+		dc.w 112
+		dc.l Amy_Data+$9BE8
+		dc.w 16
+
+Amy_Runs3:
+		dc.l Amy_Data+$1D6C8
+		dc.w 224
+		dc.l Amy_Data+$1BCA8
+		dc.w 16
+
+Amy_Runs4:
+		dc.l Amy_Data+$B328
+		dc.w 48
+		dc.l Amy_Data+$B588
+		dc.w 208
+
+Amy_Runs5:
+		dc.l Amy_Data+$B728
+		dc.w 32
+		dc.l Amy_Data+$B928
+		dc.w 224
+
+Amy_Runs6:
+		dc.l Amy_Data+$A028
+		dc.w 16
+		dc.l Amy_Data+$A388
+		dc.w 224
+
+Amy_Runs7:
+		dc.l Amy_Data+$13328
+		dc.w 288
+		dc.l Amy_Data+$99E8
+		dc.w 16
+
+Amy_Runs8:
+		dc.l Amy_Data+$1E5C8
+		dc.w 240
+		dc.l Amy_Data+$E788
+		dc.w 16
+
+Amy_Runs9:
+		dc.l Amy_Data+$9A08
+		dc.w 16
+		dc.l Amy_Data+$9C08
+		dc.w 64
+		dc.l Amy_Data+$9AA8
+		dc.w 32
+		dc.l Amy_Data+$9C88
+		dc.w 128
+
+Amy_Runs10:
+		dc.l Amy_Data+$7EA8
+		dc.w 16
+		dc.l Amy_Data+$8068
+		dc.w 224
+
+Amy_Runs11:
+		dc.l Amy_Data+$16388
+		dc.w 64
+		dc.l Amy_Data+$16228
+		dc.w 48
+		dc.l Amy_Data+$16408
+		dc.w 96
+		dc.l Amy_Data+$16348
+		dc.w 32
+
+Amy_Runs12:
+		dc.l Amy_Data+$110C8
+		dc.w 144
+		dc.l Amy_Data+$10FE8
+		dc.w 48
+		dc.l Amy_Data+$111E8
+		dc.w 32
+		dc.l Amy_Data+$11088
+		dc.w 32
+
+Amy_Runs13:
+		dc.l Amy_Data+$A028
+		dc.w 96
+		dc.l Amy_Data+$A228
+		dc.w 176
+
+Amy_Runs14:
+		dc.l Amy_Data+$BAE8
+		dc.w 48
+		dc.l Amy_Data+$BCE8
+		dc.w 80
+		dc.l Amy_Data+$BC08
+		dc.w 48
+		dc.l Amy_Data+$BD88
+		dc.w 64
+
+Amy_Runs15:
+		dc.l Amy_Data+$25DC8
+		dc.w 224
+		dc.l Amy_Data+$24D68
+		dc.w 16
+		dc.l Amy_Data+$1F748
+		dc.w 16
+
+Amy_Runs16:
+		dc.l Amy_Data+$24188
+		dc.w 112
+		dc.l Amy_Data+$24368
+		dc.w 128
+		dc.l Amy_Data+$9BE8
+		dc.w 16
+
+Amy_Runs17:
+		dc.l Amy_Data+$25F88
+		dc.w 16
+		dc.l Amy_Data+$25DE8
+		dc.w 80
+		dc.l Amy_Data+$25FA8
+		dc.w 144
+		dc.l Amy_Data+$1F748
+		dc.w 16
+
+Amy_Runs18:
+		dc.l Amy_Data+$E848
+		dc.w 48
+		dc.l Amy_Data+$EA68
+		dc.w 96
+		dc.l Amy_Data+$E968
+		dc.w 32
+		dc.l Amy_Data+$EB28
+		dc.w 96
+
+Amy_Runs19:
+		dc.l Amy_Data+$EBE8
+		dc.w 112
+		dc.l Amy_Data+$EE08
+		dc.w 160
+
+Amy_Runs20:
+		dc.l Amy_Data+$14508
+		dc.w 160
+		dc.l Amy_Data+$9BE8
+		dc.w 16
+
+Amy_Runs21:
+		dc.l Amy_Data+$8FA8
+		dc.w 160
+		dc.l Amy_Data+$9168
+		dc.w 16
+		dc.l Amy_Data+$9108
+		dc.w 48
+
+Amy_Runs22:
+		dc.l Amy_Data+$220A8
+		dc.w 224
+		dc.l Amy_Data+$222C8
+		dc.w 16
+		dc.l Amy_Data+$22288
+		dc.w 32
+
+Amy_Runs23:
+		dc.l Amy_Data+$13E08
+		dc.w 32
+		dc.l Amy_Data+$13FC8
+		dc.w 16
+		dc.l Amy_Data+$13E68
+		dc.w 176
+
+Amy_Runs24:
+		dc.l Amy_Data+$213A8
+		dc.w 208
+		dc.l Amy_Data+$21588
+		dc.w 16
+		dc.l Amy_Data+$21568
+		dc.w 16
+
+Amy_Runs25:
+		dc.l Amy_Data+$C688
+		dc.w 224
+		dc.l Amy_Data+$8768
+		dc.w 16
+
+Amy_Runs26:
+		dc.l Amy_Data+$1A508
+		dc.w 32
+		dc.l Amy_Data+$1A6E8
+		dc.w 208
+
+Amy_Runs27:
+		dc.l Amy_Data+$1A888
+		dc.w 32
+		dc.l Amy_Data+$1AA48
+		dc.w 128
+		dc.l Amy_Data+$1A9C8
+		dc.w 32
+		dc.l Amy_Data+$1AB48
+		dc.w 48
+
+Amy_Runs28:
+		dc.l Amy_Data+$CA08
+		dc.w 16
+		dc.l Amy_Data+$1A1E8
+		dc.w 224
+
+Amy_Runs29:
+		dc.l Amy_Data+$23FE8
+		dc.w 208
+		dc.l Amy_Data+$9468
+		dc.w 16
+
+Amy_Runs30:
+		dc.l Amy_Data+$16A88
+		dc.w 48
+		dc.l Amy_Data+$16C68
+		dc.w 16
+		dc.l Amy_Data+$16B08
+		dc.w 144
+		dc.l Amy_Data+$16C88
+		dc.w 32
+
+Amy_Runs31:
+		dc.l Amy_Data+$11948
+		dc.w 224
+		dc.l Amy_Data+$99E8
+		dc.w 16
+
+Amy_Runs32:
+		dc.l Amy_Data+$20D08
+		dc.w 16
+		dc.l Amy_Data+$20F48
+		dc.w 224
+
+Amy_Runs33:
+		dc.l Amy_Data+$105E8
+		dc.w 208
+		dc.l Amy_Data+$9BE8
+		dc.w 16
+
+Amy_Runs34:
+		dc.l Amy_Data+$8848
+		dc.w 208
+		dc.l Amy_Data+$8768
+		dc.w 16
+
+Amy_Runs35:
+		dc.l Amy_Data+$20128
+		dc.w 16
+		dc.l Amy_Data+$11D28
+		dc.w 48
+		dc.l Amy_Data+$20148
+		dc.w 160
+		dc.l Amy_Data+$11EA8
+		dc.w 32
+
+Amy_Runs36:
+		dc.l Amy_Data+$1E3E8
+		dc.w 224
+		dc.l Amy_Data+$11CC8
+		dc.w 32
+		dc.l Amy_Data+$A508
+		dc.w 16
+		dc.l Amy_Data+$1E5A8
+		dc.w 16
+
+Amy_Runs37:
+		dc.l Amy_Data+$D608
+		dc.w 96
+		dc.l Amy_Data+$D528
+		dc.w 32
+		dc.l Amy_Data+$D6C8
+		dc.w 16
+		dc.l Amy_Data+$D588
+		dc.w 64
+
+Amy_Runs38:
+		dc.l Amy_Data+$D6E8
+		dc.w 16
+		dc.l Amy_Data+$D488
+		dc.w 48
+		dc.l Amy_Data+$D708
+		dc.w 96
+		dc.l Amy_Data+$D5A8
+		dc.w 48
+
+Amy_Runs39:
+		dc.l Amy_Data+$D6E8
+		dc.w 16
+		dc.l Amy_Data+$D488
+		dc.w 48
+		dc.l Amy_Data+$D708
+		dc.w 16
+		dc.l Amy_Data+$D8A8
+		dc.w 128
+
+Amy_Runs40:
+		dc.l Amy_Data+$D6E8
+		dc.w 16
+		dc.l Amy_Data+$D488
+		dc.w 48
+		dc.l Amy_Data+$D7C8
+		dc.w 112
+		dc.l Amy_Data+$D5C8
+		dc.w 32
+
+Amy_Runs41:
+		dc.l Amy_Data+$EF48
+		dc.w 16
+		dc.l Amy_Data+$F128
+		dc.w 192
+
+Amy_Runs42:
+		dc.l Amy_Data+$D9A8
+		dc.w 48
+		dc.l Amy_Data+$DB68
+		dc.w 96
+		dc.l Amy_Data+$DAC8
+		dc.w 48
+		dc.l Amy_Data+$DC28
+		dc.w 32
+
+Amy_Runs43:
+		dc.l Amy_Data+$11F08
+		dc.w 16
+		dc.l Amy_Data+$120E8
+		dc.w 224
+
+Amy_Runs44:
+		dc.l Amy_Data+$20488
+		dc.w 160
+		dc.l Amy_Data+$20688
+		dc.w 16
+		dc.l Amy_Data+$205E8
+		dc.w 80
+
+Amy_Runs45:
+		dc.l Amy_Data+$20488
+		dc.w 16
+		dc.l Amy_Data+$206A8
+		dc.w 16
+		dc.l Amy_Data+$204C8
+		dc.w 48
+		dc.l Amy_Data+$206C8
+		dc.w 176
+
+Amy_Runs46:
+		dc.l Amy_Data+$20828
+		dc.w 16
+		dc.l Amy_Data+$20A08
+		dc.w 192
+		dc.l Amy_Data+$C208
+		dc.w 16
+
+Amy_Runs47:
+		dc.l Amy_Data+$1F768
+		dc.w 224
+		dc.l Amy_Data+$9BE8
+		dc.w 16
+
+Amy_Runs48:
+		dc.l Amy_Data+$18928
+		dc.w 32
+		dc.l Amy_Data+$18B08
+		dc.w 32
+		dc.l Amy_Data+$189A8
+		dc.w 32
+		dc.l Amy_Data+$18B48
+		dc.w 128
+
+Amy_Runs49:
+		dc.l Amy_Data+$8BC8
+		dc.w 32
+		dc.l Amy_Data+$8E08
+		dc.w 208
+		dc.l Amy_Data+$8DC8
+		dc.w 32
+
+Amy_Runs50:
+		dc.l Amy_Data+$1A888
+		dc.w 224
+		dc.l Amy_Data+$1A6C8
+		dc.w 16
+
+Amy_Runs51:
+		dc.l Amy_Data+$13BC8
+		dc.w 16
+		dc.l Amy_Data+$1FA68
+		dc.w 208
+		dc.l Amy_Data+$1A6C8
+		dc.w 16
+
+Amy_Runs52:
+		dc.l Amy_Data+$13BC8
+		dc.w 16
+		dc.l Amy_Data+$1F928
+		dc.w 160
+
+Amy_Runs53:
+		dc.l Amy_Data+$11F08
+		dc.w 16
+		dc.l Amy_Data+$12B28
+		dc.w 224
+
+Amy_Runs54:
+		dc.l Amy_Data+$12CE8
+		dc.w 48
+		dc.l Amy_Data+$12B68
+		dc.w 64
+		dc.l Amy_Data+$12D48
+		dc.w 80
+		dc.l Amy_Data+$12C88
+		dc.w 48
+
+Amy_Runs55:
+		dc.l Amy_Data+$215A8
+		dc.w 32
+		dc.l Amy_Data+$21868
+		dc.w 48
+		dc.l Amy_Data+$21648
+		dc.w 32
+		dc.l Amy_Data+$218C8
+		dc.w 128
+
+Amy_Runs56:
+		dc.l Amy_Data+$215A8
+		dc.w 32
+		dc.l Amy_Data+$21768
+		dc.w 128
+		dc.l Amy_Data+$216E8
+		dc.w 64
+
+Amy_Runs57:
+		dc.l Amy_Data+$1B5E8
+		dc.w 192
+		dc.l Amy_Data+$17728
+		dc.w 16
+		dc.l Amy_Data+$9468
+		dc.w 16
+
+Amy_Runs58:
+		dc.l Amy_Data+$1EAC8
+		dc.w 32
+		dc.l Amy_Data+$1EC88
+		dc.w 48
+		dc.l Amy_Data+$1EB68
+		dc.w 32
+		dc.l Amy_Data+$1ECE8
+		dc.w 112
+
+Amy_Runs59:
+		dc.l Amy_Data+$125C8
+		dc.w 48
+		dc.l Amy_Data+$12908
+		dc.w 112
+		dc.l Amy_Data+$12548
+		dc.w 32
+		dc.l Amy_Data+$129E8
+		dc.w 48
+
+Amy_Runs60:
+		dc.l Amy_Data+$16FA8
+		dc.w 48
+		dc.l Amy_Data+$16E68
+		dc.w 32
+		dc.l Amy_Data+$17008
+		dc.w 64
+
+Amy_Runs61:
+		dc.l Amy_Data+$23B08
+		dc.w 16
+		dc.l Amy_Data+$23CC8
+		dc.w 176
+
+Amy_Runs62:
+		dc.l Amy_Data+$16A88
+		dc.w 16
+		dc.l Amy_Data+$16CC8
+		dc.w 128
+
+Amy_Runs63:
+		dc.l Amy_Data+$11F08
+		dc.w 176
+		dc.l Amy_Data+$120C8
+		dc.w 16
+		dc.l Amy_Data+$12088
+		dc.w 32
+
+Amy_Runs64:
+		dc.l Amy_Data+$FA48
+		dc.w 240
+		dc.l Amy_Data+$A508
+		dc.w 16
+		dc.l Amy_Data+$B148
+		dc.w 16
+
+Amy_Runs65:
+		dc.l Amy_Data+$EF48
+		dc.w 240
+		dc.l Amy_Data+$A508
+		dc.w 16
+		dc.l Amy_Data+$B148
+		dc.w 16
+
+Amy_Runs66:
+		dc.l Amy_Data+$EF48
+		dc.w 16
+		dc.l Amy_Data+$F128
+		dc.w 16
+		dc.l Amy_Data+$F2A8
+		dc.w 16
+		dc.l Amy_Data+$F168
+		dc.w 160
+
+Amy_Runs67:
+		dc.l Amy_Data+$18488
+		dc.w 256
+		dc.l Amy_Data+$11208
+		dc.w 16
+
+Amy_Runs68:
+		dc.l Amy_Data+$24FA8
+		dc.w 272
+		dc.l Amy_Data+$11068
+		dc.w 16
+
+Amy_Runs69:
+		dc.l Amy_Data+$24DA8
+		dc.w 256
+		dc.l Amy_Data+$E308
+		dc.w 16
+
+Amy_Runs70:
+		dc.l Amy_Data+$20288
+		dc.w 256
+		dc.l Amy_Data+$9BE8
+		dc.w 16
+
+Amy_Runs71:
+		dc.l Amy_Data+$1A3A8
+		dc.w 160
+		dc.l Amy_Data+$1A308
+		dc.w 32
+		dc.l Amy_Data+$1A4E8
+		dc.w 16
+		dc.l Amy_Data+$99A8
+		dc.w 16
+
+Amy_Runs72:
+		dc.l Amy_Data+$1B768
+		dc.w 128
+		dc.l Amy_Data+$E788
+		dc.w 16
+
+Amy_Runs73:
+		dc.l Amy_Data+$23968
+		dc.w 208
+		dc.l Amy_Data+$E788
+		dc.w 16
+
+Amy_Runs74:
+		dc.l Amy_Data+$22B28
+		dc.w 208
+		dc.l Amy_Data+$9BE8
+		dc.w 16
+
+Amy_Runs75:
+		dc.l Amy_Data+$1AD88
+		dc.w 32
+		dc.l Amy_Data+$1AF48
+		dc.w 112
+		dc.l Amy_Data+$1AEA8
+		dc.w 32
+		dc.l Amy_Data+$1B028
+		dc.w 48
+
+Amy_Runs76:
+		dc.l Amy_Data+$14CA8
+		dc.w 416
+		dc.l Amy_Data+$94C8
+		dc.w 32
+		dc.l Amy_Data+$14FE8
+		dc.w 64
+
+Amy_Runs77:
+		dc.l Amy_Data+$219C8
+		dc.w 256
+		dc.l Amy_Data+$1E5A8
+		dc.w 16
+
+Amy_Runs78:
+		dc.l Amy_Data+$1CF28
+		dc.w 32
+		dc.l Amy_Data+$1D068
+		dc.w 224
+
+Amy_Runs79:
+		dc.l Amy_Data+$14B08
+		dc.w 160
+		dc.l Amy_Data+$14A68
+		dc.w 32
+		dc.l Amy_Data+$14C48
+		dc.w 48
+		dc.l Amy_Data+$14AC8
+		dc.w 32
+
+Amy_Runs80:
+		dc.l Amy_Data+$125C8
+		dc.w 48
+		dc.l Amy_Data+$126E8
+		dc.w 112
+		dc.l Amy_Data+$12548
+		dc.w 32
+		dc.l Amy_Data+$127C8
+		dc.w 48
+
+Amy_Runs81:
+		dc.l Amy_Data+$11F08
+		dc.w 16
+		dc.l Amy_Data+$122A8
+		dc.w 32
+		dc.l Amy_Data+$12468
+		dc.w 176
+		dc.l Amy_Data+$12448
+		dc.w 16
+
+Amy_Runs82:
+		dc.l Amy_Data+$11F08
+		dc.w 16
+		dc.l Amy_Data+$122A8
+		dc.w 224
+
+Amy_Runs83:
+		dc.l Amy_Data+$125C8
+		dc.w 112
+		dc.l Amy_Data+$124E8
+		dc.w 64
+		dc.l Amy_Data+$123E8
+		dc.w 32
+		dc.l Amy_Data+$126A8
+		dc.w 32
+
+Amy_Runs84:
+		dc.l Amy_Data+$12828
+		dc.w 112
+		dc.l Amy_Data+$12768
+		dc.w 48
+		dc.l Amy_Data+$123C8
+		dc.w 32
+		dc.l Amy_Data+$127C8
+		dc.w 48
+
+Amy_Runs85:
+		dc.l Amy_Data+$12A48
+		dc.w 112
+		dc.l Amy_Data+$12988
+		dc.w 48
+		dc.l Amy_Data+$123C8
+		dc.w 32
+		dc.l Amy_Data+$129E8
+		dc.w 48
+
+Amy_Runs86:
+		dc.l Amy_Data+$22E68
+		dc.w 304
+		dc.l Amy_Data+$17EC8
+		dc.w 16
+
+Amy_Runs87:
+		dc.l Amy_Data+$17CE8
+		dc.w 96
+		dc.l Amy_Data+$17EE8
+		dc.w 128
+		dc.l Amy_Data+$17E88
+		dc.w 32
+		dc.l Amy_Data+$17FE8
+		dc.w 16
+
+Amy_Runs88:
+		dc.l Amy_Data+$FDC8
+		dc.w 32
+		dc.l Amy_Data+$FFA8
+		dc.w 80
+		dc.l Amy_Data+$FE68
+		dc.w 32
+		dc.l Amy_Data+$10048
+		dc.w 192
+
+Amy_Runs89:
+		dc.l Amy_Data+$13B28
+		dc.w 368
+		dc.l Amy_Data+$7D48
+		dc.w 16
+
+Amy_Runs90:
+		dc.l Amy_Data+$19148
+		dc.w 224
+		dc.l Amy_Data+$A528
+		dc.w 16
+
+Amy_Runs91:
+		dc.l Amy_Data+$1F408
+		dc.w 176
+		dc.l Amy_Data+$1F128
+		dc.w 32
+		dc.l Amy_Data+$1F568
+		dc.w 80
+		dc.l Amy_Data+$196E8
+		dc.w 16
+
+Amy_Runs92:
+		dc.l Amy_Data+$1EFE8
+		dc.w 32
+		dc.l Amy_Data+$1F248
+		dc.w 16
+		dc.l Amy_Data+$1F068
+		dc.w 48
+		dc.l Amy_Data+$1F268
+		dc.w 208
+
+Amy_Runs93:
+		dc.l Amy_Data+$1F408
+		dc.w 48
+		dc.l Amy_Data+$1F488
+		dc.w 64
+		dc.l Amy_Data+$1F548
+		dc.w 16
+		dc.l Amy_Data+$1F608
+		dc.w 176
+
+Amy_Runs94:
+		dc.l Amy_Data+$1EFE8
+		dc.w 304
+		dc.l Amy_Data+$B148
+		dc.w 16
+
+Amy_Runs95:
+		dc.l Amy_Data+$A548
+		dc.w 48
+		dc.l Amy_Data+$A7C8
+		dc.w 112
+		dc.l Amy_Data+$A688
+		dc.w 48
+		dc.l Amy_Data+$A8A8
+		dc.w 112
 
 Amy_Colours:
 		dc.w $E6E, $84A, $628, $04C

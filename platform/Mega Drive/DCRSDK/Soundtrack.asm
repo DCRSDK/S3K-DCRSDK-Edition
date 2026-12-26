@@ -165,7 +165,7 @@ DCRSDK_Soundtrack:
 ; game's ending has.
 
 .actclear:
-		cmpi.w	#$601,(Current_zone_and_act).w
+		cmpi.w	#$601,(Apparent_zone_and_act).w	; as shown: act 2 is loaded before act 1's tally
 		bne.w	.done
 		move.b	(DCRSDK_options+OPT_ALL_CLEAR).w,d2
 		cmpi.b	#2,d2
@@ -210,32 +210,104 @@ DCRSDK_CreditsEnd:
 ; End of function DCRSDK_CreditsEnd
 
 ; =============== S U B R O U T I N E =======================================
-; d0 = the credits' scrolling speed, for the S&K medley. Two prototypes' medleys get to
-; their game clear at another time, so scroll by as much more or less. The text starts
-; 704 frames after the music; the game clears 9156, 9501 (0517) and 8953 (0525).
+; d0 = the credits' scrolling speed, for the S&K medley. The DCRSDK Edition's own lines are
+; $2B rows more than the 459, in the same time. And two prototypes' medleys get to their
+; game clear at another time, so scroll by as much more or less. The text starts 704
+; frames after the music; the game clears 9156, 9501 (0517) and 8953 (0525).
 
 DCRSDK_CreditsScroll:
-		movem.l	d1,-(sp)
-		move.b	(DCRSDK_options+OPT_MUS_CREDITS).w,d1
-		subq.b	#2,d1
-		beq.s	.s3c0517
-		subq.b	#1,d1
+		tst.b	(DCRSDK_options+OPT_EDITION).w
+		beq.s	.original
+		movem.l	d1-d4,-(sp)
+		move.w	#459+$2B,d1
+		move.w	#459,d2
+		bsr.s	.scale
+		move.b	(DCRSDK_options+OPT_MUS_CREDITS).w,d3
+		move.w	#9156-704,d1
+		move.w	#9501-704,d2
+		subq.b	#2,d3
+		beq.s	.another
+		move.w	#8953-704,d2
+		subq.b	#1,d3
 		bne.s	.done
-		lsr.l	#8,d0
-		mulu.w	#((9156-704)<<15)/(8953-704),d0
-		lsr.l	#7,d0
-		bra.s	.done
-; ---------------------------------------------------------------------------
 
-.s3c0517:
-		lsr.l	#8,d0
-		mulu.w	#((9156-704)<<15)/(9501-704),d0
-		lsr.l	#7,d0
+.another:
+		bsr.s	.scale
 
 .done:
-		movem.l	(sp)+,d1
+		movem.l	(sp)+,d1-d4
+
+.original:
+		rts
+; ---------------------------------------------------------------------------
+; d0 = d0*d1/d2, for a d0 below $20000
+
+.scale:
+		move.l	d0,d4
+		swap	d4
+		mulu.w	d1,d4
+		mulu.w	d1,d0
+		swap	d4
+		clr.w	d4
+		add.l	d4,d0
+		moveq	#0,d4
+		swap	d0
+		move.w	d0,d4
+		divu.w	d2,d4
+		move.w	d4,-(sp)			; the result's high word
+		swap	d0
+		move.w	d0,d4
+		divu.w	d2,d4
+		move.w	(sp)+,d0
+		swap	d0
+		move.w	d4,d0
 		rts
 ; End of function DCRSDK_CreditsScroll
+
+; =============== S U B R O U T I N E =======================================
+; a1 = the credits' lines: the DCRSDK Edition has its own among the last ones
+
+DCRSDK_CreditsText:
+		tst.b	(DCRSDK_options+OPT_EDITION).w
+		beq.s	.done
+		cmpa.l	#CreditsText_Part2,a1
+		bne.s	.done
+		lea	(CreditsText_Part2_DCRSDK).l,a1
+
+.done:
+		rts
+; End of function DCRSDK_CreditsText
+
+; =============== S U B R O U T I N E =======================================
+; The two digits in those lines, which the credits' letters do not have, right after them
+
+DCRSDK_CreditsDigits:
+		tst.b	(DCRSDK_options+OPT_EDITION).w
+		beq.s	.done
+		move.l	#ArtUnc_CreditsDigits,d1
+		move.w	#tiles_to_bytes(ArtTile_Ending_CreditsText+$41),d2
+		move.w	#(ArtUnc_CreditsDigits_End-ArtUnc_CreditsDigits)/2,d3
+		jmp	(Add_To_DMA_Queue).l
+; ---------------------------------------------------------------------------
+
+.done:
+		rts
+; End of function DCRSDK_CreditsDigits
+
+; ---------------------------------------------------------------------------
+ArtUnc_CreditsDigits:
+		dc.l $00000000, $00000000, $00001111, $00011111, $00111100, $00111000, $00111100, $00011111	; 8, top left
+		dc.l $00000000, $00000000, $11110000, $11111000, $00111100, $00011100, $00111100, $11111000	; 8, top right
+		dc.l $00011111, $01111000, $01110000, $01110000, $01111000, $00111100, $00011111, $00001111	; 8, bottom left
+		dc.l $11111000, $00011110, $00001110, $00001110, $00011110, $00111100, $11111000, $11110000	; 8, bottom right
+		dc.l $00000000, $00000000, $00000000, $00000000, $00000001, $00000011, $00000111, $00001110	; 4, top left
+		dc.l $00000000, $00000000, $01111000, $11111000, $11111000, $10111000, $00111000, $00111000	; 4, top right
+		dc.l $00011100, $00111000, $01110000, $11111111, $11111111, $00000000, $00000000, $00000000	; 4, bottom left
+		dc.l $00111000, $00111000, $00111000, $11111100, $11111100, $00111000, $00111000, $00111000	; 4, bottom right
+ArtUnc_CreditsDigits_End:
+	if (ArtUnc_CreditsDigits&$FE0000)<>((ArtUnc_CreditsDigits_End-1)&$FE0000)
+		fatal "The credits' digits cross a 128 KB boundary, which a DMA cannot"
+	endif
 
 ; =============== S U B R O U T I N E =======================================
 ; Song d0's data is at d1. Trashes d1-d3 and a0-a1.
@@ -345,6 +417,11 @@ Snd_S3_PresSega:
 	section Sonic3_PresSega
 		include "Sound/Music/Game Complete (Sonic 3).asm"
 	endsection
+		align $10				; its player counts on this
+PCM_SplashSteps:					; not a song, but there is room for it
+		binclude "DCRSDK/Splash.pcm"
+PCM_SplashSets =	PCM_SplashSteps+(SP_BLOCKS*16)
+PCM_SplashChosen =	PCM_SplashSets+$100
 	finishBank
 
 ; ---------------------------------------------------------------------------
@@ -374,9 +451,16 @@ Snd_1103_ICZ2 =		Snd_1103_Bank1+$4A37
 Snd_1103_LBZ1 =		Snd_1103_Bank1+$504B
 Snd_1103_Super =	Snd_1103_Bank1+$5EAA
 
+; Each bank of songs starts on a 32 KB line: what follows is in the room up to the next
+		include "DCRSDK/Level Select.asm"
+		include "DCRSDK/Credits Load.asm"
+		include "DCRSDK/Title Back.asm"
+
 Snd_1103_Bank2:		startBank
 		protosong $8000,"DCRSDK/Music/s3_1103_lbz2.smps"
 		protosong $ADCC,"DCRSDK/Music/s3_prototype_ending.smps"
+		even
+		include "DCRSDK/Credits Screen.asm"		; there is room between these two
 		protosong $CCB8,"DCRSDK/Music/s3_1103_competition.smps"
 		protosong $E33A,"DCRSDK/Music/s3c_0517_credits.smps"
 	finishBank
@@ -386,9 +470,19 @@ Snd_1103_Credits =	Snd_1103_Bank2+$2DCC
 Snd_0517_Credits =	Snd_1103_Bank2+$633A
 Snd_1103_Competition =	Snd_1103_Bank2+$4CB8
 
-; The rest of this one's bank is free
 Snd_0525_Bank:		startBank
 		protosong $84BD,"DCRSDK/Music/sk_0525_credits.smps"
+		even
+ArtKos_AllEmeralds:
+		binclude "DCRSDK/All Emeralds.kos"
+		even
+ArtKos_Splash:
+		binclude "DCRSDK/Splash.kos"
+		even
+ArtKos_Letters:
+		binclude "DCRSDK/All Emeralds Letters.kos"
+		protosong $DEAA,"DCRSDK/Music/endless_select.smps"	; the CREDITS screen's
 	finishBank
 		even
 Snd_0525_Credits =	Snd_0525_Bank+$4BD
+Snd_EndlessSelect =	Snd_0525_Bank+$5EAA

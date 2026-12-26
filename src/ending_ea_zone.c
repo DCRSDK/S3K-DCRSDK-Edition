@@ -83,7 +83,7 @@ S3kResult s3k_ending_ea_screen_init(S3kVdp *v,S3kTileDraw *draw){
     if(!v||!v->memory||!draw)return S3K_BAD_ARGUMENT;
     S3kMemory *m=v->memory;uint16_t x,y;
 #if S3K_TONGARA_EXTRAS && DCRSDK_CREDITS_SCREEN
-    dcrsdk_completion_ending(m);                                                    /* TONGARA-EXTRAS: all 14 Emeralds: the screen after the ending is due */
+    dcrsdk_completion_ending(m,dcrsdk_level_select_started());   /* TONGARA-EXTRAS: all 14 Emeralds: the screen after the ending is due */
 #endif
 #if S3K_TONGARA_EXTRAS
     TRY(dcrsdk_level_select_ending_art(v));                                          /* TONGARA-EXTRAS: the Master Emerald's art, as The Doomsday leaves it */
@@ -174,6 +174,7 @@ static S3kResult credits_background_now(S3kVdp *v,S3kTileDraw *draw,int super){
     draw->buffer=S3K_RAM_PLANE_BUFFER;
     return S3K_OK;
 }
+#define SONG_FADE_FRAMES 90u                                                        /* TONGARA-EXTRAS: Obj_Song_Fade_Transition's wait */
 #define PAL_SONIC_TAILS 0xa8a3cu                                                    /* Pal_SonicTails */
 #define PAL_KNUCKLES 0xa8afcu                                                       /* Pal_Knuckles */
 #endif
@@ -1069,9 +1070,21 @@ S3kResult s3k_ending_ea_credits(S3kVdp *v){
             cpu_time(found?8:10);                                                   /* TONGARA-EXTRAS: 68000 time: bne.s */
             if(found)cpu_time(20,16);                                               /* TONGARA-EXTRAS: 68000 time: move.l, move.b */
             if(found){pl(m,a1,EA_OBJ_SONG_FADE_TRANSITION);pb(m,a1+EA_SUBTYPE,(uint8_t)EA_MUS_CREDITSK);}
+#if S3K_TONGARA_EXTRAS
+            /* TONGARA-EXTRAS: from the level select there is no song to fade out first: past that wait, it starts at once */
+            if(found&&dcrsdk_knuckles_scene()==DCRSDK_KNUCKLES_SCENE_CREDITS)pl(m,a1,S3K_ROM_SONG_FADE_TRANSITION_UPDATE);
+#endif
         }
         cpu_time(18);                                                               /* TONGARA-EXTRAS: 68000 time: bsr.w sub_5B514 */
         TRY(credits_timing(m));                                                      /* loc_5B1D2: bsr.w sub_5B514 */
+#if S3K_TONGARA_EXTRAS
+        if(dcrsdk_knuckles_scene()==DCRSDK_KNUCKLES_SCENE_CREDITS)                   /* TONGARA-EXTRAS: and the text comes as much sooner, in time with it */
+            pw(m,EA_UNKF660,(uint16_t)(gw(m,EA_UNKF660)-SONG_FADE_FRAMES));
+#endif
+#if S3K_TONGARA_EXTRAS && DCRSDK_CREDITS_SCREEN
+        if(gw(m,EA_PLAYER_MODE)==3u)
+            dcrsdk_completion_ending(m,dcrsdk_knuckles_scene()==DCRSDK_KNUCKLES_SCENE_CREDITS);                                          /* TONGARA-EXTRAS: Knuckles' ending, which is not in that zone */
+#endif
         dcrsdk_state=0;if (!m->vanilla_mode) TRY(dcrsdk_load_digits(v));                                   /* DCRSDK addition */
         if (!m->vanilla_mode) pl(m,EA_UNKFAC8,(uint32_t)((uint64_t)gl(m,EA_UNKFAC8)*(DCRSDK_ROWS_ORIGINAL+DCRSDK_ROWS_ADDED)/DCRSDK_ROWS_ORIGINAL));
 #if S3K_TONGARA_EXTRAS && DCRSDK_SOUNDTRACK

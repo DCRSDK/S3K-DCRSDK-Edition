@@ -413,6 +413,13 @@ S3kResult s3k_ssz1_screen_init(S3kVdp *v,S3kTileDraw *draw){
 S3kResult s3k_ssz2_screen_init(S3kVdp *v,S3kTileDraw *draw){
     if(!v||!v->memory||!draw)return S3K_BAD_ARGUMENT;
     S3kMemory *m=v->memory;*R(0xfffff650u)=255;uint32_t a;uint16_t counter;int found;
+#if S3K_TONGARA_EXTRAS
+    if(dcrsdk_knuckles_scene()){                                                    /* TONGARA-EXTRAS: the level select's ENDING and CREDITS as Knuckles */
+        TRY(dcrsdk_knuckles_scene_start(m));
+        uint16_t scene_x,scene_y;TRY(s3k_reset_tile_position_actual(m,&scene_x,&scene_y));
+        return s3k_refresh_plane_full(v,draw,0,scene_y);
+    }
+#endif
     cpu_time(16,20);                                                                /* TONGARA-EXTRAS: 68000 time: st, jsr AllocateObject */
     TRY(s3k_allocate_object(m,&a,&counter,&found));
     cpu_time(found?8:10);                                                           /* TONGARA-EXTRAS: 68000 time: bne.s */

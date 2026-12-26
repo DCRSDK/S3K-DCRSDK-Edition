@@ -2,15 +2,17 @@
 ; DCRSDK Edition: LEVEL LAYOUTS and LEVEL ORDER
 ;
 ; 68000 version of src/dcrsdk_jam_layouts.c. Sonic Jam keeps the layouts in the
-; game's own formats, so its objects and rings only need a different address.
+; game's own formats, so its rings only need a different address. Its objects are kept as
+; what differs from the original's: see 'Jam Objects.asm'.
 ;
-; 'DCRSDK/tools/build_layouts_md.py' makes 'Jam Layouts.asm' and 'Jam Layouts.bin' from the
+; 'DCRSDK/tools/build_layouts_md.py' makes 'Jam Layouts.asm' and its two .bin files from the
 ; .lay files, which the C version's pack_jam_layouts.py makes and this build does not use.
 ; ===========================================================================
 
 ; =============== S U B R O U T I N E =======================================
 ; a1 = the current level's objects (d1 = 0) or rings (d1 = 1) in the chosen layouts,
-; when a1 has the original's. Keeps all else but d0, d1 and a2.
+; when a1 has the original's. With bit 31 set, it is a list of parts. One that is the same as
+; the original's has no entry. Keeps all else but d0, d1 and a2.
 
 DCRSDK_LevelLayout:
 		tst.w	(Demo_mode_flag).w		; the demos were recorded with the original's
@@ -215,7 +217,11 @@ DCRSDK_LevelFrame:
 ; End of function DCRSDK_LevelFrame
 
 		even
+		include "DCRSDK/Jam Objects.asm"
 		include "DCRSDK/Jam Layouts.asm"
-Jam_Layouts:
-		binclude "DCRSDK/Jam Layouts.bin"
+Jam_Entries:
+		binclude "DCRSDK/Jam Entries.bin"
+		even
+Jam_Whole:
+		binclude "DCRSDK/Jam Whole.bin"
 		even

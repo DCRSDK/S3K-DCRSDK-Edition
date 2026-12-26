@@ -92,6 +92,30 @@ the Mega Drive patch needs the 4 MB ROM. ROM hacks and `.smd` files won't work.
   plays the Death Egg falling onto Angel Island and then starts Mushroom Hill.
 - **The Super Peel Out's** pictures stay steady.
 - **The ROM from Steam's** SEGA Mega Drive and Genesis Classics now works.
+- **Knuckles has his own ending** on the level select's ENDING, and his own scene on CREDITS, with the song starting
+  straight away.
+- **With all 14 Emeralds**, the level select's ENDING and CREDITS now finish with the CONGRATULATIONS screen, as finishing
+  the game does.
+- **Tails can carry you out of water** with TAILS ASSIST on.
+- **Two more bug fixes** you can switch off: Lava Reef's falling rocks, which could leave Tails inside the wall, and the
+  pillar in Sandopolis that could stop you dead on the wall in front of it.
+- **Launch Base act 1** no longer plays the jingle meant for the end of act 2.
+- **Changing an option** makes a click, the same one on every version.
+- **LEVEL LAYOUTS and LEVEL ORDER** have shorter, clearer help in OPTIONS.
+
+The **Mega Drive version** now has everything the others have, where the console can do it. New there are all the changes
+above that suit it, and:
+
+- **Sonic CD's** Spin Dash, Super Peel Out, dash sounds and camera.
+- **Sonic Origins' Launch Base ending**, with the Death Egg falling onto Angel Island.
+- **The level select's** extra lines: ENDING, CREDITS, and every song and sound.
+- **TIME OVER, IDLE ANIMATIONS, DEMO END SOUND** and **PRESS B TO EXIT** in OPTIONS.
+- **OPTIONS looks like the other versions'**, with the same pages and spacing, and the help text scrolling along a shaded band
+  at the bottom. Pages turn cleanly, all at once. Settings from v1.0 carry over.
+- **The DARE splash screen** with its sound, the **CREDITS** screen with its song, and the CONGRATULATIONS screen.
+- **The staff roll** has DCRSDK's own lines, and keeps time with the song you choose.
+- **The Original Edition** runs at the original's speed.
+- **The first menu** keeps its colours after a reset in the emerald room or an ending.
 
 ### In v1.0
 

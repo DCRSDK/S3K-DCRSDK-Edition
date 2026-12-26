@@ -7,6 +7,32 @@
 static S3kResult bridge_solid(S3kMemory *m,uint32_t a,S3kZ80Bus bus,void *user){
     cpu_time(4,12,4,12,12,20);                                                      /* TONGARA-EXTRAS: 68000 time: moveq, move.b, moveq, move.b, move.w, jsr SolidObjectTop */
     uint8_t *o=R(a);return s3k_solid_object_top(m,a,o[7],o[30],s3k_be16(o+16),bus,user);}
+#if DCRSDK_FIX_LRZ_ROCKS
+/* TONGARA-EXTRAS: BUG FIXES: LRZ FALLING ROCKS. */
+#define SONIC_Y_RADIUS 19
+/* Tails is shorter than Sonic, so his wall check passes under the rock that stops Sonic: check at Sonic's height. */
+static S3kResult keep_out_of_wall(S3kMemory *m,uint32_t a){
+    for(unsigned i=0;i<2;i++){
+        if(!(R(a)[42]&(8u<<i)))continue;
+        uint32_t player=i?S3K_RAM_PLAYER_2:S3K_RAM_PLAYER_1;uint8_t *p=R(player);
+        int higher=SONIC_Y_RADIUS-p[30];
+        if(higher<=0)continue;
+        uint16_t y=s3k_be16(p+20);
+        for(int left=0;left<2;left++){
+            int16_t distance;uint8_t angle;
+            s3k_put16(p+20,(uint16_t)(y-higher));
+            S3kResult result=s3k_player_wall_distance(m,player,left,p[71],&distance,&angle);
+            s3k_put16(p+20,y);
+            if(result!=S3K_OK)return result;
+            if(distance>=0)continue;
+            s3k_put16(p+16,(uint16_t)(s3k_be16(p+16)+(left?-distance:distance)));
+            int into_wall=left?(p[24]&0x80u)!=0:!(p[24]&0x80u);
+            if(into_wall){s3k_put16(p+24,0);s3k_put16(p+28,0);}
+        }
+    }
+    return S3K_OK;
+}
+#endif
 static S3kResult collapse(S3kMemory *m,uint32_t a,S3kZ80Bus bus,void *user){
     cpu_time(16,12,20,12,8,12,12,12);                                               /* TONGARA-EXTRAS: 68000 time: move.b to move.w */
     uint8_t *o=R(a);o[0x30]=0x2a;s3k_put32(o,0x39ce8u);
@@ -55,11 +81,17 @@ S3kResult s3k_lrz_bridge_call(S3kMemory *m,uint32_t code,uint32_t a,S3kZ80Bus bu
         if(o[42]&0x18u)cpu_time(16);                                                /* TONGARA-EXTRAS: 68000 time: move.b */
         if(o[42]&0x18u)o[0x32]=1;
         TRY(bridge_solid(m,a,bus,user));
+#if DCRSDK_FIX_LRZ_ROCKS
+        if(dcrsdk_feature(m,DCRSDK_FEATURE_FIX_LRZ_ROCKS))TRY(keep_out_of_wall(m,a));   /* TONGARA-EXTRAS */
+#endif
         cpu_time(12);                                                               /* TONGARA-EXTRAS: 68000 time: jmp Sprite_OnScreen_Test */
         return s3k_sprite_onscreen_test(m,a);
     }
     if(code==0x39ce8u){
         TRY(bridge_solid(m,a,bus,user));
+#if DCRSDK_FIX_LRZ_ROCKS
+        if(dcrsdk_feature(m,DCRSDK_FEATURE_FIX_LRZ_ROCKS))TRY(keep_out_of_wall(m,a));   /* TONGARA-EXTRAS */
+#endif
         cpu_time(16,o[0x30]!=1u?10:8);                                              /* TONGARA-EXTRAS: 68000 time: subq.b, bne.s */
         if(o[0x30]!=1u)cpu_time(16);                                                /* TONGARA-EXTRAS: 68000 time: rts */
         o[0x30]--;if(o[0x30])return S3K_OK;
@@ -67,6 +99,9 @@ S3kResult s3k_lrz_bridge_call(S3kMemory *m,uint32_t code,uint32_t a,S3kZ80Bus bu
         cpu_time(12);                                                               /* TONGARA-EXTRAS: 68000 time: jmp Delete_Current_Sprite */
         for(unsigned i=0;i<2;i++)if(o[42]&(8u<<i)){
             o[42]&=(uint8_t)~(8u<<i);uint8_t *p=R(i?S3K_RAM_PLAYER_2:S3K_RAM_PLAYER_1);p[42]=(uint8_t)((p[42]&~0x28u)|2u);p[33]=1;
+#if DCRSDK_FIX_LRZ_ROCKS
+            if(dcrsdk_feature(m,DCRSDK_FEATURE_FIX_LRZ_ROCKS)&&!(p[42]&4u))p[32]=0;   /* TONGARA-EXTRAS: the pose of walking off a ledge */
+#endif
         }
         return s3k_delete_sprite(m,a);
     }

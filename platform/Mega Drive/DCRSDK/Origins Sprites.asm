@@ -2,7 +2,7 @@
 ; DCRSDK Edition: Sonic's sprites from Sonic Origins
 ;
 ; 68000 version of s3k_origins_load in src/peelout.c. Super and Hyper Sonic use the
-; whole set, with the ORIGINS SUPER SPRITES option. Normal Sonic only uses the
+; whole set, with SUPER SONIC SPRITES on ORIGINS. Normal Sonic only uses the
 ; peel-out's, at full speed, with the PEEL OUT option.
 ;
 ; The mappings and art are made by DCRSDK/tools/build_origins_md.py.
@@ -36,11 +36,10 @@ DCRSDK_OriginsPLC:
 .sonic:
 		tst.b	(Super_Sonic_Knux_flag).w
 		beq.s	.notsuper
-		tst.b	(DCRSDK_options+OPT_SUPER_SPRITES).w
-		bne.s	.super
+		cmpi.b	#1,(DCRSDK_options+OPT_SUPER_SPRITES).w
+		bhi.s	.super
 		move.l	#Map_SuperSonic,d3
-		tst.b	(DCRSDK_options+OPT_FIX_SUPER_SPRITES).w
-		beq.s	.restore
+		blo.s	.restore			; HARDWARE
 		move.l	#Map_SuperSonicFixed,d3
 		bra.s	.change
 ; ---------------------------------------------------------------------------
@@ -131,14 +130,30 @@ DCRSDK_OriginsPLC:
 		lsl.w	#2,d2
 		lea	(DPLC_Origins).l,a2
 		adda.w	d2,a2
-		moveq	#0,d1
-		move.w	(a2)+,d1			; first tile
-		move.w	(a2),d3				; length in words
+		moveq	#0,d6
+		move.w	2(a2),d3
 		beq.s	.loaded
-		lsl.l	#5,d1
-		addi.l	#ArtUnc_Origins,d1
+		bpl.s	.one
+		move.b	d3,d6				; its tiles are in more than one place
+		move.w	(a2),d3
+		lea	(DPLC_Origins).l,a2
+		adda.w	d3,a2
+
+.one:
 		move.w	#tiles_to_bytes(ArtTile_Player_1),d2
+
+.run:
+		moveq	#0,d1
+		move.w	(a2)+,d1			; first tile, from Sonic's own
+		lsl.l	#5,d1
+		addi.l	#ArtUnc_Sonic,d1
+		move.w	(a2)+,d3			; length in words
+		movem.w	d2-d3,-(sp)
 		jsr	(Add_To_DMA_Queue).l
+		movem.w	(sp)+,d2-d3
+		add.w	d3,d3
+		add.w	d3,d2
+		dbf	d6,.run
 
 .loaded:
 		moveq	#0,d1
@@ -171,8 +186,8 @@ Map_OriginsPeelOut:
 		binclude "DCRSDK/Map Origins Peel-out.bin"
 		even
 DPLC_Origins:
-		binclude "DCRSDK/DPLC Origins.bin"
-		even
+		include "DCRSDK/DPLC Origins.asm"
+		align $20				; its tiles are counted from ArtUnc_Sonic, which is too
 ArtUnc_Origins:
 		binclude "DCRSDK/Origins Sonic.unc"
 		even

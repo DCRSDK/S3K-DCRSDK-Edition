@@ -13,6 +13,9 @@
 ; Slots no setting uses hold $FF, and any value out of range is replaced by the
 ; default when loading. A setting added later therefore starts at its default
 ; with an existing save, as long as new settings go at the end of the list.
+;
+; Version 1.0 kept fewer settings, somewhere else. They are read from there when
+; there are none in the new place yet.
 ; ===========================================================================
 
 DCRSDK_SAVE_ID =	'D2'		; change this only if the settings are renumbered
@@ -28,7 +31,36 @@ DCRSDK_LoadOptions:
 		moveq	#bytesToWcnt(SRAM_DCRSDK_size),d0
 		move.w	#DCRSDK_SAVE_ID,d1
 		jsr	(Get_From_SRAM).l
-		sne	d1				; if neither copy is good, make every value out of range
+		beq.s	.loaded
+		lea	(SRAM_DCRSDK_V10).l,a0
+		lea	(SRAM_DCRSDK_V10_backup).l,a1
+		movea.l	sp,a2
+		moveq	#bytesToWcnt(SRAM_DCRSDK_V10_size),d0
+		move.w	#DCRSDK_SAVE_ID,d1
+		jsr	(Get_From_SRAM).l
+		sne	d1				; if no copy is good, make every value out of range
+		lea	SRAM_DCRSDK_V10_slots(sp),a0
+		moveq	#bytesToWcnt(DCRSDK_OPTION_SLOTS-SRAM_DCRSDK_V10_slots),d0
+
+.new:
+		move.w	#$FFFF,(a0)+
+		dbf	d0,.new
+
+; ORIGINS SUPER SPRITES and the fix for the original ones are one setting now
+		moveq	#2,d0
+		tst.b	OPT_SUPER_SPRITES(sp)
+		bne.s	.sprites
+		move.b	OPT_SPIN_DASH(sp),d0
+
+.sprites:
+		move.b	d0,OPT_SUPER_SPRITES(sp)
+		st	OPT_SPIN_DASH(sp)		; which has the fix's old place
+		bra.s	.read
+
+.loaded:
+		moveq	#0,d1
+
+.read:
 		movea.l	sp,a0
 		lea	(DCRSDK_options).w,a2
 		moveq	#DCRSDK_OPTION_SLOTS-1,d0

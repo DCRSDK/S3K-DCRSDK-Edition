@@ -1023,16 +1023,6 @@ S3kResult s3k_tails_2p_spindash(S3kMemory *m,uint32_t object,uint32_t dust,uint3
     if (camera_shift<0xff0000u || (camera_shift&65535u)>65534u) return S3K_UNMAPPED;
     int initial=!o[61];
     cpu_time(12,initial?8:10);                                                      /* TONGARA-EXTRAS: 68000 time: sub_13520: tst.b, bne.s */
-#if DCRSDK_CD_MOVES
-    /* TONGARA-EXTRAS: SPIN DASH: OFF starts none, SONIC CD's charges its own way (src/dcrsdk_cd_moves.c) */
-    const int style=dcrsdk_spin_dash(m,object);
-    if (style==DCRSDK_SPIN_DASH_OFF && initial) return S3K_OK;
-    if (style==DCRSDK_SPIN_DASH_CD) {
-        const uint8_t held=*RAM(m,S3K_RAM_CTRL_2_HELD_LOGICAL),pressed=*RAM(m,S3K_RAM_CTRL_2_PRESSED_LOGICAL);
-        if (initial && (o[32]!=8u || !(pressed&112u))) return S3K_OK;
-        TRY(dcrsdk_cd_spin_dash(m,object,held,camera_shift,bus,user));*skip_movement=1;
-    } else
-#endif
     if (initial) {
         int start=o[32]==8u && (*RAM(m,S3K_RAM_CTRL_2_PRESSED_LOGICAL)&112u);       /* TONGARA-EXTRAS: 68000 time: for the costs */
         cpu_time(16,o[32]!=8u?10:8);                                                /* TONGARA-EXTRAS: 68000 time: cmpi.b, bne.s */
@@ -1040,7 +1030,7 @@ S3kResult s3k_tails_2p_spindash(S3kMemory *m,uint32_t object,uint32_t dust,uint3
         if (!start) cpu_time(16);                                                   /* TONGARA-EXTRAS: 68000 time: locret_1356E: rts */
         else cpu_time(16,8,20);                                                     /* TONGARA-EXTRAS: 68000 time: move.b, move.w, jsr Play_SFX */
         if (o[32]!=8u || !(*RAM(m,S3K_RAM_CTRL_2_PRESSED_LOGICAL)&112u)) return S3K_OK;
-        o[32]=9;TRY(s3k_play_sfx(m,DCRSDK_CHARGE_SOUND(m),bus,user));
+        o[32]=9;TRY(s3k_play_sfx(m,S3K_SOUND_SPINDASH,bus,user));
         cpu_time(8,16,16,16,o[44]<12u?10:8);                                        /* TONGARA-EXTRAS: 68000 time: addq.l, move.b, move.w, cmpi.b, blo.s */
         if (o[44]>=12u) cpu_time(16);                                               /* TONGARA-EXTRAS: 68000 time: move.b */
         *skip_movement=1;o[61]=1;s3k_put16(o+62,0);
@@ -1064,7 +1054,7 @@ S3kResult s3k_tails_2p_spindash(S3kMemory *m,uint32_t object,uint32_t dust,uint3
             uint32_t scroll_address=(object&65535u)==(S3K_RAM_PLAYER_1&65535u)?S3K_RAM_H_SCROLL_FRAME_OFFSET:S3K_RAM_H_SCROLL_FRAME_OFFSET_P2;
             s3k_put16(RAM(m,scroll_address),scroll);
             if (o[42]&1u) s3k_put16(o+28,(uint16_t)(0u-speed));
-            o[42]|=4u;effect[32]=0;TRY(s3k_play_sfx(m,DCRSDK_LAUNCH_SOUND(m),bus,user));
+            o[42]|=4u;effect[32]=0;TRY(s3k_play_sfx(m,S3K_SOUND_DASH,bus,user));
             cpu_time(10);                                                           /* TONGARA-EXTRAS: 68000 time: bra.s */
         } else {
             uint16_t charge=s3k_be16(o+62);
@@ -1074,7 +1064,7 @@ S3kResult s3k_tails_2p_spindash(S3kMemory *m,uint32_t object,uint32_t dust,uint3
             cpu_time(12,8,(*RAM(m,S3K_RAM_CTRL_2_PRESSED_LOGICAL)&112u)?12:10);     /* TONGARA-EXTRAS: 68000 time: loc_13618: move.b, andi.b, beq.w */
             if (*RAM(m,S3K_RAM_CTRL_2_PRESSED_LOGICAL)&112u) {
                 cpu_time(16,8,20);                                                  /* TONGARA-EXTRAS: 68000 time: move.w, move.w, jsr Play_SFX */
-                s3k_put16(o+32,0x900u);TRY(s3k_play_sfx(m,DCRSDK_CHARGE_SOUND(m),bus,user));
+                s3k_put16(o+32,0x900u);TRY(s3k_play_sfx(m,S3K_SOUND_SPINDASH,bus,user));
                 charge=(uint16_t)(s3k_be16(o+62)+512u);
                 cpu_time(20,16,charge<2048u?10:8);                                  /* TONGARA-EXTRAS: 68000 time: addi.w, cmpi.w, blo.s */
                 if (charge>=2048u) cpu_time(16);                                    /* TONGARA-EXTRAS: 68000 time: move.w */
@@ -2005,7 +1995,11 @@ S3kResult s3k_tails_move_fly_swim(S3kMemory *m,uint32_t object,S3kZ80Bus bus,voi
         if (pressed && high && o[37]) cpu_time(16,(o[42]&64u)?8:10);                /* TONGARA-EXTRAS: 68000 time: btst, beq.s */
         if (pressed && high && o[37] && (o[42]&64u)) cpu_time(12,*RAM(m,S3K_RAM_FLYING_CARRYING_SONIC)?10:8);/* TONGARA-EXTRAS: 68000 time: tst.b, bne.s */
         if ((*RAM(m,S3K_RAM_CTRL_2_PRESSED_LOGICAL)&112u) && s3k_signed16(s3k_be16(o+26))>=-256 && o[37]
-            && (!(o[42]&64u) || !*RAM(m,S3K_RAM_FLYING_CARRYING_SONIC))) o[47]=2;
+            && (!(o[42]&64u) || !*RAM(m,S3K_RAM_FLYING_CARRYING_SONIC)
+#if S3K_TONGARA_EXTRAS
+                || m->tails_assist                                                  /* TONGARA-EXTRAS: TAILS ASSIST: up through the water with Sonic */
+#endif
+                )) o[47]=2;
         if (o[47]==2u) cpu_time(16);                                                /* TONGARA-EXTRAS: 68000 time: move.b */
         cpu_time(20);                                                               /* TONGARA-EXTRAS: 68000 time: addi.w */
         s3k_put16(o+26,(uint16_t)(s3k_be16(o+26)+8u));
@@ -5186,10 +5180,6 @@ S3kResult s3k_tails_2p_movement_mode(S3kMemory *m,uint32_t object,uint32_t dust,
         cpu_time(18);                                                               /* TONGARA-EXTRAS: 68000 time: bsr.w sub_134BA */
         TRY(s3k_tails_2p_roll(m,object,bus,user));
     } else {
-#if DCRSDK_CD_MOVES
-        /* TONGARA-EXTRAS: SPIN DASH: SONIC CD's charges as a ball, on the spot */
-        if (dcrsdk_cd_spin_dash_charging(m,object)) return s3k_tails_2p_spindash(m,object,dust,camera_shift,&skip,bus,user);
-#endif
         cpu_time(12,o[61]?10:8);                                                    /* TONGARA-EXTRAS: 68000 time: loc_1346A: tst.b, bne.s */
         if (!o[61]) cpu_time(18);                                                   /* TONGARA-EXTRAS: 68000 time: bsr.w Tails_Jump */
         if (!o[61]) {TRY(s3k_tails_jump(m,object,&skip,bus,user));if (skip) return S3K_OK;}

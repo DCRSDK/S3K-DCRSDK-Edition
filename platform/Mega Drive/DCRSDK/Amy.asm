@@ -69,7 +69,8 @@ DCRSDK_IsMetal:
 		rts
 
 ; =============== S U B R O U T I N E =======================================
-; Frame d0 of the list at a1 (Amy_Art and others) to VRAM d2. A DMA cannot cross a 128 KB
+; Frame d0 of the list at a1 (Amy_Art and others) to VRAM d2. Its tiles can be in up to four
+; places, as frames share them: see DCRSDK/tools/share_frames.py. A DMA cannot cross a 128 KB
 ; line, so art that does is sent in two.
 
 DCRSDK_AmyArt:
@@ -80,6 +81,22 @@ DCRSDK_AmyArt:
 		adda.w	d0,a1
 		move.l	(a1)+,d1
 		move.w	(a1),d3
+		bpl.s	DCRSDK_AmyDMA
+		movea.l	d1,a1
+
+.run:
+		move.w	d3,-(sp)
+		move.l	(a1)+,d1
+		move.w	(a1)+,d3
+		movem.l	d2-d3/a1,-(sp)
+		bsr.s	DCRSDK_AmyDMA
+		movem.l	(sp)+,d2-d3/a1
+		add.w	d3,d3
+		add.w	d3,d2
+		move.w	(sp)+,d3
+		subq.b	#1,d3				; how many are left
+		bcc.s	.run
+		rts
 
 ; d1 = its address, d2 = VRAM, d3 = words
 DCRSDK_AmyDMA:
@@ -182,7 +199,7 @@ DCRSDK_AmyPLC:
 		move.l	d1,mappings(a2)
 		lea	(Amy_DoomsdayArt).l,a1
 		move.w	#AMY_SHOWN_DOOMSDAY,d1
-		bra.s	.load
+		bra.w	.load
 ; ---------------------------------------------------------------------------
 
 .level:
@@ -190,6 +207,19 @@ DCRSDK_AmyPLC:
 		move.l	#Amy_Data,d3
 		tst.b	d1
 		beq.s	.mapped
+		movem.l	d0/a1,-(sp)
+		jsr	(DCRSDK_AmyIdle).l
+		bmi.s	.notidle
+		addq.w	#8,sp
+		lea	(Amy_Art).l,a1
+		move.b	d0,mapping_frame(a2)
+		addi.w	#IDLE_AMY_FRAME,d0
+		move.l	#Amy_IDLE_MAP,d3
+		bra.s	.mapped
+; ---------------------------------------------------------------------------
+
+.notidle:
+		movem.l	(sp)+,d0/a1
 		move.b	(DCRSDK_amy_move).w,d1
 		beq.s	.mapped
 		cmpi.b	#2,anim(a2)

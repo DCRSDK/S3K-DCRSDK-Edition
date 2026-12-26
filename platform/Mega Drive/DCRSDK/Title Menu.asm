@@ -217,7 +217,7 @@ DCRSDK_TitleOrder:
 ; It is saved, so it is only needed once. d0 = buttons pressed, which it keeps.
 
 DCRSDK_CheatsCode:
-		tst.b	(DCRSDK_options+OPT_CHEATS_UNLOCKED).w
+		btst	#0,(DCRSDK_options+OPT_CHEATS_UNLOCKED).w
 		bne.s	.done
 		tst.b	d0
 		beq.s	.done
@@ -235,7 +235,7 @@ DCRSDK_CheatsCode:
 		tst.b	(a1,d1.w)
 		bne.s	.store
 		moveq	#0,d1
-		move.b	#1,(DCRSDK_options+OPT_CHEATS_UNLOCKED).w
+		addq.b	#1,(DCRSDK_options+OPT_CHEATS_UNLOCKED).w
 		jsr	(DCRSDK_SaveOptions).l
 		move.w	d0,-(sp)
 		moveq	#signextendB(sfx_RingRight),d0

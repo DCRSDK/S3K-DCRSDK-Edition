@@ -3,7 +3,7 @@
 DCRSDK_Edition = 0
 	endif
 
-DCRSDK_OPTION_SLOTS =	82	; most settings the options screen can have
+DCRSDK_OPTION_SLOTS =	90	; most settings the options screen can have
 DCRSDK_CODE_BITS =	12	; bytes for the AR/GG codes that are on or off
 
 ; Z clear if a code is on; see DCRSDK/Codes.asm
@@ -284,17 +284,21 @@ SRAM_SKgame	ds.w SRAM_SKgame_size	; $54 bytes
 SRAM_SKgame_backup	ds.w SRAM_SKgame_size	; $54 bytes
 	ds.w $15	; unused
     if DCRSDK_Edition
-SRAM_DCRSDK_size =	DCRSDK_OPTION_SLOTS+4	; $56 bytes: DCRSDK_options, an identifying word and a checksum
+SRAM_DCRSDK_V10_slots =	80	; how many settings version 1.0 had
+SRAM_DCRSDK_V10_size =	$56
 	ds.w 1	; unused
-SRAM_DCRSDK		ds.w SRAM_DCRSDK_size	; the options screen's settings
+SRAM_DCRSDK_V10		ds.w SRAM_DCRSDK_V10_size	; version 1.0's settings, only read
 	ds.w 2	; unused
-SRAM_DCRSDK_backup	ds.w SRAM_DCRSDK_size
+SRAM_DCRSDK_V10_backup	ds.w SRAM_DCRSDK_V10_size
 	ds.w 2	; unused
 SRAM_DCRSDK_codes_size =	$48
 SRAM_DCRSDK_codes	ds.w SRAM_DCRSDK_codes_size	; AR/GG CODES
 	ds.w 2	; unused
 SRAM_DCRSDK_codes_backup	ds.w SRAM_DCRSDK_codes_size
-	ds.w $BD	; unused, up to 1KB
+	ds.w 1	; unused
+SRAM_DCRSDK_size =	DCRSDK_OPTION_SLOTS+4	; $5E bytes: DCRSDK_options, an identifying word and a checksum
+SRAM_DCRSDK		ds.w SRAM_DCRSDK_size	; the options screen's settings
+SRAM_DCRSDK_backup	ds.w SRAM_DCRSDK_size	; up to 1KB
     endif
 SRAM_end	=		*
 	dephase
@@ -370,12 +374,8 @@ Pos_table_end =			*
 Competition_saved_data		ds.b $54		; saved data from Competition Mode
 Competition_saved_data_end =	*
     if DCRSDK_Edition
-; Save_pointer and Emerald_flicker_flag are moved up to put the unused space in one piece
-Save_pointer :=			*
-				ds.l 1			; pointer to the active save slot in 1 player mode
-Emerald_flicker_flag		ds.w 1			; controls the emerald flicker in save screen and special stage results.
+; Save_pointer and Emerald_flicker_flag are moved to other unused places to put this space in one piece
 DCRSDK_options			ds.b DCRSDK_OPTION_SLOTS	; a byte for each setting on the options screen
-DCRSDK_keep_music =		*-1			; the last one is not a setting: 1 as a skipped opening's level loads
     else
 			ds.b $C				; unused
 Save_pointer :=			*		; S3 uses a different address
@@ -395,8 +395,10 @@ H_scroll_amount			ds.w 1			; number of pixels camera scrolled horizontally in th
 V_scroll_amount			ds.w 1			; number of pixels camera scrolled vertically in the last frame * $100
 H_scroll_amount_P2		ds.w 1
 V_scroll_amount_P2		ds.w 1
+    if DCRSDK_Edition=0				; these two bytes are among DCRSDK_options
 _unkEE08			ds.b 1			; this is actually unused
 			ds.b 1				; unused
+    endif
 Scroll_lock			ds.b 1			; if this is set scrolling routines aren't called
 Scroll_lock_P2			ds.b 1
 Camera_target_min_X_pos		ds.w 1
@@ -418,7 +420,11 @@ Pos_table_index_P2		ds.w 1
 Distance_from_top		ds.w 1			; the vertical scroll manager scrolls the screen until the player's distance from the top of the screen is equal to this (or between this and this + $40 when in the air). $60 by default
 Distance_from_top_P2		ds.w 1
 Deform_lock			ds.b 1
+    if DCRSDK_Edition
+DCRSDK_peelout_timer		ds.b 1			; frames of PEEL OUT, SONIC CD's charge
+    else
 			ds.b 1				; unused
+    endif
 Camera_max_Y_pos_changing	ds.b 1			; set when the maximum camera Y pos is undergoing a change
 Dynamic_resize_routine		ds.b 1
 			ds.b 5				; unused
@@ -725,7 +731,11 @@ Secondary_Angle			ds.b 1
 Secondary_Angle_save	ds.b 1	; Used in FindFloor/FindWall
 
 Object_load_routine		ds.b 1			; routine counter for the object loading manager
+    if DCRSDK_Edition
+DCRSDK_dash_sound		ds.b 1			; Sonic CD's charge sound is playing
+    else
 			ds.b 1				; unused
+    endif
 Camera_X_pos_coarse		ds.w 1			; rounded down to the nearest chunk boundary (128th pixel)
 Camera_Y_pos_coarse		ds.w 1			; rounded down to the nearest chunk boundary (128th pixel)
 Object_load_addr_front		ds.l 1			; the address inside the object placement data of the first object whose X pos is >= Camera_X_pos_coarse + $280
@@ -757,7 +767,13 @@ DCRSDK_metal_x_vel		ds.w 1			; his speed as it was set for that
 			ds.b $10			; unused
     endif
 Boss_flag			ds.b 1			; set if a boss fight is going on
+    if DCRSDK_Edition
+DCRSDK_camera_ahead		ds.b 1			; CAMERA, SONIC CD: how far ahead the view is; see DCRSDK/Sonic CD Moves.asm
+DCRSDK_idle_clock		ds.w 1			; frames he has waited, plus 1; see DCRSDK/Idle.asm
+DCRSDK_idle_lead		ds.w 1			; and of that animation before he could be moved
+    else
 			ds.b 5				; unused
+    endif
 _unkF7B0			ds.b 4
 
 Primary_collision_addr		ds.l 1
@@ -1023,12 +1039,24 @@ DCRSDK_title_started		ds.b 1			; Start was pressed at PRESS START, since the edi
     else
 			ds.b 1				; unused
     endif
+    if DCRSDK_Edition
+Emerald_flicker_flag		ds.w 1			; controls the emerald flicker in save screen and special stage results.
+    else
 _tempFF88		ds.w 1				; this is used in Sonic 3 Alone, but unused in Sonic & Knuckles and Sonic 3 Complete
+    endif
 Competition_settings =		*			; both items and game type
 Competition_items		ds.b 1			; 0 = Enabled, FF = Disabled.
 Competition_type		ds.b 1			; 0 = grand prix, 3 = match race, -1 = time attack
+    if DCRSDK_Edition
+DCRSDK_keep_music		ds.b 1			; 1 as a skipped opening's level loads, 2 for the Death Egg to come down first
+    else
 _tempFF8C		ds.b 1				; this is used in Sonic 3 Alone, but unused in Sonic & Knuckles and Sonic 3 Complete
+    endif
+    if DCRSDK_Edition
+DCRSDK_select_start		ds.b 1			; what the level select has started; see DCRSDK/Level Select.asm
+    else
 			ds.b 1				; unused
+    endif
 Total_bonus_countup		ds.w 1			; the total points to be added due to various bonuses this frame in the end of level results screen
 Current_music			ds.w 1
 Collected_special_ring_array	ds.l 1			; each bit indicates a special stage entry ring in the current zone
@@ -1037,7 +1065,11 @@ Respawn_table_keep		ds.b 1			; if set, respawn table is not reset during level l
 _tempFF98		ds.w 1				; this is used in Sonic 3 Alone, but unused in Sonic & Knuckles and Sonic 3 Complete
 Saved_apparent_zone_and_act	ds.w 1
 Saved2_apparent_zone_and_act	ds.w 1
+    if DCRSDK_Edition
+DCRSDK_sound_place		ds.b 1			; the level select's SOUNDS line: the place in its list
+    else
 			ds.b 1				; unused
+    endif
 
 Blue_spheres_header_flag	ds.b 1			; 0 = SEGA GENESIS, 1 = SEGA MEGA DRIVE
 Blue_spheres_mode		ds.b 1			; 0 = single stage, 1 = full game
@@ -1103,7 +1135,12 @@ P1_character :=			*		; S3 uses a different address
 				ds.b 1			; 0 = Sonic, 1 = Tails, 2 = Knuckles
 P2_character :=			*		; S3 uses a different address
 				ds.b 1
+    if DCRSDK_Edition
+Save_pointer :=			*
+				ds.l 1			; pointer to the active save slot in 1 player mode
+    else
 			ds.l 1				; unused
+    endif
 
 CrossResetRAM_End :=		*		; S3 uses a different address
 
@@ -1779,7 +1816,13 @@ sfx_MagneticSpike		ds.b 1		; $D9
 sfx_LeafBlower			ds.b 1		; $DA
 sfx_WaterSkid			ds.b 1		; $DB
 mus_CreditsK			ds.b 1		; $DC - Can also be treated as SFX?
+    if DCRSDK_Edition
+sfx_CDCharge			ds.b 1		; $DD ; see DCRSDK/Sonic CD Moves.asm
+sfx_CDLaunch			ds.b 1		; $DE
+sfx_CDStop			ds.b 1		; $DF
+    else
 				ds.b 3		; unused SFX slots, the driver will happily play them though
+    endif
 sfx__End =			*		; next ID after the last sound effect
 
 	dephase

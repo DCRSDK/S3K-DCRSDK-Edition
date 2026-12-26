@@ -20,16 +20,18 @@ OM_BODY_ROW =		3
 OM_BODY_ROWS =		20
 OM_FOOTER_ROW =		24
 OM_TICKER_ROW =		26
-OM_BAND_ROW =		25	; the ticker is on a dark band of sprites, 3 rows high
-OM_BAND_TILE =		$80	; 12 solid tiles
+OM_BAND_TOP =		204	; the ticker is on a band in shadow, from this line
+OM_BAND_BOTTOM =	220	; to the one before this
+OM_V_COUNTER =		$C00008	; the line the screen is at
+OM_TICKER_TILE =	$680	; its letters, between the planes, in sprites as wide as the screen
 OM_ARROW_COLUMN =	38
-OM_HEADING_COLUMN =	2
-OM_LABEL_COLUMN =	4
-OM_VALUE_COLUMN =	27
+OM_HEADING_COLUMN =	4
+OM_LABEL_COLUMN =	6
+OM_VALUE_COLUMN =	29
+OM_NUMBER_COLUMN =	3	; before a line of MY CODES
 OM_VALUE_WIDTH =	11
 OM_SCREEN_COLUMNS =	40
 OM_PLANE_COLUMNS =	64
-OM_TICKER_DELAY =	90	; frames before a new text starts to move
 OM_TICKER_GAP =		12	; blank columns between texts
 OM_TICKER_MAX =		$280
 OM_MOST_LINES =		$80
@@ -40,12 +42,18 @@ OM_selected =		OM_page+2		; word ; index in OM_lines
 OM_line_count =		OM_page+4		; word
 OM_parent_selected =	OM_page+6		; word ; the line that opened the current sub-page
 OM_ticker_length =	OM_page+8		; word
-OM_ticker_read =	OM_page+$A		; word ; next character to write
-OM_ticker_pixel =	OM_page+$C		; word ; distance scrolled
-OM_ticker_wait =	OM_page+$E		; word
+OM_ticker_x =		OM_page+$A		; word ; where its text starts, from the screen's left
+OM_rows =		OM_page+$C		; word ; how many rows of a page are in sight
+OM_halved =		OM_page+$E		; byte ; set if they are half a row lower
+OM_next_halved =	OM_page+$F		; byte ; and whether the page drawn next is
 OM_scroll =		OM_page+$100		; word ; the first row shown of a long page
+OM_drawn =		OM_page+$102		; byte ; set if OM_plane has changed
 OM_lines =		OM_page+$500		; OM_MOST_LINES longs ; the records of the page's lines
 OM_ticker_text =	OM_page+$110		; OM_TICKER_MAX bytes
+OM_font =		ramaddr($FF1000)	; from OM_FONT_DIGITS on
+OM_GLYPHS_PLACE =	tiles_to_bytes(OM_GLYPH_TILE-OM_FONT_DIGITS)	; in it
+OM_ticker_tiles =	ramaddr($FF2000)
+OM_plane =		ramaddr($FF3000)	; plane A as it will be: all drawing is here
 
 ; ---------------------------------------------------------------------------
 
@@ -55,8 +63,7 @@ DCRSDK_OptionsMenu:
 		bra.w	OM_Start
 
 ; =============== S U B R O U T I N E =======================================
-; The level select's background and font, and the ticker's band. The edition
-; selector uses it too. Leaves interrupts and the display off.
+; The level select's background and font. The edition selector uses it too. Leaves interrupts and the display off.
 
 OM_SetUpScreen:
 		move	#$2700,sr
@@ -72,49 +79,22 @@ OM_SetUpScreen:
 		move.w	#$8700,(a6)
 		move.w	#$8C81,(a6)
 		move.w	#$9001,(a6)			; 64x32 planes
-		move.w	#$8B03,(a6)			; a horizontal scroll value for each line, for the ticker
+		move.w	#$8B00,(a6)
 		jsr	(Init_SpriteTable).l
 		clearRAM	Sprite_table_input,(Sprite_table_input_end-Sprite_table_input)
 		clearRAM	Object_RAM,(Kos_decomp_buffer-Object_RAM)
 		clr.w	(DMA_queue).w
 		move.l	#DMA_queue,(DMA_queue_slot).w
 
-		; font, then the punctuation it lacks
-		move.l	#vdpComm(tiles_to_bytes($010),VRAM,WRITE),(VDP_control_port).l
-		lea	(ArtNem_S22POptions).l,a0
-		jsr	(Nem_Decomp).l
-		move.l	#vdpComm(tiles_to_bytes(OM_GLYPH_TILE),VRAM,WRITE),(VDP_control_port).l
-		lea	OM_Glyphs(pc),a0
+		bsr.s	OM_LoadFont
+		lea	(OM_font).l,a0
 		lea	(VDP_data_port).l,a5
-		move.w	#bytesToLcnt(OM_Glyphs_End-OM_Glyphs),d0
+		move.l	#vdpComm(tiles_to_bytes(OM_FONT_DIGITS),VRAM,WRITE),(VDP_control_port).l
+		move.w	#bytesToLcnt(OM_GLYPHS_PLACE+(OM_Glyphs_End-OM_Glyphs)),d0
 
-.glyphs:
+.font:
 		move.l	(a0)+,(a5)
-		dbf	d0,.glyphs
-
-		; the ticker's band
-		move.l	#vdpComm(tiles_to_bytes(OM_BAND_TILE),VRAM,WRITE),(VDP_control_port).l
-		move.l	#$11111111,d1
-		moveq	#bytesToLcnt(tiles_to_bytes(4*3)),d0
-
-.bandart:
-		move.l	d1,(a5)
-		dbf	d0,.bandart
-		lea	(Sprite_table).w,a1
-		moveq	#1,d1				; link, then x position
-		move.w	#$80,d2
-		moveq	#OM_SCREEN_COLUMNS/4-1,d0
-
-.band:
-		move.w	#$80+(OM_BAND_ROW*8),(a1)+
-		move.b	#$E,(a1)+			; 4x3 tiles
-		move.b	d1,(a1)+
-		move.w	#make_art_tile(OM_BAND_TILE,2,0),(a1)+
-		move.w	d2,(a1)+
-		addq.w	#1,d1
-		addi.w	#$20,d2
-		dbf	d0,.band
-		clr.b	-5(a1)				; the last one
+		dbf	d0,.font
 
 		; background
 		lea	(RAM_start).l,a1
@@ -134,33 +114,78 @@ OM_SetUpScreen:
 		jmp	(LoadPalette).l
 ; End of function OM_SetUpScreen
 
+; =============== S U B R O U T I N E =======================================
+; To OM_font: the level select's font, then the punctuation it lacks
+
+OM_LoadFont:
+		lea	(ArtNem_S22POptions).l,a0
+		lea	(OM_font).l,a4
+		jsr	(Nem_Decomp_To_RAM).l
+		lea	OM_Glyphs(pc),a0
+		lea	(OM_font+OM_GLYPHS_PLACE).l,a1
+		move.w	#bytesToLcnt(OM_Glyphs_End-OM_Glyphs),d0
+
+.glyphs:
+		move.l	(a0)+,(a1)+
+		dbf	d0,.glyphs
+		lea	(OM_font+tiles_to_bytes(OM_FULL_STOP-OM_FONT_DIGITS)).l,a0
+		moveq	#8-1,d0
+
+.fullstop:
+		move.l	(a0),d1				; from the middle of its tile to the left
+		lsl.l	#8,d1
+		lsl.l	#4,d1
+		move.l	d1,(a0)+
+		dbf	d0,.fullstop
+		rts
+; End of function OM_LoadFont
+
 ; ---------------------------------------------------------------------------
 
 OM_Start:
 		bsr.w	DCRSDK_OptionsLoadCodes
 		move.w	#$AAA,(Target_palette_line_2+$C).w	; line 1's text colour: not in the game yet
-		move.w	#$610,(Target_palette_line_3+2).w	; the band, the background's blue at half brightness
+
+		lea	(Sprite_table).w,a1		; the ticker's
+		moveq	#1,d1				; link, then what comes after x position and tile
+		move.w	#make_art_tile(OM_TICKER_TILE,0,1),d2
+		move.w	#$80,d3
+		moveq	#OM_SCREEN_COLUMNS/4-1,d0
+
+.sprite:
+		move.w	#$80+(OM_TICKER_ROW*8),(a1)+
+		move.b	#$C,(a1)+			; 4x1 tiles
+		move.b	d1,(a1)+
+		move.w	d2,(a1)+
+		move.w	d3,(a1)+
+		addq.w	#1,d1
+		addq.w	#4,d2
+		addi.w	#$20,d3
+		dbf	d0,.sprite
+		clr.b	-5(a1)				; the last one
+		move.w	#$4EF9,(H_int_jump).w
+		move.l	#OM_HInt,(H_int_addr).w
+		move.w	#$8A03,(H_int_counter_command).w	; every four lines
+		move.w	#$8A03,(VDP_control_port).l
+		move.w	#$8014,(VDP_control_port).l
+		move.w	#$8B02,(VDP_control_port).l	; each row scrolls by itself, for the controls
 
 		clr.w	(OM_page).l
+		clr.w	(OM_halved).l			; and OM_next_halved
+		move	#$2300,sr
 		moveq	#0,d0
 		bsr.w	OM_OpenPage
 
 		moveq	#signextendB(mus_Credits3),d0
 		jsr	(Play_Music).l
-		move.b	#VInt_ID_16,(V_int_routine).w
-		jsr	(Wait_VSync).l
+		bsr.w	OM_NextFrame
 		move.w	(VDP_reg_1_command).w,d0
 		ori.b	#$40,d0
 		move.w	d0,(VDP_control_port).l		; display on
 		jsr	(Pal_FadeFromBlack).l
 
 OM_MainLoop:
-		move.b	#VInt_ID_16,(V_int_routine).w
-		jsr	(Wait_VSync).l
-		lea	(AniPLC_SONICMILES).l,a2
-		jsr	(AnimateTiles_DoAniPLC).l
-		bsr.w	OM_MoveTicker
-
+		bsr.w	OM_NextFrame
 		move.b	(Ctrl_1_pressed).w,d0
 		or.b	(Ctrl_2_pressed).w,d0
 		beq.s	OM_MainLoop
@@ -201,6 +226,31 @@ OM_PressedA:
 		moveq	#0,d0
 		bsr.w	OM_OpenPage
 		bra.w	OM_MainLoop
+
+; =============== S U B R O U T I N E =======================================
+; Moves the ticker and shows the next frame. What was drawn since the last one goes to the
+; screen whole, between the two, so it is never seen half drawn; and the interrupts stay on
+; while it is drawn, as the ticker's band needs them.
+
+OM_NextFrame:
+		bsr.w	OM_MoveTicker
+		tst.b	(OM_drawn).l
+		beq.s	.same
+		clr.b	(OM_drawn).l
+		move.l	#OM_plane+(OM_TITLE_ROW*OM_PLANE_COLUMNS*2),d1
+		move.w	#VRAM_Plane_A_Name_Table+(OM_TITLE_ROW*OM_PLANE_COLUMNS*2),d2
+		move.w	#((OM_FOOTER_ROW-OM_TITLE_ROW)*OM_PLANE_COLUMNS)+OM_SCREEN_COLUMNS,d3
+		jsr	(Add_To_DMA_Queue).l
+
+.same:
+		move.b	#VInt_ID_16,(V_int_routine).w
+		jsr	(Wait_VSync).l
+		move.b	(OM_next_halved).l,(OM_halved).l
+		lea	(AniPLC_SONICMILES).l,a2
+		jmp	(AnimateTiles_DoAniPLC).l
+; End of function OM_NextFrame
+
+; ---------------------------------------------------------------------------
 
 ; The main pages come first in OM_Pages. CHEATS, the last, is left out while it is locked.
 OM_PreviousPage:
@@ -257,6 +307,14 @@ OM_Back:
 		bra.w	OM_MainLoop
 
 OM_Exit:
+		move	#$2700,sr
+		lea	(VDP_control_port).l,a6
+		move.w	#$8004,(a6)
+		move.w	#$8C81,(a6)
+		move.l	#HInt,(H_int_addr).w
+		move.w	#$8A00+224-1,(H_int_counter_command).w
+		jsr	(Init_SpriteTable).l
+		move	#$2300,sr
 		jsr	(DCRSDK_SaveOptions).l
 		bsr.w	DCRSDK_SaveCodes
 		moveq	#signextendB(sfx_EnterSS),d0
@@ -296,7 +354,6 @@ OM_Select:
 		cmp.w	d0,d6
 		beq.w	OM_MainLoop
 		move.w	d0,(OM_selected).l
-		move	#$2700,sr
 		bsr.w	OM_ScrollToSelected
 		beq.s	.scrolled
 		bsr.w	OM_DrawBody
@@ -308,10 +365,10 @@ OM_Select:
 		bsr.w	OM_DrawLine			; the old line, in its own colour again
 		move.w	(sp)+,d0
 		bsr.w	OM_DrawLine
+		bsr.w	OM_DrawArrows
 
 .ticker:
 		bsr.w	OM_StartTicker
-		move	#$2300,sr
 		bra.w	OM_MainLoop
 ; ---------------------------------------------------------------------------
 
@@ -350,9 +407,8 @@ OM_ChangeValue:
 		moveq	#signextendB(sfx_Switch),d0
 		jsr	(Play_SFX).l
 		move.w	(OM_selected).l,d0
-		move	#$2700,sr
 		bsr.w	OM_DrawLine
-		move	#$2300,sr
+		bsr.w	OM_DrawArrows
 		bra.w	OM_MainLoop
 
 ; A code: only A changes it, as C with Up or Down skips a group
@@ -374,23 +430,19 @@ OM_ChangeMyCode:
 OM_CodeChanged:
 		moveq	#signextendB(sfx_Switch),d0
 		jsr	(Play_SFX).l
-		move	#$2700,sr
 		move.w	(OM_selected).l,d0
 		bsr.w	OM_DrawLine
+		bsr.w	OM_DrawArrows
 		bsr.w	OM_GetSelected
 		cmpi.b	#CODE_CHOICE,OM_RECORD_OPTION(a0)
-		blo.s	.same
+		blo.w	OM_MainLoop
 		bsr.w	OM_StartTicker			; the ticker shows the code as chosen
-
-.same:
-		move	#$2300,sr
 		bra.w	OM_MainLoop
 
 ; =============== S U B R O U T I N E =======================================
 ; Shows OM_page, with the line in d0 chosen, or the first one after it that can be.
 
 OM_OpenPage:
-		move	#$2700,sr
 		move.w	d0,-(sp)
 
 		; list the page's lines
@@ -422,14 +474,12 @@ OM_OpenPage:
 .listed:
 		move.w	d1,(OM_line_count).l
 
-		; clear plane A, the ticker's row too
-		lea	(VDP_data_port).l,a5
-		move.l	#vdpComm(VRAM_Plane_A_Name_Table,VRAM,WRITE),(VDP_control_port).l
+		lea	(OM_plane).l,a5
 		moveq	#0,d0
 		move.w	#bytesToLcnt(OM_PLANE_COLUMNS*28*2),d1
 
 .clear:
-		move.l	d0,(a5)
+		move.l	d0,(a5)+
 		dbf	d1,.clear
 
 		bsr.w	OM_DrawTitle
@@ -440,46 +490,45 @@ OM_OpenPage:
 		bsr.w	OM_FindLine
 		move.w	d0,(OM_selected).l
 		clr.w	(OM_scroll).l
+		moveq	#OM_BODY_ROWS,d1
+		clr.b	(OM_next_halved).l
+		cmpi.w	#OM_PAGE_VISUAL_FIXES,(OM_page).l
+		bne.s	.full
+		subq.w	#1,d1				; it scrolls, a blank row between its lines: to have as
+		st	(OM_next_halved).l		; much above as below, half a row lower
+
+.full:
+		move.w	d1,(OM_rows).l
 		bsr.w	OM_ScrollToSelected
 		bsr.s	OM_DrawBody
 
 		lea	OM_ControlsText(pc),a0
-		moveq	#(OM_SCREEN_COLUMNS-39)/2,d0
 		cmpi.w	#OM_MAIN_PAGES,(OM_page).l
 		blo.s	.footer
 		lea	OM_SubControlsText(pc),a0
-		moveq	#(OM_SCREEN_COLUMNS-27)/2,d0
 		cmpi.w	#OM_PAGE_CODES,(OM_page).l
 		blo.s	.footer
 		lea	OM_CodeControlsText(pc),a0
-		moveq	#(OM_SCREEN_COLUMNS-39)/2,d0
 		cmpi.w	#OM_PAGE_MY_CODES,(OM_page).l
 		bne.s	.footer
 		lea	OM_MyControlsText(pc),a0
-		moveq	#(OM_SCREEN_COLUMNS-34)/2,d0
 
 .footer:
-		moveq	#OM_FOOTER_ROW,d1
-		moveq	#0,d2
-		moveq	#0,d3
-		bsr.w	OM_DrawText
-		bsr.w	OM_StartTicker
-		move	#$2300,sr
-		rts
+		bsr.w	OM_DrawFooter
+		bra.w	OM_StartTicker
 ; End of function OM_OpenPage
 
 ; =============== S U B R O U T I N E =======================================
 ; Every line that is in sight, blank rows and all, and arrows where there is more
-; above or below. Interrupts must be off.
+; above or below. Keeps d6.
 
 OM_DrawBody:
-		lea	(VDP_data_port).l,a5
-		move.l	#vdpComm(VRAM_Plane_A_Name_Table+(OM_BODY_ROW*OM_PLANE_COLUMNS*2),VRAM,WRITE),(VDP_control_port).l
+		lea	(OM_plane+(OM_BODY_ROW*OM_PLANE_COLUMNS*2)).l,a5
 		moveq	#0,d0
 		move.w	#bytesToLcnt(OM_PLANE_COLUMNS*OM_BODY_ROWS*2),d1
 
 .clear:
-		move.l	d0,(a5)
+		move.l	d0,(a5)+
 		dbf	d1,.clear
 
 		moveq	#0,d0
@@ -492,10 +541,12 @@ OM_DrawBody:
 		cmp.w	(OM_line_count).l,d0
 		blo.s	.draw
 
+; The arrows alone, for after a line on their row is drawn again
+OM_DrawArrows:
+		st	(OM_drawn).l
 		tst.w	(OM_scroll).l
 		beq.s	.top
-		move.l	#vdpComm(VRAM_Plane_A_Name_Table+(OM_BODY_ROW*OM_PLANE_COLUMNS*2)+(OM_ARROW_COLUMN*2),VRAM,WRITE),(VDP_control_port).l
-		move.w	#OM_GLYPH_TILE+$A,(a5)
+		move.w	#OM_GLYPH_TILE+$A,(OM_plane+(OM_BODY_ROW*OM_PLANE_COLUMNS*2)+(OM_ARROW_COLUMN*2)).l
 
 .top:
 		move.w	(OM_line_count).l,d0
@@ -505,43 +556,49 @@ OM_DrawBody:
 		moveq	#0,d0
 		move.b	OM_RECORD_ROW(a0),d0		; the page's last row
 		sub.w	(OM_scroll).l,d0
-		cmpi.w	#OM_BODY_ROWS,d0
+		move.w	(OM_rows).l,d1
+		cmp.w	d1,d0
 		blo.s	.bottom
-		move.l	#vdpComm(VRAM_Plane_A_Name_Table+((OM_BODY_ROW+OM_BODY_ROWS-1)*OM_PLANE_COLUMNS*2)+(OM_ARROW_COLUMN*2),VRAM,WRITE),(VDP_control_port).l
-		move.w	#OM_GLYPH_TILE+$B,(a5)
+		lsl.w	#7,d1				; OM_PLANE_COLUMNS*2
+		lea	(OM_plane+((OM_BODY_ROW-1)*OM_PLANE_COLUMNS*2)+(OM_ARROW_COLUMN*2)).l,a5
+		move.w	#OM_GLYPH_TILE+$B,(a5,d1.w)
 
 .bottom:
 		rts
 ; End of function OM_DrawBody
 
 ; =============== S U B R O U T I N E =======================================
-; Scrolls just enough to show the chosen line and the row above it, which may be
-; its heading. Z clear if that moved the page. Keeps d0 and d6.
+; Scrolls just enough to show the chosen line, and its heading if that is above it. Z clear
+; if that moved the page. Keeps d0 and d6.
 
 OM_ScrollToSelected:
-		move.w	d0,-(sp)
 		move.w	(OM_scroll).l,d2
 		move.w	d2,d3
 		bsr.w	OM_GetSelected
 		moveq	#0,d1
 		move.b	OM_RECORD_ROW(a0),d1
-		move.w	d1,d0
-		beq.s	.first
-		subq.w	#1,d0
-
-.first:
-		cmp.w	d2,d0
+		cmp.w	d2,d1
 		bge.s	.notabove
-		move.w	d0,d2
+		move.w	d1,d2
+		move.w	(OM_selected).l,d1
+		beq.s	.moved
+		lsl.w	#2,d1
+		lea	(OM_lines).l,a0
+		movea.l	-4(a0,d1.w),a0
+		cmpi.b	#OM_KIND_HEADING,OM_RECORD_KIND(a0)
+		bne.s	.moved
+		moveq	#0,d2
+		move.b	OM_RECORD_ROW(a0),d2
+		bra.s	.moved
 
 .notabove:
-		subi.w	#OM_BODY_ROWS-1,d1
+		sub.w	(OM_rows).l,d1
+		addq.w	#1,d1
 		cmp.w	d2,d1
-		ble.s	.notbelow
+		ble.s	.moved
 		move.w	d1,d2
 
-.notbelow:
-		move.w	(sp)+,d0
+.moved:
 		move.w	d2,(OM_scroll).l
 		cmp.w	d3,d2
 		rts
@@ -605,7 +662,7 @@ OM_DrawTitle:
 ; End of function OM_DrawTitle
 
 ; =============== S U B R O U T I N E =======================================
-; Draws line d0, if it is in sight. Interrupts must be off.
+; Draws line d0, if it is in sight.
 
 OM_DrawLine:
 		cmp.w	(OM_selected).l,d0
@@ -616,7 +673,7 @@ OM_DrawLine:
 		moveq	#0,d1
 		move.b	OM_RECORD_ROW(a3),d1
 		sub.w	(OM_scroll).l,d1
-		cmpi.w	#OM_BODY_ROWS,d1
+		cmp.w	(OM_rows).l,d1
 		bhs.w	OM_DrawText.done
 		addq.w	#OM_BODY_ROW,d1
 		lea	OM_RECORD_LABEL(a3),a0
@@ -648,7 +705,8 @@ OM_DrawLine:
 		move.b	OM_RECORD_OPTION(a3),d0
 		bsr.w	OM_MyCodeText			; a0 = its line, a1 = its value
 		movea.l	a1,a4
-		moveq	#OM_LABEL_COLUMN,d0
+		moveq	#OM_NUMBER_COLUMN,d0
+		moveq	#OM_VALUE_COLUMN-OM_NUMBER_COLUMN,d2
 		bsr.w	OM_DrawText
 		movea.l	a4,a0
 		bra.s	.drawvalue
@@ -658,7 +716,7 @@ OM_DrawLine:
 
 		cmpi.b	#OM_KIND_SUBPAGE,OM_RECORD_KIND(a3)
 		bne.s	.value
-		lea	OM_MoreText(pc),a0
+		lea	(OM_NoText).l,a0
 		bra.s	.drawvalue
 
 .value:
@@ -693,32 +751,30 @@ OM_DrawLine:
 
 ; =============== S U B R O U T I N E =======================================
 ; Writes the text at a0 to plane A, column d0, row d1, in palette line d3, padded
-; with spaces to d2 characters. Interrupts must be off. Keeps d1, d3 and d7.
+; with spaces to d2 characters. Keeps d1, d3 and d7.
 
 OM_DrawText:
-		lea	(VDP_data_port).l,a5
-		moveq	#0,d4
+		st	(OM_drawn).l
+		lea	(OM_plane).l,a5
 		move.w	d1,d4
 		lsl.w	#7,d4
 		add.w	d0,d4
 		add.w	d0,d4
-		swap	d4
-		addi.l	#vdpComm(VRAM_Plane_A_Name_Table,VRAM,WRITE),d4
-		move.l	d4,(VDP_control_port).l
+		adda.w	d4,a5
 
 .letter:
 		moveq	#0,d5
 		move.b	(a0)+,d5
 		bmi.s	.pad
 		add.w	d3,d5
-		move.w	d5,(a5)
+		move.w	d5,(a5)+
 		subq.w	#1,d2
 		bra.s	.letter
 
 .pad:
 		tst.w	d2
 		ble.s	.done
-		move.w	#0,(a5)
+		clr.w	(a5)+
 		subq.w	#1,d2
 		bra.s	.pad
 
@@ -794,7 +850,7 @@ OM_GetPage:
 ; d2 = how many main pages are shown
 OM_CountMainPages:
 		moveq	#OM_MAIN_PAGES-1,d2
-		tst.b	(DCRSDK_options+OPT_CHEATS_UNLOCKED).w
+		btst	#0,(DCRSDK_options+OPT_CHEATS_UNLOCKED).w
 		beq.s	.done
 		addq.w	#1,d2
 
@@ -802,7 +858,7 @@ OM_CountMainPages:
 		rts
 
 ; =============== S U B R O U T I N E =======================================
-; Starts the ticker with the chosen line's text. Interrupts must be off.
+; Starts the ticker with the chosen line's text.
 
 OM_StartTicker:
 		bsr.s	OM_GetSelected
@@ -836,23 +892,8 @@ OM_StartTicker:
 		move.l	a2,d0
 		subi.l	#OM_ticker_text,d0
 		move.w	d0,(OM_ticker_length).l
-		clr.w	(OM_ticker_read).l
-		clr.w	(OM_ticker_pixel).l
-		move.w	#OM_TICKER_DELAY,(OM_ticker_wait).l
-
-		; fill the whole row, from the second column
-		lea	(VDP_data_port).l,a5
-		move.l	#vdpComm(VRAM_Plane_A_Name_Table+(OM_TICKER_ROW*OM_PLANE_COLUMNS*2),VRAM,WRITE),(VDP_control_port).l
-		move.w	#0,(a5)
-		moveq	#OM_PLANE_COLUMNS-2,d2
-
-.fill:
-		bsr.s	OM_NextTickerLetter
-		ori.w	#high_priority,d0		; in front of the band
-		move.w	d0,(a5)
-		dbf	d2,.fill
-		moveq	#0,d0
-		bra.w	OM_ScrollTickerRow
+		move.w	#OM_SCREEN_COLUMNS*8,(OM_ticker_x).l	; from the right edge
+		rts
 ; ---------------------------------------------------------------------------
 
 .gap:
@@ -865,66 +906,107 @@ OM_StartTicker:
 ; End of function OM_StartTicker
 
 ; =============== S U B R O U T I N E =======================================
-; d0 = the ticker's next letter, starting again after the last.
-
-OM_NextTickerLetter:
-		move.w	(OM_ticker_read).l,d1
-		lea	(OM_ticker_text).l,a0
-		moveq	#0,d0
-		move.b	(a0,d1.w),d0
-		addq.w	#1,d1
-		cmp.w	(OM_ticker_length).l,d1
-		blo.s	.store
-		moveq	#0,d1
-
-.store:
-		move.w	d1,(OM_ticker_read).l
-		rts
-; End of function OM_NextTickerLetter
-
-; =============== S U B R O U T I N E =======================================
-; Moves the ticker a pixel. Every 8 pixels a column has left the screen, and the
-; next letter goes there: the row wraps round, so it comes back on the right.
+; Moves the ticker a pixel, and draws the part of its text that is on the screen
 
 OM_MoveTicker:
-		tst.w	(OM_ticker_wait).l
-		beq.s	.move
-		subq.w	#1,(OM_ticker_wait).l
-		rts
+		move.w	(OM_ticker_length).l,d5
+		move.w	(OM_ticker_x).l,d0
+		subq.w	#1,d0
+		move.w	d5,d1
+		lsl.w	#3,d1
+		add.w	d0,d1
+		bgt.s	.notover
+		move.w	d1,d0				; round again
 
-.move:
-		addq.w	#1,(OM_ticker_pixel).l
-		move.w	(OM_ticker_pixel).l,d2
-		move.w	d2,d0
-		andi.w	#7,d0
-		bne.s	.scroll
-		move.w	d2,d3
-		lsr.w	#3,d3
-		subq.w	#1,d3
-		andi.w	#OM_PLANE_COLUMNS-1,d3		; the column that has just left
-		add.w	d3,d3
-		swap	d3
-		clr.w	d3
-		addi.l	#vdpComm(VRAM_Plane_A_Name_Table+(OM_TICKER_ROW*OM_PLANE_COLUMNS*2),VRAM,WRITE),d3
-		bsr.s	OM_NextTickerLetter
-		ori.w	#high_priority,d0
-		move	#$2700,sr
-		move.l	d3,(VDP_control_port).l
-		move.w	d0,(VDP_data_port).l
-		move	#$2300,sr
-
-.scroll:
-		move.w	d2,d0
+.notover:
+		move.w	d0,(OM_ticker_x).l
 		neg.w	d0
+		moveq	#7,d2
+		and.w	d0,d2
+		lsl.w	#2,d2				; how far left each tile's letter is, in bits
+		moveq	#32,d3
+		sub.w	d2,d3				; and how far right the next one
+		asr.w	#3,d0
+		move.w	d0,d4				; the first column's letter: none if it is below 0
+		lea	(OM_ticker_text).l,a3
+		lea	(OM_ticker_tiles).l,a2
+		bsr.w	OM_TickerLetter
+		moveq	#OM_SCREEN_COLUMNS-1,d6
+
+.tile:
+		movea.l	a1,a0
+		addq.w	#1,d4
+		bsr.w	OM_TickerLetter
+		moveq	#8-1,d7
+
+.row:
+		move.l	(a0)+,d0
+		lsl.l	d2,d0
+		move.l	(a1)+,d1
+		lsr.l	d3,d1
+		or.l	d1,d0
+		move.l	d0,(a2)+
+		dbf	d7,.row
+		lea	-$20(a1),a1
+		dbf	d6,.tile
+
+		move.l	#OM_ticker_tiles,d1
+		move.w	#tiles_to_bytes(OM_TICKER_TILE),d2
+		move.w	#bytesToWcnt(tiles_to_bytes(OM_SCREEN_COLUMNS))+1,d3
+		jmp	(Add_To_DMA_Queue).l
+; ---------------------------------------------------------------------------
+; a1 = the picture of letter d4 of the ticker's text, a3, which comes round again after d5.
+; Trashes d0
+
+OM_TickerLetter:
+		cmp.w	d5,d4
+		blt.s	.inside
+		sub.w	d5,d4
+
+.inside:
+		lea	(LS_Blank).l,a1
+		moveq	#0,d0
+		tst.w	d4
+		bmi.s	.blank
+		move.b	(a3,d4.w),d0
+		beq.s	.blank
+		lsl.w	#5,d0
+		lea	(OM_font-tiles_to_bytes(OM_FONT_DIGITS)).l,a1
+		adda.w	d0,a1
+
+.blank:
+		rts
 ; End of function OM_MoveTicker
 
-; Sets plane A's scroll to d0 on the ticker's 8 lines. The V-int sends the table.
-OM_ScrollTickerRow:
-		lea	(H_scroll_buffer+(OM_TICKER_ROW*8*4)).w,a1
-		moveq	#8-1,d1
+; ---------------------------------------------------------------------------
+; Every four lines: shadow on for the ticker's band, and a page that is half a row lower is so
+; between its title and the controls
 
-.line:
-		move.w	d0,(a1)
-		addq.w	#4,a1
-		dbf	d1,.line
-		rts
+OM_HInt:
+		cmpi.b	#OM_BAND_TOP-1,(OM_V_COUNTER).l
+		blo.s	.body
+		cmpi.b	#OM_BAND_BOTTOM-1,(OM_V_COUNTER).l
+		bhs.s	.under
+		move.w	#$8C89,(VDP_control_port).l
+		rte
+
+.under:
+		move.w	#$8C81,(VDP_control_port).l
+		rte
+
+.body:
+		tst.b	(OM_halved).l
+		beq.s	.done
+		move.l	d0,-(sp)
+		move.b	(OM_V_COUNTER).l,d0
+		subi.b	#(OM_BODY_ROW*8)-1,d0
+		cmpi.b	#((OM_FOOTER_ROW-OM_BODY_ROW)*8)-4,d0
+		scs	d0
+		ext.w	d0
+		andi.w	#-4,d0
+		move.l	#vdpComm($0000,VSRAM,WRITE),(VDP_control_port).l
+		move.w	d0,(VDP_data_port).l
+		move.l	(sp)+,d0
+
+.done:
+		rte

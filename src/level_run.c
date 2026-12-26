@@ -20,6 +20,9 @@
 #include "dcrsdk_extras.h"
 #include <string.h>
 #define RAM(m,a) ((m)->ram+((a)&65535u))
+#if S3K_TONGARA_EXTRAS
+#define S3K_RAM_PALETTE_ROTATION_DISABLE 0xfffffabfu
+#endif
 #ifdef S3K_TRACE
 #include <stdio.h>
 #define TRY(expr) do {uint8_t mode_before=h_mode_ram?*h_mode_ram:0;S3kResult try_result=(expr);if (h_mode_ram && *h_mode_ram!=mode_before) fprintf(stderr,"%s:%d: %s changed Game_mode %02X->%02X\n",__FILE__,__LINE__,#expr,mode_before,*h_mode_ram);\
@@ -344,6 +347,12 @@ static S3kResult level_loop_frame(S3kGameHost *h,int *restart) {
     TRY(s3k_deform_bg_layer(m));
     cpu_time(20);                                                                   /* TONGARA-EXTRAS: 68000 time: jsr */
     TRY(s3k_screen_events_bus(v,h->stage,h->stage_user,h->bus,h->bus_user));
+#if S3K_TONGARA_EXTRAS
+    while (dcrsdk_knuckles_scene() && dcrsdk_knuckles_scene_drawing(m)) {            /* TONGARA-EXTRAS: the level select's CREDITS as Knuckles: drawn at once */
+        TRY(s3k_vint_draw_level_buffer(v,S3K_RAM_PLANE_BUFFER));
+        TRY(s3k_screen_events_bus(v,h->stage,h->stage_user,h->bus,h->bus_user));
+    }
+#endif
     cpu_time(18);                                                                   /* TONGARA-EXTRAS: 68000 time: bsr.w */
     TRY(s3k_handle_onscreen_water_height(m,h->bus,h->bus_user));
     cpu_time(20);                                                                   /* TONGARA-EXTRAS: 68000 time: jsr */
@@ -482,6 +491,7 @@ level:
         uint16_t zone=s3k_be16(RAM(m,S3K_RAM_ZONE_ACT));
         int white=zone==0xd01u || (*RAM(m,S3K_RAM_RESPAWN_KEEP) && zone==0x1701u);
 #if S3K_TONGARA_EXTRAS
+        if (dcrsdk_knuckles_scene()==DCRSDK_KNUCKLES_SCENE_ENDING) white=1;          /* TONGARA-EXTRAS: Knuckles' ending starts from white */
         if (white && dcrsdk_credits_pending()) white=0;                             /* TONGARA-EXTRAS: the level select's CREDITS fades to black */
 #endif
         cpu_time(16,zone==0xd01u?10:8);                                             /* TONGARA-EXTRAS: 68000 time: cmpi.w, beq.s */
@@ -574,6 +584,9 @@ level:
         if (card && zone==0xd01u && dcrsdk_credits_pending()) card=0;              /* TONGARA-EXTRAS: the level select's CREDITS: the ending's title card shows nothing, no wait on it */
 #endif
 #if S3K_TONGARA_EXTRAS
+        if (dcrsdk_knuckles_scene()) card=0;                                       /* TONGARA-EXTRAS: nor has Knuckles' ending one */
+#endif
+#if S3K_TONGARA_EXTRAS
         if (!zone && dcrsdk_knuckles_intro_wanted(m)) {                           /* TONGARA-EXTRAS: Knuckles intro */
             TRY(nem_to_vram(v,(uint16_t)S3K_LEVEL_ART_TILE_ANIMALS1,S3K_ROM_ART_NEM_SQUIRREL));
             TRY(nem_to_vram(v,(uint16_t)S3K_LEVEL_ART_TILE_ANIMALS2,S3K_ROM_ART_NEM_CHICKEN));
@@ -608,7 +621,7 @@ level:
             } while (s3k_be16(RAM(m,TITLE_CARD_SLOT+OBJOFF_48)) || s3k_be32(RAM(m,S3K_RAM_NEM_QUEUE)));
         }
 #if S3K_TONGARA_EXTRAS
-        if (!card && !zone && dcrsdk_knuckles_intro_wanted(m)) {                  /* TONGARA-EXTRAS: Knuckles intro */
+        if (!card && (dcrsdk_knuckles_scene() || (!zone && dcrsdk_knuckles_intro_wanted(m)))) {                  /* TONGARA-EXTRAS: Knuckles intro */
             /* No title card to wait on, so wait for the level's art the same way. */
             while (s3k_be32(RAM(m,S3K_RAM_NEM_QUEUE))) {
                 *RAM(m,S3K_RAM_VINT_ROUTINE)=(uint8_t)S3K_LEVEL_LOAD_VINT_ID;
@@ -718,6 +731,20 @@ level:
         if (za==0xd01u || za==0x1701u) cpu_time(16,16);                             /* TONGARA-EXTRAS: 68000 time: clr.b, clr.b */
         if (za==0xd01u || za==0x1701u) {*RAM(m,S3K_RAM_HUD_TIMER_UPDATE)=0;*RAM(m,S3K_RAM_LEVEL_STARTED)=0;}  /* loc_6460 */
     }
+#if S3K_TONGARA_EXTRAS
+    if (dcrsdk_knuckles_scene()) {                                                  /* TONGARA-EXTRAS: the level select's ENDING and CREDITS as Knuckles */
+        *RAM(m,S3K_RAM_HUD_TIMER_UPDATE)=0;*RAM(m,S3K_RAM_LEVEL_STARTED)=0;
+        if (dcrsdk_knuckles_scene()==DCRSDK_KNUCKLES_SCENE_CREDITS) RAM(m,S3K_RAM_PLAYER_1)[0x2e]=0x83;   /* object_control: he has gone by */
+        /* None of the act's objects, or Eggman and the teleporter would be there again, and all of its
+         * art first, or it would go over the scene's. */
+        *RAM(m,S3K_RAM_OBJECT_LOAD_ROUTINE)=0x0c;
+        do {
+            *RAM(m,S3K_RAM_VINT_ROUTINE)=(uint8_t)S3K_LEVEL_LOAD_VINT_ID;
+            TRY(s3k_game_process_kos(h,m));TRY(s3k_game_wait_vsync(h,m));
+            TRY(s3k_nem_queue_init(m));TRY(s3k_kos_module_queue_process(m));
+        } while (s3k_be32(RAM(m,S3K_RAM_NEM_QUEUE)));
+    }
+#endif
     /* loc_6468. SpawnLevelMainSprites reads a0 only for its documented
      * Knuckles anim_frame_timer bug (AIZ2 start); Level's a0 there is left
      * by LevelSetup's stage initializers and is not yet tracked. */
@@ -784,13 +811,23 @@ level:
             cpu_time(16,*RAM(m,S3K_RAM_CURRENT_ZONE)>=0xeu?10:8);                   /* TONGARA-EXTRAS: 68000 time: cmpi.b, bhs.s */
             if (*RAM(m,S3K_RAM_CURRENT_ZONE)<0xeu) cpu_time(20);                    /* TONGARA-EXTRAS: 68000 time: jsr PLCLoad_AnimalsAndExplosion */
         }                                                                           /* TONGARA-EXTRAS: 68000 time */
+#if S3K_TONGARA_EXTRAS
+        if (!dcrsdk_knuckles_scene())                                               /* TONGARA-EXTRAS: it would go over the scene's art */
+#endif
         if ((za || *RAM(m,S3K_RAM_LAST_STAR_POST)) && *RAM(m,S3K_RAM_CURRENT_ZONE)<0xeu)   /* loc_64CE */
             TRY(s3k_load_animals_and_explosion(m));
     }
     cpu_time(16,20);                                                                /* TONGARA-EXTRAS: 68000 time: move.w, jsr Pal_FillBlack */
     s3k_put16(RAM(m,S3K_RAM_FADE_INFO),0x2030u-1u);TRY(s3k_pal_fill_black(m));     /* loc_64DC */
     cpu_time(16,16,16,16,20,20);                                                    /* TONGARA-EXTRAS: 68000 time: move.w, move.w, move.w, move.w, andi.b, bclr */
-    s3k_put16(RAM(m,S3K_RAM_PALETTE_FADE_TIMER),0x16);s3k_put16(RAM(m,TITLE_CARD_SLOT+OBJOFF_2E),0x16);
+#if S3K_TONGARA_EXTRAS
+    if (dcrsdk_knuckles_scene()) {                                                  /* TONGARA-EXTRAS: no title card in Knuckles' ending */
+        const int white=dcrsdk_knuckles_scene()==DCRSDK_KNUCKLES_SCENE_ENDING;
+        s3k_put16(RAM(m,S3K_RAM_PALETTE_FADE_TIMER),white?0:0x16);
+        if (white) {TRY(s3k_pal_fill_white(m));*RAM(m,S3K_RAM_PALETTE_ROTATION_DISABLE)=0xff;}   /* one of its objects fades it in */
+    } else
+#endif
+    {s3k_put16(RAM(m,S3K_RAM_PALETTE_FADE_TIMER),0x16);s3k_put16(RAM(m,TITLE_CARD_SLOT+OBJOFF_2E),0x16);}
     s3k_put16(RAM(m,S3K_RAM_CTRL_1),0x7f00u);s3k_put16(RAM(m,S3K_RAM_CTRL_2),0x7f00u);   /* all but Start, held */
     *RAM(m,S3K_RAM_LAST_STAR_POST)&=0x7fu;
     TRY(take_vints(h,m));                                                           /* TONGARA-EXTRAS: VInt_0 sees Game_mode before the bclr */

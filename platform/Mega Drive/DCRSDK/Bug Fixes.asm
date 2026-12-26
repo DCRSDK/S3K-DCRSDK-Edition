@@ -219,3 +219,153 @@ DCRSDK_GiantRingPalette:
 		dc.w $AEE, $6EE, $0AA
 		dc.w $8EE, $0CC, $088
 ; End of function DCRSDK_GiantRingPalette
+
+; =============== S U B R O U T I N E =======================================
+; SPEED SHOES IN WATER: a0 = a player just out of the water, a4 = his speeds. The game
+; gives him his running speed back and never asks if the shoes are still on. The SPEED
+; SHOES cheat's never run out, so it has this too. Super's speeds are set after this.
+
+DCRSDK_ShoesOutOfWater:
+		tst.b	(DCRSDK_options+OPT_FIX_SHOES_IN_WATER).w
+		bne.s	.fixed
+		tst.b	(DCRSDK_options+OPT_SPEED_SHOES).w
+		beq.s	.done
+
+.fixed:
+		btst	#Status_SpeedShoes,status_secondary(a0)
+		beq.s	.done
+		tst.b	speed_shoes_timer(a0)
+		beq.s	.done
+		tst.w	(Demo_mode_flag).w		; the demos play as they were recorded
+		bne.s	.done
+		move.w	#$C00,Max_speed-Max_speed(a4)
+		move.w	#$18,Acceleration-Max_speed(a4)
+		move.w	#$80,Deceleration-Max_speed(a4)
+
+.done:
+		rts
+; End of function DCRSDK_ShoesOutOfWater
+
+; =============== S U B R O U T I N E =======================================
+; LRZ FALLING ROCKS: a0 = the rocks. Tails is shorter than Sonic, so his wall check
+; passes under the rock that stops Sonic: look again at Sonic's height for whoever
+; stands on them.
+
+DCRSDK_RocksKeepOutOfWall:
+		tst.b	(DCRSDK_options+OPT_FIX_LRZ_ROCKS).w
+		beq.s	.done
+		movem.l	d0-d7/a0-a4,-(sp)
+		move.b	status(a0),d7
+		lea	(Player_1).w,a0
+		btst	#p1_standing_bit,d7
+		beq.s	.second
+		bsr.s	.check
+
+.second:
+		lea	(Player_2).w,a0
+		btst	#p2_standing_bit,d7
+		beq.s	.checked
+		bsr.s	.check
+
+.checked:
+		movem.l	(sp)+,d0-d7/a0-a4
+
+.done:
+		rts
+; ---------------------------------------------------------------------------
+
+.check:
+		moveq	#$13,d4				; Sonic's y_radius
+		sub.b	y_radius(a0),d4
+		ble.s	.checkdone
+		ext.w	d4
+		movem.w	d4/d7,-(sp)
+		sub.w	d4,y_pos(a0)
+		move.b	lrb_solid_bit(a0),d5
+		jsr	(CheckRightWallDist).l
+		tst.w	d1
+		bpl.s	.left
+		add.w	d1,x_pos(a0)
+		tst.w	x_vel(a0)
+		bmi.s	.left				; on his way out of it
+		clr.w	x_vel(a0)
+		clr.w	ground_vel(a0)
+
+.left:
+		move.b	lrb_solid_bit(a0),d5
+		jsr	(CheckLeftWallDist).l
+		tst.w	d1
+		bpl.s	.back
+		sub.w	d1,x_pos(a0)
+		tst.w	x_vel(a0)
+		bpl.s	.back
+		clr.w	x_vel(a0)
+		clr.w	ground_vel(a0)
+
+.back:
+		movem.w	(sp)+,d4/d7
+		add.w	d4,y_pos(a0)
+
+.checkdone:
+		rts
+; End of function DCRSDK_RocksKeepOutOfWall
+
+; =============== S U B R O U T I N E =======================================
+; SOZ PILLAR AND WALL: SolidObjectFull for a floating pillar. In act 1 one floats right
+; behind the top of a tall wall. The wall's rounded lip moves a player going up it four
+; pixels in for a frame, which is just enough to touch the pillar's side, and that takes
+; all their speed as walking into it would: they stop dead and slide back down.
+
+DCRSDK_PillarSolid:
+		tst.b	(DCRSDK_options+OPT_FIX_SOZ_PILLAR).w
+		beq.s	.solid
+		lea	(Player_1).w,a1
+		bsr.s	.climbing
+		move.w	d0,-(sp)
+		lea	(Player_2).w,a1
+		bsr.s	.climbing
+		move.w	d0,-(sp)
+		jsr	(SolidObjectFull).l
+		lea	(Player_2).w,a1
+		move.w	(sp)+,d0
+		bsr.s	.keepgoing
+		lea	(Player_1).w,a1
+		move.w	(sp)+,d0
+		bra.s	.keepgoing
+
+.solid:
+		jmp	(SolidObjectFull).l
+; ---------------------------------------------------------------------------
+; d0 = his speed along the ground if he is on a wall and moving up it, or 0
+
+.climbing:
+		moveq	#0,d0
+		btst	#Status_InAir,status(a1)
+		bne.s	.no
+		move.b	angle(a1),d0
+		addi.b	#$20,d0
+		btst	#6,d0
+		beq.s	.not
+		tst.w	y_vel(a1)
+		bpl.s	.not
+		move.w	ground_vel(a1),d0
+		rts
+
+.not:
+		moveq	#0,d0
+
+.no:
+		rts
+; ---------------------------------------------------------------------------
+
+.keepgoing:
+		tst.w	d0
+		beq.s	.no
+		btst	#Status_InAir,status(a1)
+		bne.s	.no
+		tst.w	ground_vel(a1)
+		bne.s	.no
+		move.w	d0,ground_vel(a1)
+		bclr	#Status_Push,status(a1)
+		rts
+; End of function DCRSDK_PillarSolid

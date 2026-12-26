@@ -1,5 +1,5 @@
 ; ===========================================================================
-; DCRSDK Edition: Sonic's drop dash and peel-out
+; DCRSDK Edition: Sonic's drop dash and peel-out (Sonic CD's own is in Sonic CD Moves.asm)
 ;
 ; 68000 versions of src/dropdash.c and src/peelout.c. The insta-shield option is
 ; a test in Sonic_InstaShield itself.
@@ -293,11 +293,25 @@ DCRSDK_PeelOut:
 		bne.s	.active
 
 		move.w	ground_vel(a0),d0
+		cmpi.b	#2,(DCRSDK_options+OPT_PEEL_OUT).w
+		bne.s	.notcd
+		tst.w	d0				; Sonic CD's: standing still, on any floor
+		bne.w	.no
+		move.b	angle(a0),d0
+		addi.b	#$20,d0
+		andi.b	#$C0,d0
+		bne.w	.no
+		bra.s	.buttons
+; ---------------------------------------------------------------------------
+
+.notcd:
 		addi.w	#$80-1,d0
 		cmpi.w	#($80*2)-1,d0
 		bhs.w	.no
 		tst.b	angle(a0)
 		bne.w	.no
+
+.buttons:
 		move.b	(Ctrl_1_held_logical).w,d0
 		andi.b	#button_up_mask|button_down_mask,d0
 		cmpi.b	#button_up_mask,d0
@@ -308,8 +322,8 @@ DCRSDK_PeelOut:
 		move.b	#1,(DCRSDK_peelout_active).w
 		clr.w	(DCRSDK_peelout_charge).w
 		clr.w	(DCRSDK_peelout_clock).w
-		moveq	#signextendB(sfx_Spindash),d0
-		jsr	(Play_SFX).l
+		move.b	#1,(DCRSDK_peelout_timer).w
+		jsr	(DCRSDK_PlayCharge).l
 		bra.s	.charging
 ; ---------------------------------------------------------------------------
 
@@ -317,9 +331,29 @@ DCRSDK_PeelOut:
 		move.b	(Level_frame_counter+1).w,d0
 		sub.b	(DCRSDK_peelout_time).w,d0
 		subq.b	#1,d0
-		bne.s	.cancel				; something else had hold of him since
+		bne.w	.cancel				; something else had hold of him since
+		cmpi.b	#CDPEEL_FULL,(DCRSDK_peelout_timer).w
+		bhs.s	.timed
+		addq.b	#1,(DCRSDK_peelout_timer).w
+
+.timed:
 		btst	#button_up,(Ctrl_1_held_logical).w
 		beq.s	.release
+		cmpi.b	#2,(DCRSDK_options+OPT_PEEL_OUT).w
+		bne.s	.notcdcharge
+		jsr	(DCRSDK_CDMostSpeed).l
+		move.w	(DCRSDK_peelout_charge).w,d1
+		addi.w	#CDPEEL_RATE,d1
+		cmp.w	d0,d1
+		bls.s	.cdspeed
+		move.w	d0,d1
+
+.cdspeed:
+		move.w	d1,(DCRSDK_peelout_charge).w
+		bra.s	.charging
+; ---------------------------------------------------------------------------
+
+.notcdcharge:
 		move.w	#PEELOUT_MOST,d1
 		btst	#Status_Underwater,status(a0)
 		beq.s	.dry
@@ -344,8 +378,18 @@ DCRSDK_PeelOut:
 		clr.b	(DCRSDK_peelout_active).w
 		move.w	#$FF,anim(a0)			; the walk from its start
 		move.w	(DCRSDK_peelout_charge).w,d0
+		cmpi.b	#2,(DCRSDK_options+OPT_PEEL_OUT).w
+		bne.s	.notcdrelease
+		cmpi.b	#CDPEEL_FULL,(DCRSDK_peelout_timer).w
+		blo.s	.no
+		bra.s	.fast
+; ---------------------------------------------------------------------------
+
+.notcdrelease:
 		cmpi.w	#PEELOUT_LEAST,d0
 		blo.s	.no
+
+.fast:
 		btst	#Status_Facing,status(a0)
 		beq.s	.launch
 		neg.w	d0
@@ -353,8 +397,7 @@ DCRSDK_PeelOut:
 .launch:
 		move.w	d0,ground_vel(a0)
 		move.w	d0,x_vel(a0)
-		moveq	#signextendB(sfx_Dash),d0
-		jsr	(Play_SFX).l
+		jsr	(DCRSDK_PlayLaunch).l
 		bra.s	.no
 ; ---------------------------------------------------------------------------
 

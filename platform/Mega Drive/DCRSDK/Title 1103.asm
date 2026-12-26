@@ -75,6 +75,7 @@ DCRSDK_Title1103:
 		move.l	(a0)+,(a1)+
 		dbf	d0,.palette
 
+		jsr	(DCRSDK_Label1103).l
 		move.l	#Obj_TitleCopyright,(Dynamic_object_RAM).w
 		move.l	#Obj_DCRSDKTitleCredit,(Dynamic_object_RAM+object_size).w
 		bsr.w	T1103_Sprites
@@ -126,7 +127,8 @@ T1103_Sprites:
 		move.w	#make_art_tile(T1103_TEXT_TILE,0,1),(Player_2+art_tile).w
 		move.w	#make_art_tile(T1103_TEXT_TILE,1,1),(Dynamic_object_RAM+art_tile).w
 		move.w	#make_art_tile(T1103_TEXT_TILE,1,1),(Dynamic_object_RAM+object_size+art_tile).w
-		jmp	(Render_Sprites).l
+		jsr	(Render_Sprites).l
+		jmp	(DCRSDK_TitleBack).l
 ; End of function T1103_Sprites
 
 ; =============== S U B R O U T I N E =======================================

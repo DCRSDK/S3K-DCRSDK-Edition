@@ -532,12 +532,11 @@ static S3kResult draw_completion(S3kGameHost *host)
     return finish(vdp, sprites, &team, words);
 }
 
-/* The ending has begun: with all 14 Emeralds, and not from the level select, the screen is due, once */
-void dcrsdk_completion_ending(const S3kMemory *memory)
+/* The ending has begun: with all 14 Emeralds the screen is due, once, or each time it is the level select's ENDING or CREDITS */
+void dcrsdk_completion_ending(const S3kMemory *memory, int chosen)
 {
-    if (dcrsdk_edition_on(memory) && *RAM(memory, S3K_RAM_CHAOS_EMERALDS) >= 7u && *RAM(memory, S3K_RAM_SUPER_EMERALDS) >= 7u &&
-        !s3k_be16(RAM(memory, S3K_RAM_LEVEL_SELECT)))
-        dcrsdk_completion_due();
+    if (dcrsdk_edition_on(memory) && *RAM(memory, S3K_RAM_CHAOS_EMERALDS) >= 7u && *RAM(memory, S3K_RAM_SUPER_EMERALDS) >= 7u)
+        dcrsdk_completion_due(chosen);
 }
 
 /* At the Sega screen: shows it if it is due, and unlocks the cheats */

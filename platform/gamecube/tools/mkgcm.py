@@ -97,7 +97,7 @@ def main():
     # Collect and check the player's files.
     files = []
     if not os.path.isdir(a.files): sys.exit(f"mkgcm: {a.files} is not a folder")
-    # DCRSDK LEVEL LAYOUTS: the Sonic Jam packs the player made (tools/pack_jam_layouts.py), from disc/jam/
+    # DCRSDK LEVEL LAYOUTS: the Sonic Jam packs, which come with the repo (build/jam), from disc/jam/
     # (same layout as the Dreamcast's jam/). Stored at the disc root under their own names; read at startup.
     jam = []
     for name in ("normal.lay", "easy.lay"):

@@ -60,16 +60,12 @@ DCRSDK_CallTails:
 		bne.w	.no
 		tst.b	object_control(a0)
 		bne.w	.no
-		btst	#Status_Underwater,status(a0)
-		bne.w	.no
 		lea	(Player_2).w,a1
 		tst.l	(a1)
 		beq.w	.no
 		cmpi.b	#2,routine(a1)
 		bne.w	.no
 		tst.b	object_control(a1)
-		bne.w	.no
-		btst	#Status_Underwater,status(a1)
 		bne.w	.no
 		move.w	x_pos(a0),d0
 		sub.w	x_pos(a1),d0
@@ -170,8 +166,6 @@ DCRSDK_AssistControl:
 		tst.b	double_jump_flag(a0)
 		beq.s	.end
 		tst.b	object_control(a0)
-		bne.s	.end
-		btst	#Status_Underwater,status(a0)
 		bne.s	.end
 		cmpi.b	#1,(DCRSDK_options+OPT_TAILS_ASSIST).w
 		bne.s	.tires

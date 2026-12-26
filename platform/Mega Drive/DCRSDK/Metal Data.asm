@@ -53,607 +53,995 @@ METAL_SIGN_ART_SIZE =	768
 METAL_SLOT_ART_SIZE =	512
 METAL_SSR_ICON_SIZE =	288
 
-Metal_Art:		; where each frame's tiles are, and how many words
-		dc.l Metal_Data+$0
+Metal_Art:		; where each frame's tiles are, and how many words; or its list, and $8000 + how many more
+		dc.l Metal_Data
 		dc.w 0
-		dc.l Metal_Data+$DF3A
+		dc.l Metal_Data+$E6C0
 		dc.w 288
-		dc.l Metal_Data+$A978
+		dc.l Metal_Data+$C640
 		dc.w 304
-		dc.l Metal_Data+$19A26
+		dc.l Metal_Data+$1AA60
 		dc.w 240
-		dc.l Metal_Data+$E178
+		dc.l Metal_Data+$F800
 		dc.w 288
-		dc.l Metal_Data+$9A9A
+		dc.l Metal_Data+$9D20
 		dc.w 320
-		dc.l Metal_Data+$ABCA
+		dc.l Metal_Data+$AAE0
 		dc.w 304
-		dc.l Metal_Data+$19BF0
+		dc.l Metal_Data+$18980
 		dc.w 240
-		dc.l Metal_Data+$14CF0
-		dc.w 256
-		dc.l Metal_Data+$10996
+		dc.l Metal_Runs0
+		dc.w $8000+3
+		dc.l Metal_Data+$12C20
 		dc.w 272
-		dc.l Metal_Data+$AE1C
+		dc.l Metal_Data+$B820
 		dc.w 304
-		dc.l Metal_Data+$19DCE
+		dc.l Metal_Data+$1B380
 		dc.w 240
-		dc.l Metal_Data+$E3B2
+		dc.l Metal_Data+$DB80
 		dc.w 288
-		dc.l Metal_Data+$B072
+		dc.l Metal_Data+$A620
 		dc.w 304
-		dc.l Metal_Data+$9D18
+		dc.l Metal_Data+$9FA0
 		dc.w 320
-		dc.l Metal_Data+$19FA0
+		dc.l Metal_Data+$199A0
 		dc.w 240
-		dc.l Metal_Data+$14EEE
+		dc.l Metal_Data+$174C0
 		dc.w 256
-		dc.l Metal_Data+$E5EC
-		dc.w 288
-		dc.l Metal_Data+$B2CE
+		dc.l Metal_Runs1
+		dc.w $8000+1
+		dc.l Metal_Data+$CB00
 		dc.w 304
-		dc.l Metal_Data+$1A17E
+		dc.l Metal_Data+$1B560
 		dc.w 240
-		dc.l Metal_Data+$E82C
+		dc.l Metal_Data+$FEA0
 		dc.w 288
-		dc.l Metal_Data+$9F88
+		dc.l Metal_Data+$9AA0
 		dc.w 320
-		dc.l Metal_Data+$B526
+		dc.l Metal_Data+$C8A0
 		dc.w 304
-		dc.l Metal_Data+$1A35E
+		dc.l Metal_Data+$18B60
 		dc.w 240
-		dc.l Metal_Data+$150E8
-		dc.w 256
-		dc.l Metal_Data+$10BB4
+		dc.l Metal_Runs2
+		dc.w $8000+2
+		dc.l Metal_Data+$12E40
 		dc.w 272
-		dc.l Metal_Data+$B77A
+		dc.l Metal_Data+$AFA0
 		dc.w 304
-		dc.l Metal_Data+$1A53E
+		dc.l Metal_Data+$1A120
 		dc.w 240
-		dc.l Metal_Data+$EA6A
+		dc.l Metal_Data+$EF00
 		dc.w 288
-		dc.l Metal_Data+$B9D4
+		dc.l Metal_Data+$CFC0
 		dc.w 304
-		dc.l Metal_Data+$A208
+		dc.l Metal_Data+$9820
 		dc.w 320
-		dc.l Metal_Data+$1A710
+		dc.l Metal_Data+$19B80
 		dc.w 240
-		dc.l Metal_Data+$152E6
+		dc.l Metal_Data+$15C80
 		dc.w 256
-		dc.l Metal_Data+$1A8EE
+		dc.l Metal_Data+$1B740
 		dc.w 240
-		dc.l Metal_Data+$1AACC
+		dc.l Metal_Runs3
+		dc.w $8000+3
+		dc.l Metal_Data+$1B740
 		dc.w 240
-		dc.l Metal_Data+$1A8EE
-		dc.w 240
-		dc.l Metal_Data+$1AACC
-		dc.w 240
-		dc.l Metal_Data+$1ACA2
-		dc.w 240
-		dc.l Metal_Data+$154DA
+		dc.l Metal_Runs3
+		dc.w $8000+3
+		dc.l Metal_Runs4
+		dc.w $8000+3
+		dc.l Metal_Data+$14660
 		dc.w 256
-		dc.l Metal_Data+$1ACA2
-		dc.w 240
-		dc.l Metal_Data+$154DA
+		dc.l Metal_Runs4
+		dc.w $8000+3
+		dc.l Metal_Data+$14660
 		dc.w 256
-		dc.l Metal_Data+$1AE7C
+		dc.l Metal_Runs5
+		dc.w $8000+1
+		dc.l Metal_Runs6
+		dc.w $8000+3
+		dc.l Metal_Runs5
+		dc.w $8000+1
+		dc.l Metal_Runs6
+		dc.w $8000+3
+		dc.l Metal_Data+$1B000
 		dc.w 240
-		dc.l Metal_Data+$1B054
-		dc.w 240
-		dc.l Metal_Data+$1AE7C
-		dc.w 240
-		dc.l Metal_Data+$1B054
-		dc.w 240
-		dc.l Metal_Data+$1B232
-		dc.w 240
-		dc.l Metal_Data+$156D8
+		dc.l Metal_Data+$172C0
 		dc.w 256
-		dc.l Metal_Data+$1B232
+		dc.l Metal_Data+$1B000
 		dc.w 240
-		dc.l Metal_Data+$156D8
+		dc.l Metal_Data+$172C0
 		dc.w 256
-		dc.l Metal_Data+$158D6
+		dc.l Metal_Data+$17A20
 		dc.w 256
-		dc.l Metal_Data+$1E81C
-		dc.w 224
-		dc.l Metal_Data+$24062
-		dc.w 192
-		dc.l Metal_Data+$1E9D2
-		dc.w 224
-		dc.l Metal_Data+$241E0
-		dc.w 192
-		dc.l Metal_Data+$1EB92
-		dc.w 224
-		dc.l Metal_Data+$ECAA
-		dc.w 288
-		dc.l Metal_Data+$1ED4C
-		dc.w 224
-		dc.l Metal_Data+$24360
-		dc.w 192
-		dc.l Metal_Data+$22BA0
-		dc.w 208
-		dc.l Metal_Data+$1EF0A
-		dc.w 224
-		dc.l Metal_Data+$15AD6
-		dc.w 256
-		dc.l Metal_Data+$1F0C8
-		dc.w 224
-		dc.l Metal_Data+$244DE
-		dc.w 192
-		dc.l Metal_Data+$1F284
-		dc.w 224
-		dc.l Metal_Data+$24646
-		dc.w 192
-		dc.l Metal_Data+$1F434
-		dc.w 224
-		dc.l Metal_Data+$15CD0
-		dc.w 256
-		dc.l Metal_Data+$15ED0
-		dc.w 256
-		dc.l Metal_Data+$1F5EE
-		dc.w 224
-		dc.l Metal_Data+$22D3E
-		dc.w 208
-		dc.l Metal_Data+$247C4
-		dc.w 192
-		dc.l Metal_Data+$1F7A6
-		dc.w 224
-		dc.l Metal_Data+$EEE4
-		dc.w 288
-		dc.l Metal_Data+$F112
-		dc.w 288
-		dc.l Metal_Data+$1B40C
-		dc.w 240
-		dc.l Metal_Data+$2493E
-		dc.w 192
-		dc.l Metal_Data+$1F95C
-		dc.w 224
-		dc.l Metal_Data+$24AAC
-		dc.w 192
-		dc.l Metal_Data+$1FB18
-		dc.w 224
-		dc.l Metal_Data+$10DD2
-		dc.w 272
-		dc.l Metal_Data+$160CE
-		dc.w 256
-		dc.l Metal_Data+$1FCD2
-		dc.w 224
-		dc.l Metal_Data+$22EDA
-		dc.w 208
-		dc.l Metal_Data+$23074
-		dc.w 208
-		dc.l Metal_Data+$1B5E6
-		dc.w 240
-		dc.l Metal_Data+$1B7B8
-		dc.w 240
-		dc.l Metal_Data+$1B996
-		dc.w 240
-		dc.l Metal_Data+$1BB76
-		dc.w 240
-		dc.l Metal_Data+$1BD4E
-		dc.w 240
-		dc.l Metal_Data+$1BF2C
-		dc.w 240
-		dc.l Metal_Data+$1C102
-		dc.w 240
-		dc.l Metal_Data+$1C2DC
-		dc.w 240
-		dc.l Metal_Data+$10FEC
-		dc.w 272
-		dc.l Metal_Data+$24C2C
-		dc.w 192
-		dc.l Metal_Data+$1C4BC
-		dc.w 240
-		dc.l Metal_Data+$162CE
-		dc.w 256
-		dc.l Metal_Data+$24DA8
-		dc.w 192
-		dc.l Metal_Data+$23212
-		dc.w 208
-		dc.l Metal_Data+$1C69A
-		dc.w 240
-		dc.l Metal_Data+$1120C
-		dc.w 272
-		dc.l Metal_Data+$24F28
-		dc.w 192
-		dc.l Metal_Data+$1C87A
-		dc.w 240
-		dc.l Metal_Data+$164C2
-		dc.w 256
-		dc.l Metal_Data+$250A8
-		dc.w 192
-		dc.l Metal_Data+$233B2
-		dc.w 208
-		dc.l Metal_Data+$1FE90
-		dc.w 224
-		dc.l Metal_Data+$20032
-		dc.w 224
-		dc.l Metal_Data+$2569C
-		dc.w 176
-		dc.l Metal_Data+$23550
-		dc.w 208
-		dc.l Metal_Data+$F350
-		dc.w 288
-		dc.l Metal_Data+$201F0
-		dc.w 224
-		dc.l Metal_Data+$25222
-		dc.w 192
-		dc.l Metal_Data+$236E6
-		dc.w 208
-		dc.l Metal_Data+$23870
-		dc.w 208
-		dc.l Metal_Data+$166BC
-		dc.w 256
-		dc.l Metal_Data+$168BC
-		dc.w 256
-		dc.l Metal_Data+$23A02
-		dc.w 208
-		dc.l Metal_Data+$25C0C
-		dc.w 160
-		dc.l Metal_Data+$203B0
-		dc.w 224
-		dc.l Metal_Data+$257FA
-		dc.w 176
-		dc.l Metal_Data+$BC2E
-		dc.w 304
-		dc.l Metal_Data+$BE80
-		dc.w 304
-		dc.l Metal_Data+$C0DA
-		dc.w 304
-		dc.l Metal_Data+$C32C
-		dc.w 304
-		dc.l Metal_Data+$C582
-		dc.w 304
-		dc.l Metal_Data+$C7D4
-		dc.w 304
-		dc.l Metal_Data+$CA26
-		dc.w 304
-		dc.l Metal_Data+$CC80
-		dc.w 304
-		dc.l Metal_Data+$CED4
-		dc.w 304
-		dc.l Metal_Data+$16AB6
-		dc.w 256
-		dc.l Metal_Data+$1142A
-		dc.w 272
-		dc.l Metal_Data+$F58E
-		dc.w 288
-		dc.l Metal_Data+$16CAA
-		dc.w 256
-		dc.l Metal_Data+$16EA8
-		dc.w 256
-		dc.l Metal_Data+$2056E
-		dc.w 224
-		dc.l Metal_Data+$2072C
-		dc.w 224
-		dc.l Metal_Data+$208EA
-		dc.w 224
-		dc.l Metal_Data+$20AA8
-		dc.w 224
-		dc.l Metal_Data+$20C66
-		dc.w 224
-		dc.l Metal_Data+$20E24
-		dc.w 224
-		dc.l Metal_Data+$170A6
-		dc.w 256
-		dc.l Metal_Data+$172A2
-		dc.w 256
-		dc.l Metal_Data+$1CA58
-		dc.w 240
-		dc.l Metal_Data+$1749C
-		dc.w 256
-		dc.l Metal_Data+$F7C6
-		dc.w 288
-		dc.l Metal_Data+$11642
-		dc.w 272
-		dc.l Metal_Data+$1769A
-		dc.w 256
-		dc.l Metal_Data+$20FDA
-		dc.w 224
-		dc.l Metal_Data+$D134
-		dc.w 304
-		dc.l Metal_Data+$11860
-		dc.w 272
-		dc.l Metal_Data+$17890
-		dc.w 256
-		dc.l Metal_Data+$1CC32
-		dc.w 240
-		dc.l Metal_Data+$1CE00
-		dc.w 240
 		dc.l Metal_Data+$1CFE0
-		dc.w 240
-		dc.l Metal_Data+$1D1BA
-		dc.w 240
-		dc.l Metal_Data+$253A2
+		dc.w 224
+		dc.l Metal_Data+$22F00
 		dc.w 192
-		dc.l Metal_Data+$25958
-		dc.w 176
-		dc.l Metal_Data+$D38A
-		dc.w 304
-		dc.l Metal_Data+$D5DA
-		dc.w 304
-		dc.l Metal_Data+$17A80
-		dc.w 256
-		dc.l Metal_Data+$11A76
-		dc.w 272
-		dc.l Metal_Data+$FA02
-		dc.w 288
-		dc.l Metal_Data+$11C90
-		dc.w 272
-		dc.l Metal_Data+$17C76
-		dc.w 256
-		dc.l Metal_Data+$D830
-		dc.w 304
-		dc.l Metal_Data+$FC38
-		dc.w 288
-		dc.l Metal_Data+$11EAE
-		dc.w 272
-		dc.l Metal_Data+$885A
-		dc.w 336
-		dc.l Metal_Data+$8AFA
-		dc.w 336
-		dc.l Metal_Data+$A488
-		dc.w 320
-		dc.l Metal_Data+$120C4
-		dc.w 272
-		dc.l Metal_Data+$122E0
-		dc.w 272
-		dc.l Metal_Data+$FE76
-		dc.w 288
-		dc.l Metal_Data+$1D39A
-		dc.w 240
-		dc.l Metal_Data+$1D39A
-		dc.w 240
-		dc.l Metal_Data+$1D57A
-		dc.w 240
-		dc.l Metal_Data+$1D758
-		dc.w 240
-		dc.l Metal_Data+$100A4
-		dc.w 288
-		dc.l Metal_Data+$124FC
-		dc.w 272
-		dc.l Metal_Data+$12716
-		dc.w 272
-		dc.l Metal_Data+$12936
-		dc.w 272
-		dc.l Metal_Data+$12B56
-		dc.w 272
-		dc.l Metal_Data+$12D68
-		dc.w 272
-		dc.l Metal_Data+$21198
+		dc.l Metal_Data+$1D6C0
 		dc.w 224
-		dc.l Metal_Data+$17E6C
-		dc.w 256
-		dc.l Metal_Data+$21356
-		dc.w 224
-		dc.l Metal_Data+$12F86
-		dc.w 272
-		dc.l Metal_Data+$1806A
-		dc.w 256
-		dc.l Metal_Data+$1D938
-		dc.w 240
-		dc.l Metal_Data+$1D57A
-		dc.w 240
-		dc.l Metal_Data+$1DB18
-		dc.w 240
-		dc.l Metal_Data+$1D57A
-		dc.w 240
-		dc.l Metal_Data+$1DB18
-		dc.w 240
-		dc.l Metal_Data+$1D57A
-		dc.w 240
-		dc.l Metal_Data+$1DB18
-		dc.w 240
-		dc.l Metal_Data+$1826A
-		dc.w 256
-		dc.l Metal_Data+$21514
-		dc.w 224
-		dc.l Metal_Data+$8D94
-		dc.w 336
-		dc.l Metal_Data+$902E
-		dc.w 336
-		dc.l Metal_Data+$92C8
-		dc.w 336
-		dc.l Metal_Data+$216D0
-		dc.w 224
-		dc.l Metal_Data+$2188E
-		dc.w 224
-		dc.l Metal_Data+$1845E
-		dc.w 256
-		dc.l Metal_Data+$21A3E
-		dc.w 224
-		dc.l Metal_Data+$21BFE
-		dc.w 224
-		dc.l Metal_Data+$23B98
-		dc.w 208
-		dc.l Metal_Data+$21DBE
-		dc.w 224
-		dc.l Metal_Data+$23D34
-		dc.w 208
-		dc.l Metal_Data+$170A6
-		dc.w 256
-		dc.l Metal_Data+$172A2
-		dc.w 256
-		dc.l Metal_Data+$25522
+		dc.l Metal_Data+$22AA0
 		dc.w 192
-		dc.l Metal_Data+$DA8E
-		dc.w 304
-		dc.l Metal_Data+$18658
-		dc.w 256
-		dc.l Metal_Data+$131A2
-		dc.w 272
-		dc.l Metal_Data+$133C0
-		dc.w 272
-		dc.l Metal_Data+$170A6
-		dc.w 256
-		dc.l Metal_Data+$172A2
-		dc.w 256
-		dc.l Metal_Data+$1D938
-		dc.w 240
-		dc.l Metal_Data+$1DCF8
-		dc.w 240
-		dc.l Metal_Data+$102E4
+		dc.l Metal_Data+$208C0
+		dc.w 224
+		dc.l Metal_Data+$100E0
 		dc.w 288
-		dc.l Metal_Data+$1DCF8
-		dc.w 240
-		dc.l Metal_Data+$102E4
-		dc.w 288
-		dc.l Metal_Data+$1DCF8
-		dc.w 240
-		dc.l Metal_Data+$102E4
-		dc.w 288
-		dc.l Metal_Data+$25AB2
-		dc.w 176
-		dc.l Metal_Data+$23EC2
+		dc.l Metal_Data+$1E840
+		dc.w 224
+		dc.l Metal_Data+$23500
+		dc.w 192
+		dc.l Metal_Data+$20E00
 		dc.w 208
-		dc.l Metal_Data+$21F74
+		dc.l Metal_Data+$1FAA0
 		dc.w 224
-		dc.l Metal_Data+$135DE
-		dc.w 272
-		dc.l Metal_Data+$18856
+		dc.l Metal_Data+$181A0
 		dc.w 256
-		dc.l Metal_Data+$F7C6
+		dc.l Metal_Runs7
+		dc.w $8000+1
+		dc.l Metal_Data+$22C20
+		dc.w 192
+		dc.l Metal_Data+$1ED80
+		dc.w 224
+		dc.l Metal_Data+$22320
+		dc.w 192
+		dc.l Metal_Data+$1D1A0
+		dc.w 224
+		dc.l Metal_Data+$15FA0
+		dc.w 256
+		dc.l Metal_Data+$185A0
+		dc.w 256
+		dc.l Metal_Data+$1E680
+		dc.w 224
+		dc.l Metal_Data+$21E40
+		dc.w 208
+		dc.l Metal_Data+$23080
+		dc.w 192
+		dc.l Metal_Data+$1E4C0
+		dc.w 224
+		dc.l Metal_Data+$E900
 		dc.w 288
-		dc.l Metal_Data+$137FE
-		dc.w 272
-		dc.l Metal_Data+$13A1A
-		dc.w 272
-		dc.l Metal_Data+$13C38
-		dc.w 272
-		dc.l Metal_Data+$18A50
-		dc.w 256
-		dc.l Metal_Data+$13E58
-		dc.w 272
-		dc.l Metal_Data+$11642
-		dc.w 272
-		dc.l Metal_Data+$18C4A
-		dc.w 256
-		dc.l Metal_Data+$1406A
-		dc.w 272
-		dc.l Metal_Data+$14280
-		dc.w 272
-		dc.l Metal_Data+$1DED6
-		dc.w 240
-		dc.l Metal_Data+$1E0B4
-		dc.w 240
-		dc.l Metal_Data+$22134
-		dc.w 224
-		dc.l Metal_Data+$1E28A
-		dc.w 240
-		dc.l Metal_Data+$222F0
-		dc.w 224
-		dc.l Metal_Data+$1E460
-		dc.w 240
-		dc.l Metal_Data+$1E63C
-		dc.w 240
-		dc.l Metal_Data+$18E44
-		dc.w 256
-		dc.l Metal_Data+$224AC
-		dc.w 224
-		dc.l Metal_Data+$2266C
-		dc.w 224
-		dc.l Metal_Data+$2282C
-		dc.w 224
-		dc.l Metal_Data+$19042
-		dc.w 256
-		dc.l Metal_Data+$19232
-		dc.w 256
-		dc.l Metal_Data+$14496
-		dc.w 272
-		dc.l Metal_Data+$19232
-		dc.w 256
-		dc.l Metal_Data+$14496
-		dc.w 272
-		dc.l Metal_Data+$146AC
-		dc.w 272
-		dc.l Metal_Data+$1051A
+		dc.l Metal_Data+$DDC0
 		dc.w 288
-		dc.l Metal_Data+$146AC
+		dc.l Metal_Data+$1A6A0
+		dc.w 240
+		dc.l Metal_Data+$224A0
+		dc.w 192
+		dc.l Metal_Data+$1D880
+		dc.w 224
+		dc.l Metal_Data+$22620
+		dc.w 192
+		dc.l Metal_Data+$1EA00
+		dc.w 224
+		dc.l Metal_Data+$10980
 		dc.w 272
-		dc.l Metal_Data+$1051A
-		dc.w 288
-		dc.l Metal_Data+$19432
+		dc.l Metal_Data+$17C20
 		dc.w 256
-		dc.l Metal_Data+$148B6
+		dc.l Metal_Data+$1DA40
+		dc.w 224
+		dc.l Metal_Data+$21960
+		dc.w 208
+		dc.l Metal_Data+$217C0
+		dc.w 208
+		dc.l Metal_Data+$1A880
+		dc.w 240
+		dc.l Metal_Data+$187A0
+		dc.w 240
+		dc.l Metal_Data+$1BE60
+		dc.w 240
+		dc.l Metal_Data+$1C880
+		dc.w 240
+		dc.l Metal_Data+$195E0
+		dc.w 240
+		dc.l Metal_Runs8
+		dc.w $8000+2
+		dc.l Metal_Data+$19F40
+		dc.w 240
+		dc.l Metal_Data+$1AC40
+		dc.w 240
+		dc.l Metal_Data+$10540
 		dc.w 272
-		dc.l Metal_Data+$19432
+		dc.l Metal_Data+$23800
+		dc.w 192
+		dc.l Metal_Data+$1CC40
+		dc.w 240
+		dc.l Metal_Data+$16CC0
 		dc.w 256
-		dc.l Metal_Data+$148B6
-		dc.w 272
-		dc.l Metal_Data+$14AD2
-		dc.w 272
-		dc.l Metal_Data+$10758
+		dc.l Metal_Data+$22920
+		dc.w 192
+		dc.l Metal_Data+$21CA0
+		dc.w 208
+		dc.l Metal_Data+$1BC80
+		dc.w 240
+		dc.l Metal_Runs9
+		dc.w $8000+3
+		dc.l Metal_Data+$23680
+		dc.w 192
+		dc.l Metal_Data+$1CA60
+		dc.w 240
+		dc.l Metal_Data+$14F60
+		dc.w 256
+		dc.l Metal_Data+$23380
+		dc.w 192
+		dc.l Metal_Data+$22180
+		dc.w 208
+		dc.l Metal_Runs10
+		dc.w $8000+1
+		dc.l Metal_Data+$1CE20
+		dc.w 224
+		dc.l Metal_Data+$23AE0
+		dc.w 176
+		dc.l Metal_Data+$21FE0
+		dc.w 208
+		dc.l Metal_Data+$F140
 		dc.w 288
-		dc.l Metal_Data+$14AD2
+		dc.l Metal_Data+$20240
+		dc.w 224
+		dc.l Metal_Data+$227A0
+		dc.w 192
+		dc.l Metal_Data+$21140
+		dc.w 208
+		dc.l Metal_Data+$20FA0
+		dc.w 208
+		dc.l Metal_Data+$14460
+		dc.w 256
+		dc.l Metal_Data+$183A0
+		dc.w 256
+		dc.l Metal_Data+$21620
+		dc.w 208
+		dc.l Metal_Data+$23F00
+		dc.w 160
+		dc.l Metal_Data+$20C40
+		dc.w 224
+		dc.l Metal_Data+$23980
+		dc.w 176
+		dc.l Metal_Data+$B200
+		dc.w 304
+		dc.l Metal_Data+$A3C0
+		dc.w 304
+		dc.l Metal_Data+$D220
+		dc.w 304
+		dc.l Metal_Data+$AD40
+		dc.w 304
+		dc.l Metal_Data+$BA80
+		dc.w 304
+		dc.l Metal_Runs11
+		dc.w $8000+1
+		dc.l Metal_Data+$BF20
+		dc.w 304
+		dc.l Metal_Data+$CD60
+		dc.w 304
+		dc.l Metal_Data+$C180
+		dc.w 304
+		dc.l Metal_Data+$16700
+		dc.w 256
+		dc.l Metal_Data+$13260
 		dc.w 272
-		dc.l Metal_Data+$10758
+		dc.l Metal_Data+$F380
+		dc.w 288
+		dc.l Metal_Data+$14D60
+		dc.w 256
+		dc.l Metal_Data+$176C0
+		dc.w 256
+		dc.l Metal_Data+$1F720
+		dc.w 224
+		dc.l Metal_Data+$1F100
+		dc.w 224
+		dc.l Metal_Runs12
+		dc.w $8000+3
+		dc.l Metal_Runs13
+		dc.w $8000+3
+		dc.l Metal_Runs14
+		dc.w $8000+2
+		dc.l Metal_Runs15
+		dc.w $8000+2
+		dc.l Metal_Data+$17FA0
+		dc.w 256
+		dc.l Metal_Data+$16EC0
+		dc.w 256
+		dc.l Metal_Data+$1AE20
+		dc.w 240
+		dc.l Metal_Runs16
+		dc.w $8000+1
+		dc.l Metal_Data+$EB40
+		dc.w 288
+		dc.l Metal_Runs17
+		dc.w $8000+3
+		dc.l Metal_Runs18
+		dc.w $8000+3
+		dc.l Metal_Data+$1D360
+		dc.w 224
+		dc.l Metal_Data+$D6E0
+		dc.w 304
+		dc.l Metal_Runs19
+		dc.w $8000+2
+		dc.l Metal_Data+$15360
+		dc.w 256
+		dc.l Metal_Data+$19D60
+		dc.w 240
+		dc.l Metal_Data+$19400
+		dc.w 240
+		dc.l Metal_Data+$19220
+		dc.w 240
+		dc.l Metal_Data+$1A4C0
+		dc.w 240
+		dc.l Metal_Runs20
+		dc.w $8000+1
+		dc.l Metal_Data+$23DA0
+		dc.w 176
+		dc.l Metal_Data+$B460
+		dc.w 304
+		dc.l Metal_Runs21
+		dc.w $8000+3
+		dc.l Metal_Runs22
+		dc.w $8000+3
+		dc.l Metal_Data+$11AE0
+		dc.w 272
+		dc.l Metal_Data+$E240
+		dc.w 288
+		dc.l Metal_Data+$12420
+		dc.w 272
+		dc.l Metal_Data+$15160
+		dc.w 256
+		dc.l Metal_Data+$C3E0
+		dc.w 304
+		dc.l Metal_Data+$E480
+		dc.w 288
+		dc.l Metal_Data+$12860
+		dc.w 272
+		dc.l Metal_Data+$9080
+		dc.w 336
+		dc.l Metal_Runs23
+		dc.w $8000+1
+		dc.l Metal_Runs24
+		dc.w $8000+2
+		dc.l Metal_Data+$10320
+		dc.w 272
+		dc.l Metal_Data+$10BA0
+		dc.w 272
+		dc.l Metal_Data+$FA40
+		dc.w 288
+		dc.l Metal_Runs25
+		dc.w $8000+3
+		dc.l Metal_Runs25
+		dc.w $8000+3
+		dc.l Metal_Data+$1C220
+		dc.w 240
+		dc.l Metal_Data+$1C040
+		dc.w 240
+		dc.l Metal_Data+$E000
+		dc.w 288
+		dc.l Metal_Runs26
+		dc.w $8000+2
+		dc.l Metal_Data+$10FE0
+		dc.w 272
+		dc.l Metal_Data+$13C80
+		dc.w 272
+		dc.l Metal_Data+$13A60
+		dc.w 272
+		dc.l Metal_Data+$11240
+		dc.w 272
+		dc.l Metal_Runs27
+		dc.w $8000+1
+		dc.l Metal_Data+$15560
+		dc.w 256
+		dc.l Metal_Runs28
+		dc.w $8000+3
+		dc.l Metal_Runs29
+		dc.w $8000+3
+		dc.l Metal_Runs30
+		dc.w $8000+3
+		dc.l Metal_Runs31
+		dc.w $8000+2
+		dc.l Metal_Data+$1C220
+		dc.w 240
+		dc.l Metal_Runs32
+		dc.w $8000+1
+		dc.l Metal_Data+$1C220
+		dc.w 240
+		dc.l Metal_Runs32
+		dc.w $8000+1
+		dc.l Metal_Data+$1C220
+		dc.w 240
+		dc.l Metal_Runs32
+		dc.w $8000+1
+		dc.l Metal_Data+$15760
+		dc.w 256
+		dc.l Metal_Data+$1F8E0
+		dc.w 224
+		dc.l Metal_Runs33
+		dc.w $8000+2
+		dc.l Metal_Runs34
+		dc.w $8000+2
+		dc.l Metal_Data+$89C0
+		dc.w 336
+		dc.l Metal_Data+$1E140
+		dc.w 224
+		dc.l Metal_Data+$1DC00
+		dc.w 224
+		dc.l Metal_Data+$14860
+		dc.w 256
+		dc.l Metal_Runs35
+		dc.w $8000+1
+		dc.l Metal_Data+$20400
+		dc.w 224
+		dc.l Metal_Data+$21480
+		dc.w 208
+		dc.l Metal_Data+$20A80
+		dc.w 224
+		dc.l Metal_Data+$21B00
+		dc.w 208
+		dc.l Metal_Data+$17FA0
+		dc.w 256
+		dc.l Metal_Data+$16EC0
+		dc.w 256
+		dc.l Metal_Data+$23200
+		dc.w 192
+		dc.l Metal_Data+$D480
+		dc.w 304
+		dc.l Metal_Runs36
+		dc.w $8000+2
+		dc.l Metal_Data+$11460
+		dc.w 272
+		dc.l Metal_Runs37
+		dc.w $8000+2
+		dc.l Metal_Data+$17FA0
+		dc.w 256
+		dc.l Metal_Data+$16EC0
+		dc.w 256
+		dc.l Metal_Runs31
+		dc.w $8000+2
+		dc.l Metal_Data+$1C6A0
+		dc.w 240
+		dc.l Metal_Runs38
+		dc.w $8000+1
+		dc.l Metal_Data+$1C6A0
+		dc.w 240
+		dc.l Metal_Runs38
+		dc.w $8000+1
+		dc.l Metal_Data+$1C6A0
+		dc.w 240
+		dc.l Metal_Runs38
+		dc.w $8000+1
+		dc.l Metal_Data+$23C40
+		dc.w 176
+		dc.l Metal_Data+$212E0
+		dc.w 208
+		dc.l Metal_Data+$1DDC0
+		dc.w 224
+		dc.l Metal_Data+$118C0
+		dc.w 272
+		dc.l Metal_Runs39
+		dc.w $8000+1
+		dc.l Metal_Data+$EB40
+		dc.w 288
+		dc.l Metal_Data+$13620
+		dc.w 272
+		dc.l Metal_Data+$12640
+		dc.w 272
+		dc.l Metal_Runs40
+		dc.w $8000+1
+		dc.l Metal_Data+$16AC0
+		dc.w 256
+		dc.l Metal_Data+$13840
+		dc.w 272
+		dc.l Metal_Runs17
+		dc.w $8000+3
+		dc.l Metal_Data+$14260
+		dc.w 256
+		dc.l Metal_Data+$116A0
+		dc.w 272
+		dc.l Metal_Data+$11F20
+		dc.w 272
+		dc.l Metal_Data+$1BAA0
+		dc.w 240
+		dc.l Metal_Runs41
+		dc.w $8000+2
+		dc.l Metal_Runs42
+		dc.w $8000+3
+		dc.l Metal_Data+$197C0
+		dc.w 240
+		dc.l Metal_Data+$1EF40
+		dc.w 224
+		dc.l Metal_Data+$18F20
+		dc.w 240
+		dc.l Metal_Data+$18D40
+		dc.w 240
+		dc.l Metal_Data+$15A80
+		dc.w 256
+		dc.l Metal_Data+$1E300
+		dc.w 224
+		dc.l Metal_Data+$1EBC0
+		dc.w 224
+		dc.l Metal_Data+$205C0
+		dc.w 224
+		dc.l Metal_Data+$170C0
+		dc.w 256
+		dc.l Metal_Data+$14A60
+		dc.w 256
+		dc.l Metal_Runs43
+		dc.w $8000+1
+		dc.l Metal_Data+$14A60
+		dc.w 256
+		dc.l Metal_Runs43
+		dc.w $8000+1
+		dc.l Metal_Data+$11D00
+		dc.w 272
+		dc.l Metal_Data+$D940
+		dc.w 288
+		dc.l Metal_Data+$11D00
+		dc.w 272
+		dc.l Metal_Data+$D940
+		dc.w 288
+		dc.l Metal_Runs44
+		dc.w $8000+1
+		dc.l Metal_Data+$10760
+		dc.w 272
+		dc.l Metal_Runs44
+		dc.w $8000+1
+		dc.l Metal_Data+$10760
+		dc.w 272
+		dc.l Metal_Data+$10DC0
+		dc.w 272
+		dc.l Metal_Data+$F5C0
+		dc.w 288
+		dc.l Metal_Data+$10DC0
+		dc.w 272
+		dc.l Metal_Data+$F5C0
 		dc.w 288
 
-Metal_BSArt:		; where each frame's tiles are, and how many words
-		dc.l Metal_Data+$0
+Metal_BSArt:		; where each frame's tiles are, and how many words; or its list, and $8000 + how many more
+		dc.l Metal_Data
 		dc.w 0
-		dc.l Metal_Data+$DCE0
+		dc.l Metal_Data+$A880
 		dc.w 304
-		dc.l Metal_Data+$7478
+		dc.l Metal_Data+$7CA0
 		dc.w 368
-		dc.l Metal_Data+$7756
+		dc.l Metal_Runs45
+		dc.w $8000+3
+		dc.l Metal_Data+$7CA0
 		dc.w 368
-		dc.l Metal_Data+$7478
+		dc.l Metal_Runs45
+		dc.w $8000+3
+		dc.l Metal_Runs45
+		dc.w $8000+3
+		dc.l Metal_Data+$7CA0
 		dc.w 368
-		dc.l Metal_Data+$7756
-		dc.w 368
-		dc.l Metal_Data+$7756
-		dc.w 368
-		dc.l Metal_Data+$7478
-		dc.w 368
-		dc.l Metal_Data+$7756
-		dc.w 368
-		dc.l Metal_Data+$19632
+		dc.l Metal_Runs45
+		dc.w $8000+3
+		dc.l Metal_Runs46
+		dc.w $8000+3
+		dc.l Metal_Data+$161A0
 		dc.w 256
-		dc.l Metal_Data+$1982C
-		dc.w 256
-		dc.l Metal_Data+$229E2
+		dc.l Metal_Data+$1DF80
 		dc.w 224
 
-Metal_SnowboardArt:		; where each frame's tiles are, and how many words
-		dc.l Metal_Data+$0
+Metal_SnowboardArt:		; where each frame's tiles are, and how many words; or its list, and $8000 + how many more
+		dc.l Metal_Data
 		dc.w 0
 		dc.l Metal_Data+$67C0
 		dc.w 464
-		dc.l Metal_Data+$A702
+		dc.l Metal_Data+$95A0
 		dc.w 320
-		dc.l Metal_Data+$9566
+		dc.l Metal_Data+$8DE0
 		dc.w 336
-		dc.l Metal_Data+$859A
+		dc.l Metal_Data+$8460
 		dc.w 352
-		dc.l Metal_Data+$7A24
+		dc.l Metal_Data+$76E0
 		dc.w 368
-		dc.l Metal_Data+$7D02
+		dc.l Metal_Runs47
+		dc.w $8000+2
+		dc.l Metal_Data+$8180
 		dc.w 368
-		dc.l Metal_Data+$7FE2
-		dc.w 368
-		dc.l Metal_Data+$9804
+		dc.l Metal_Data+$8720
 		dc.w 336
-		dc.l Metal_Data+$6E7A
+		dc.l Metal_Data+$6E80
 		dc.w 384
-		dc.l Metal_Data+$82BC
+		dc.l Metal_Data+$79C0
 		dc.w 368
 		dc.l Metal_Data+$6B60
 		dc.w 400
-		dc.l Metal_Data+$717A
+		dc.l Metal_Data+$7180
 		dc.w 384
 
-Metal_LogoArt:		; where each frame's tiles are, and how many words
-		dc.l Metal_Data+$0
+Metal_LogoArt:		; where each frame's tiles are, and how many words; or its list, and $8000 + how many more
+		dc.l Metal_Data
 		dc.w 0
-		dc.l Metal_Data+$1D57A
+		dc.l Metal_Data+$1C220
 		dc.w 240
-		dc.l Metal_Data+$1DB18
+		dc.l Metal_Runs32
+		dc.w $8000+1
+		dc.l Metal_Data+$1C040
 		dc.w 240
-		dc.l Metal_Data+$1D758
+		dc.l Metal_Runs26
+		dc.w $8000+2
+
+Metal_Runs0:
+		dc.l Metal_Data+$E700
+		dc.w 32
+		dc.l Metal_Data+$17E20
+		dc.w 128
+		dc.l Metal_Data+$E820
+		dc.w 32
+		dc.l Metal_Data+$17F20
+		dc.w 64
+
+Metal_Runs1:
+		dc.l Metal_Data+$CB00
+		dc.w 96
+		dc.l Metal_Data+$ED80
+		dc.w 192
+
+Metal_Runs2:
+		dc.l Metal_Data+$CB00
+		dc.w 96
+		dc.l Metal_Data+$C960
+		dc.w 16
+		dc.l Metal_Data+$15E80
+		dc.w 144
+
+Metal_Runs3:
+		dc.l Metal_Data+$1BA20
+		dc.w 32
+		dc.l Metal_Data+$1B780
+		dc.w 48
+		dc.l Metal_Data+$1BA60
+		dc.w 32
+		dc.l Metal_Data+$1B820
+		dc.w 128
+
+Metal_Runs4:
+		dc.l Metal_Data+$14660
+		dc.w 48
+		dc.l Metal_Data+$19100
+		dc.w 16
+		dc.l Metal_Data+$14700
+		dc.w 48
+		dc.l Metal_Data+$19120
+		dc.w 128
+
+Metal_Runs5:
+		dc.l Metal_Data+$C8A0
+		dc.w 96
+		dc.l Metal_Data+$1A300
+		dc.w 144
+
+Metal_Runs6:
+		dc.l Metal_Data+$C8A0
+		dc.w 96
+		dc.l Metal_Data+$1A300
+		dc.w 32
+		dc.l Metal_Data+$1A420
+		dc.w 80
+		dc.l Metal_Data+$1A3E0
+		dc.w 32
+
+Metal_Runs7:
+		dc.l Metal_Data+$1C040
+		dc.w 16
+		dc.l Metal_Data+$200A0
+		dc.w 208
+
+Metal_Runs8:
+		dc.l Metal_Data+$1B1E0
+		dc.w 32
+		dc.l Metal_Data+$15A80
+		dc.w 32
+		dc.l Metal_Data+$1B220
+		dc.w 176
+
+Metal_Runs9:
+		dc.l Metal_Data+$12A80
+		dc.w 176
+		dc.l Metal_Data+$12C00
+		dc.w 16
+		dc.l Metal_Data+$D860
+		dc.w 64
+		dc.l Metal_Data+$D920
+		dc.w 16
+
+Metal_Runs10:
+		dc.l Metal_Data+$1FC60
+		dc.w 208
+		dc.l Metal_Data+$A800
+		dc.w 16
+
+Metal_Runs11:
+		dc.l Metal_Data+$BCE0
+		dc.w 288
+		dc.l Metal_Data+$A800
+		dc.w 16
+
+Metal_Runs12:
+		dc.l Metal_Data+$1F2C0
+		dc.w 80
+		dc.l Metal_Data+$1F1A0
+		dc.w 32
+		dc.l Metal_Data+$1F360
+		dc.w 48
+		dc.l Metal_Data+$1F240
+		dc.w 64
+
+Metal_Runs13:
+		dc.l Metal_Data+$1F2C0
+		dc.w 48
+		dc.l Metal_Data+$1F3C0
+		dc.w 32
+		dc.l Metal_Data+$1F1A0
+		dc.w 32
+		dc.l Metal_Data+$1F400
+		dc.w 112
+
+Metal_Runs14:
+		dc.l Metal_Data+$1F2C0
+		dc.w 48
+		dc.l Metal_Data+$1F3C0
+		dc.w 32
+		dc.l Metal_Data+$1F600
+		dc.w 144
+
+Metal_Runs15:
+		dc.l Metal_Data+$1F2C0
+		dc.w 48
+		dc.l Metal_Data+$1F3C0
+		dc.w 32
+		dc.l Metal_Data+$1F4E0
+		dc.w 144
+
+Metal_Runs16:
+		dc.l Metal_Data+$A620
+		dc.w 16
+		dc.l Metal_Data+$14080
 		dc.w 240
-		dc.l Metal_Data+$124FC
+
+Metal_Runs17:
+		dc.l Metal_Data+$EB40
+		dc.w 112
+		dc.l Metal_Data+$12340
+		dc.w 32
+		dc.l Metal_Data+$EC80
+		dc.w 48
+		dc.l Metal_Data+$12380
+		dc.w 80
+
+Metal_Runs18:
+		dc.l Metal_Data+$EB40
+		dc.w 64
+		dc.l Metal_Data+$15960
+		dc.w 64
+		dc.l Metal_Data+$EC80
+		dc.w 48
+		dc.l Metal_Data+$159E0
+		dc.w 80
+
+Metal_Runs19:
+		dc.l Metal_Data+$12A80
+		dc.w 192
+		dc.l Metal_Data+$D860
+		dc.w 64
+		dc.l Metal_Data+$D920
+		dc.w 16
+
+Metal_Runs20:
+		dc.l Metal_Data+$22DA0
+		dc.w 176
+		dc.l Metal_Data+$1FA80
+		dc.w 16
+
+Metal_Runs21:
+		dc.l Metal_Data+$B460
+		dc.w 80
+		dc.l Metal_Data+$B6C0
+		dc.w 96
+		dc.l Metal_Data+$B5C0
+		dc.w 48
+		dc.l Metal_Data+$B780
+		dc.w 80
+
+Metal_Runs22:
+		dc.l Metal_Data+$B460
+		dc.w 80
+		dc.l Metal_Data+$14C60
+		dc.w 96
+		dc.l Metal_Data+$B5C0
+		dc.w 48
+		dc.l Metal_Data+$14D20
+		dc.w 32
+
+Metal_Runs23:
+		dc.l Metal_Data+$9320
+		dc.w 320
+		dc.l Metal_Data+$9300
+		dc.w 16
+
+Metal_Runs24:
+		dc.l Metal_Data+$9080
+		dc.w 64
+		dc.l Metal_Data+$A220
+		dc.w 208
+		dc.l Metal_Data+$92C0
+		dc.w 48
+
+Metal_Runs25:
+		dc.l Metal_Data+$151A0
+		dc.w 16
+		dc.l Metal_Data+$1C520
+		dc.w 128
+		dc.l Metal_Data+$152E0
+		dc.w 32
+		dc.l Metal_Data+$1C620
+		dc.w 64
+
+Metal_Runs26:
+		dc.l Metal_Data+$10FE0
+		dc.w 16
+		dc.l Metal_Data+$11200
+		dc.w 32
+		dc.l Metal_Data+$11040
+		dc.w 224
+
+Metal_Runs27:
+		dc.l Metal_Data+$1BE60
+		dc.w 16
+		dc.l Metal_Data+$1FE00
+		dc.w 208
+
+Metal_Runs28:
+		dc.l Metal_Data+$1FFA0
+		dc.w 80
+		dc.l Metal_Data+$1FE80
+		dc.w 32
+		dc.l Metal_Data+$20040
+		dc.w 48
+		dc.l Metal_Data+$1FF20
+		dc.w 64
+
+Metal_Runs29:
+		dc.l Metal_Data+$F800
+		dc.w 32
+		dc.l Metal_Data+$13480
+		dc.w 112
+		dc.l Metal_Data+$F940
+		dc.w 32
+		dc.l Metal_Data+$13560
+		dc.w 96
+
+Metal_Runs30:
+		dc.l Metal_Data+$F800
+		dc.w 32
+		dc.l Metal_Data+$13480
+		dc.w 16
+		dc.l Metal_Data+$F8A0
+		dc.w 32
+		dc.l Metal_Data+$178C0
+		dc.w 176
+
+Metal_Runs31:
+		dc.l Metal_Data+$1C220
+		dc.w 80
+		dc.l Metal_Data+$1C440
+		dc.w 112
+		dc.l Metal_Data+$1C3A0
+		dc.w 48
+
+Metal_Runs32:
+		dc.l Metal_Data+$1C220
+		dc.w 208
+		dc.l Metal_Data+$1C400
+		dc.w 32
+
+Metal_Runs33:
+		dc.l Metal_Data+$89C0
+		dc.w 160
+		dc.l Metal_Data+$8C60
+		dc.w 96
+		dc.l Metal_Data+$8BC0
+		dc.w 80
+
+Metal_Runs34:
+		dc.l Metal_Data+$89C0
+		dc.w 160
+		dc.l Metal_Data+$8D20
+		dc.w 96
+		dc.l Metal_Data+$8BC0
+		dc.w 80
+
+Metal_Runs35:
+		dc.l Metal_Data+$1D520
+		dc.w 208
+		dc.l Metal_Data+$CBC0
+		dc.w 16
+
+Metal_Runs36:
+		dc.l Metal_Data+$16540
+		dc.w 64
+		dc.l Metal_Data+$11500
+		dc.w 32
+		dc.l Metal_Data+$165C0
+		dc.w 160
+
+Metal_Runs37:
+		dc.l Metal_Data+$11460
+		dc.w 192
+		dc.l Metal_Data+$11680
+		dc.w 16
+		dc.l Metal_Data+$11600
+		dc.w 64
+
+Metal_Runs38:
+		dc.l Metal_Data+$B4A0
+		dc.w 16
+		dc.l Metal_Data+$FC80
 		dc.w 272
+
+Metal_Runs39:
+		dc.l Metal_Data+$16700
+		dc.w 32
+		dc.l Metal_Data+$16900
+		dc.w 224
+
+Metal_Runs40:
+		dc.l Metal_Data+$13060
+		dc.w 256
+		dc.l Metal_Data+$118A0
+		dc.w 16
+
+Metal_Runs41:
+		dc.l Metal_Data+$1B920
+		dc.w 112
+		dc.l Metal_Data+$1B820
+		dc.w 112
+		dc.l Metal_Data+$1BA00
+		dc.w 16
+
+Metal_Runs42:
+		dc.l Metal_Data+$1C880
+		dc.w 32
+		dc.l Metal_Data+$20780
+		dc.w 128
+		dc.l Metal_Data+$1C9C0
+		dc.w 32
+		dc.l Metal_Data+$20880
+		dc.w 32
+
+Metal_Runs43:
+		dc.l Metal_Data+$12140
+		dc.w 256
+		dc.l Metal_Data+$A800
+		dc.w 16
+
+Metal_Runs44:
+		dc.l Metal_Data+$DB80
+		dc.w 16
+		dc.l Metal_Data+$13EA0
+		dc.w 240
+
+Metal_Runs45:
+		dc.l Metal_Data+$7CA0
+		dc.w 48
+		dc.l Metal_Data+$7F80
+		dc.w 240
+		dc.l Metal_Data+$7EE0
+		dc.w 64
+		dc.l Metal_Data+$8160
+		dc.w 16
+
+Metal_Runs46:
+		dc.l Metal_Data+$163A0
+		dc.w 192
+		dc.l Metal_Data+$16320
+		dc.w 32
+		dc.l Metal_Data+$16520
+		dc.w 16
+		dc.l Metal_Data+$16380
+		dc.w 16
+
+Metal_Runs47:
+		dc.l Metal_Data+$7480
+		dc.w 256
+		dc.l Metal_Data+$6D80
+		dc.w 64
+		dc.l Metal_Data+$7680
+		dc.w 48
 
 Metal_Colours:
 		dc.w $E66, $A44, $822, $008

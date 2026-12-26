@@ -246,6 +246,7 @@ DCRSDK_BSTitle:
 		dbf	d0,.palette
 		clearRAM	Sprite_table_input,(Sprite_table_input_end-Sprite_table_input)
 		clearRAM	Player_1,(Kos_decomp_buffer-Player_1)
+		jsr	(DCRSDK_LabelBS).l
 		jsr	(Init_SpriteTable).l
 		clr.w	(Current_zone_and_act).w
 		move.l	#Obj_SpheresTitle_4DA30,(Player_2).w
@@ -344,6 +345,7 @@ DCRSDK_BSTitle:
 		jsr	(sub_4CC96).l			; the heading scrolls
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
+		jsr	(DCRSDK_TitleBack).l
 		jsr	(Process_Kos_Module_Queue).l
 		tst.w	(Demo_timer).w
 		beq.s	.demo
@@ -435,6 +437,7 @@ BSTitle_OpenMenu:
 		move.l	(a0),(a1)+
 		move.l	(a0)+,(a2)+
 		dbf	d0,.palette
+		jsr	(DCRSDK_LabelBSMenu).l
 		move.l	#ArtUnc_BSCredit,d1
 		move.w	#tiles_to_bytes(BSMENU_ART_TILE),d2
 		move.w	#tiles_to_bytes(8+6)/2,d3

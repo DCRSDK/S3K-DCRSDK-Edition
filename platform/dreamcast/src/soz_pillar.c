@@ -1,6 +1,7 @@
 /* SOZ floating pillars: ROM-selected shape/hazard and all seven motion forms. */
 #include "s3k_soz.h"
 #include "dcrsdk_extras.h"
+#include "s3k_rom_symbols.h"
 #define R(a) (m->ram+((a)&65535u))
 #define TRY(e) do{S3kResult r=(e);if(r!=S3K_OK)return r;}while(0)
 S3kResult s3k_soz_pillar_motion(S3kMemory *m,uint32_t a,uint32_t code){
@@ -18,6 +19,22 @@ S3kResult s3k_soz_pillar_motion(S3kMemory *m,uint32_t a,uint32_t code){
     uint32_t origin=a+(vertical?70u:68u),position=a+(vertical?20u:16u);
     s3k_put16(R(position),(uint16_t)(s3k_be16(R(origin))+delta));return S3K_OK;
 }
+/* TONGARA-EXTRAS: SOZ PILLAR AND WALL. In act 1 a pillar floats right behind the top of a tall wall. The wall's
+ * rounded lip moves a player going up it four pixels in for a frame, which is just enough to touch the pillar's side,
+ * and that takes all their speed as walking into it would: they stop dead and slide back down. */
+#if DCRSDK_FIX_SOZ_PILLAR
+typedef struct{int climbing;uint16_t ground_speed;}Climb;
+static Climb going_up_a_wall(S3kMemory *m,uint32_t player){
+    const uint8_t *p=R(player);
+    Climb climb={!(p[42]&2u)&&((p[38]+32u)&64u)&&(p[26]&128u),s3k_be16(p+28u)};    /* on the ground, on a wall, moving up */
+    return climb;
+}
+static void keep_going_up(S3kMemory *m,uint32_t player,Climb climb){
+    uint8_t *p=R(player);
+    if(!climb.climbing||(p[42]&2u)||s3k_be16(p+28u))return;
+    s3k_put16(p+28u,climb.ground_speed);p[42]&=(uint8_t)~32u;                       /* and not pushing it */
+}
+#endif
 S3kResult s3k_soz_pillar_call(S3kMemory *m,uint32_t code,uint32_t a,S3kZ80Bus bus,void *user,int *handled){
     if(!m||!handled)return S3K_BAD_ARGUMENT;
     *handled=1;
@@ -33,7 +50,14 @@ S3kResult s3k_soz_pillar_call(S3kMemory *m,uint32_t code,uint32_t a,S3kZ80Bus bu
     cpu_time(16,16,16);                                                             /* TONGARA-EXTRAS: 68000 time: move.w, movea.l, jsr */
     TRY(s3k_soz_pillar_motion(m,a,s3k_be32(R(a+48u))));
     cpu_time(8,4,12,8,4,12,4,4,20);                                                 /* TONGARA-EXTRAS: 68000 time: move.w to jsr SolidObjectFull */
+#if DCRSDK_FIX_SOZ_PILLAR
+    const int fixed=dcrsdk_feature(m,DCRSDK_FEATURE_FIX_SOZ_PILLAR);
+    const Climb first_player=going_up_a_wall(m,S3K_RAM_PLAYER_1),second_player=going_up_a_wall(m,S3K_RAM_PLAYER_2);
+#endif
     S3kSolidResult solid;TRY(s3k_solid_object_full(m,a,(uint16_t)(*R(a+7u)+11u),*R(a+6u),(uint16_t)(*R(a+6u)+1u),previous_x,0,bus,user,&solid));
+#if DCRSDK_FIX_SOZ_PILLAR
+    if(fixed){keep_going_up(m,S3K_RAM_PLAYER_1,first_player);keep_going_up(m,S3K_RAM_PLAYER_2,second_player);}
+#endif
     unsigned contacts=(solid.d6>>16)&*R(a+52u);
     cpu_time(4,12,contacts?10:8);                                                   /* TONGARA-EXTRAS: 68000 time: swap, and.b, bne.s */
     if(contacts){unsigned first=*R(a+34u)==1?16:4,second=*R(a+34u)==1?32:8;

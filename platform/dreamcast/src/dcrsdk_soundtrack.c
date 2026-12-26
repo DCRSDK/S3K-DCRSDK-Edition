@@ -240,7 +240,7 @@ S3kResult dcrsdk_soundtrack(S3kMemory *memory, uint8_t *value)
         all_clear_on = 0;
     int all_clear = dcrsdk_feature_value(memory, DCRSDK_FEATURE_BIG_ARMS_ALL_CLEAR);
     if (song == ACT_CLEAR && dcrsdk_edition_on(memory) && all_clear != DCRSDK_ALL_CLEAR_OFF &&
-        ram_word(memory, S3K_RAM_CURRENT_ZONE) == LAUNCH_BASE_2) {
+        ram_word(memory, S3K_RAM_APPARENT_ZONE_AND_ACT) == LAUNCH_BASE_2) {   /* as shown: act 2 is loaded by act 1's tally */
         *value = ALL_CLEAR;
         all_clear_on = 1;
         return set_entry(memory, ALL_CLEAR, all_clear == DCRSDK_ALL_CLEAR_S3K ? all_clear_own : all_clear_sonic_3);

@@ -100,6 +100,9 @@ S3kResult s3k_ssz2_background_deform(S3kMemory *m){
 S3kResult s3k_ssz2_background_init(S3kVdp *v,S3kTileDraw *draw){
     if(!v||!v->memory||!draw)return S3K_BAD_ARGUMENT;
     S3kMemory *m=v->memory;s3k_put32(R(0xffffee9cu),0);
+#if S3K_TONGARA_EXTRAS
+    s3k_put32(R(0xffffee9cu),dcrsdk_knuckles_scene_island(m));                       /* TONGARA-EXTRAS: the level select's CREDITS as Knuckles */
+#endif
     cpu_time(24,18);                                                                /* TONGARA-EXTRAS: 68000 time: clr.l, jsr sub_58D3E */
     TRY(s3k_ssz2_background_scroll(m));uint16_t x,y;
     cpu_time(20);                                                                   /* TONGARA-EXTRAS: 68000 time: jsr Reset_TileOffsetPositionEff */
