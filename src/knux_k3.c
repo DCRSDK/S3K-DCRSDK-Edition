@@ -400,7 +400,11 @@ S3kResult s3k_knux_animate(S3kMemory *m,uint32_t object) {
         if (!expired) cpu_time(16);                                                 /* TONGARA-EXTRAS: 68000 time: rts */
         o[4]=(uint8_t)((o[4]&0xfcu)|(o[42]&1u));
         o[36]--;if (!(o[36]&0x80u)) return S3K_OK;
-        uint16_t d2=s3k_be16(o+28);if (d2&0x8000u) d2=(uint16_t)(0u-d2);
+        uint16_t d2=s3k_be16(o+28);
+#if DCRSDK_CD_MOVES
+        d2=dcrsdk_cd_spin_dash_speed(m,object,d2);   /* TONGARA-EXTRAS: SPIN DASH: SONIC CD */
+#endif
+        if (d2&0x8000u) d2=(uint16_t)(0u-d2);
         cpu_time(12,(s3k_be16(o+28)&0x8000u)?8:10);                                 /* TONGARA-EXTRAS: 68000 time: move.w, bpl.s */
         if (s3k_be16(o+28)&0x8000u) cpu_time(4);                                    /* TONGARA-EXTRAS: 68000 time: neg.w */
         cpu_time(12,8,d2>=0x600u?10:8);                                             /* TONGARA-EXTRAS: 68000 time: lea, cmpi.w, bhs.s */

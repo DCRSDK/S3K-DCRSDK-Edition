@@ -71,6 +71,9 @@ static const char *const emeralds[] = {
 };
 static const char *const tails_assists[] = { "OFF", "ENDLESS", "TIRES" };
 static const char *const tails_assist_styles[] = { "SONIC3", "HYBRID", "MANIA" };   /* TONGARA-EXTRAS: as DCRSDK_TAILS_ASSIST_STYLE_* */   /* TONGARA-EXTRAS: as DCRSDK_TAILS_ASSIST_* */
+#if DCRSDK_FIX_SUPER_SONIC_SPRITES
+static const char *const super_sprites[] = { "HARDWARE", "FIXED", "ORIGINS" };   /* TONGARA-EXTRAS: as DCRSDK_SUPER_SPRITES_* */
+#endif
 static const char *const fixes[] = { "HARDWARE", "DCRSDK" };   /* 1 is the fixed game */
 static const char *const fixes_origins[] = { "HARDWARE", "DCRSDK", "ORIGINS" };   /* TONGARA-EXTRAS: 2 is Sonic Origins' fix */
 static const char *const paces[] = { "DCRSDK", "HARDWARE" };   /* 1 is the console's pace */
@@ -90,7 +93,11 @@ static uint8_t option[DCRSDK_FEATURE_COUNT] = {
     [DCRSDK_FEATURE_TITLE_BACK_LABEL] = 1,           /* TONGARA-EXTRAS */
     [DCRSDK_FEATURE_TAILS_ASSIST_STYLE] = DCRSDK_TAILS_ASSIST_STYLE_HYBRID,   /* TONGARA-EXTRAS */   /* TONGARA-EXTRAS: on, as in the game */
     [DCRSDK_FEATURE_PEEL_OUT] = 1,
+#if DCRSDK_FIX_SUPER_SONIC_SPRITES
+    [DCRSDK_FEATURE_SUPER_SPRITES] = DCRSDK_SUPER_SPRITES_ORIGINS,   /* TONGARA-EXTRAS */
+#else
     [DCRSDK_FEATURE_SUPER_SPRITES] = 1,
+#endif
     [DCRSDK_FEATURE_IDLE_ANIMATIONS] = 1,            /* TONGARA-EXTRAS */
     [DCRSDK_FEATURE_EGGROBO_ART] = 1,
 #if DCRSDK_FM_MIX
@@ -131,7 +138,7 @@ static uint8_t option[DCRSDK_FEATURE_COUNT] = {
     [DCRSDK_FEATURE_SECRET_ROOMS] = 1,               /* TONGARA-EXTRAS */
     [DCRSDK_FEATURE_FIX_S_MONITOR_RINGS] = 1,        /* TONGARA-EXTRAS */
     [DCRSDK_FEATURE_FIX_AIZ2_CAMERA_LOCK] = 1,       /* TONGARA-EXTRAS */
-    [DCRSDK_FEATURE_FIX_SUPER_SONIC_SPRITES] = 1,    /* TONGARA-EXTRAS */
+    [DCRSDK_FEATURE_FIX_SHOES_IN_WATER] = 1,         /* TONGARA-EXTRAS */
     [DCRSDK_FEATURE_FIX_DEMO_END_SOUND] = 1,         /* TONGARA-EXTRAS */
     [DCRSDK_FEATURE_LBZ_ENDING] = 1                  /* TONGARA-EXTRAS */
 };
@@ -153,7 +160,11 @@ static const struct {
     { "ALL_EMERALDS_SCREEN", completions, 3, &completion },
     { "DROP_DASH", on_off, 2, &option[DCRSDK_FEATURE_DROP_DASH] },
     { "PEEL_OUT", peel_outs, 3, &option[DCRSDK_FEATURE_PEEL_OUT] },                 /* TONGARA-EXTRAS: SONIC_CD too */
+#if DCRSDK_FIX_SUPER_SONIC_SPRITES
+    { "SUPER_SONIC_SPRITES", super_sprites, 3, &option[DCRSDK_FEATURE_SUPER_SPRITES] },   /* TONGARA-EXTRAS */
+#else
     { "ORIGINS_SUPER_SPRITES", on_off, 2, &option[DCRSDK_FEATURE_SUPER_SPRITES] },
+#endif
     { "ORIGINS_EGGROBO", on_off, 2, &option[DCRSDK_FEATURE_EGGROBO_ART] },
 #if DCRSDK_FM_MIX
     { "FM_MIX", fm_mixes, 3, &option[DCRSDK_FEATURE_EXPANDED_AUDIO] },
@@ -231,13 +242,13 @@ static const struct {
     { "SECRET_ROOMS", fixes, 2, &option[DCRSDK_FEATURE_SECRET_ROOMS] }, /* TONGARA-EXTRAS */
     { "FIX_S_MONITOR_RINGS", fixes, 2, &option[DCRSDK_FEATURE_FIX_S_MONITOR_RINGS] }, /* TONGARA-EXTRAS */
     { "FIX_AIZ2_CAMERA_LOCK", fixes, 2, &option[DCRSDK_FEATURE_FIX_AIZ2_CAMERA_LOCK] }, /* TONGARA-EXTRAS */
-    { "FIX_SUPER_SONIC_SPRITES", fixes, 2, &option[DCRSDK_FEATURE_FIX_SUPER_SONIC_SPRITES] }, /* TONGARA-EXTRAS */
     { "GIANT_RING_GLOW", on_off, 2, &option[DCRSDK_FEATURE_GIANT_RING_GLOW] }, /* TONGARA-EXTRAS */
     { "CNZ_MUSIC", prototypes, 2, &option[DCRSDK_FEATURE_CNZ_MUSIC] },
     { "ICZ_MUSIC", prototypes, 2, &option[DCRSDK_FEATURE_ICZ_MUSIC] },
     { "LBZ_MUSIC", prototypes, 2, &option[DCRSDK_FEATURE_LBZ_MUSIC] },
     { "COMPETITION_MUSIC", prototypes, 2, &option[DCRSDK_FEATURE_COMPETITION_MUSIC] },
     { "TIME_OVER", time_over, 2, &option[DCRSDK_FEATURE_NO_TIME_OVER] }, /* TONGARA-EXTRAS */
+    { "FIX_SHOES_IN_WATER", fixes, 2, &option[DCRSDK_FEATURE_FIX_SHOES_IN_WATER] }, /* TONGARA-EXTRAS */
     { "FIX_DEMO_END_SOUND", fixes, 2, &option[DCRSDK_FEATURE_FIX_DEMO_END_SOUND] }, /* TONGARA-EXTRAS */
     { "PLAY_AS_AMY", on_off, 2, &option[DCRSDK_FEATURE_PLAY_AS_AMY] },   /* AMY: last, as in DcrsdkFeature */
     { "PLAY_AS_METAL", on_off, 2, &option[DCRSDK_FEATURE_PLAY_AS_METAL] },   /* METAL SONIC */
@@ -247,6 +258,7 @@ static const struct {
     { "TAILS_ASSIST_STYLE", tails_assist_styles, 3, &option[DCRSDK_FEATURE_TAILS_ASSIST_STYLE] },   /* TONGARA-EXTRAS */   /* TONGARA-EXTRAS: off by default */
     { "LAUNCH_BASE_ENDING", lbz_endings, 2, &option[DCRSDK_FEATURE_LBZ_ENDING] },   /* TONGARA-EXTRAS */
     { "SPIN_DASH_SOUNDS", move_sounds, 2, &option[DCRSDK_FEATURE_CD_MOVE_SOUNDS] },   /* TONGARA-EXTRAS */
+    { "CAMERA", move_sounds, 2, &option[DCRSDK_FEATURE_CD_CAMERA] },   /* TONGARA-EXTRAS */
     { "SPIN_DASH", spin_dashes, 3, &option[DCRSDK_FEATURE_SPIN_DASH] },    /* TONGARA-EXTRAS */
 };
 #define SETTING_COUNT (sizeof settings / sizeof settings[0])
@@ -319,6 +331,18 @@ static void read_line(const char *line, const char *end)
         option[DCRSDK_FEATURE_PEEL_OUT] = DCRSDK_PEEL_OUT_DCRSDK;
         return;
     }
+#if DCRSDK_FIX_SUPER_SONIC_SPRITES   /* TONGARA-EXTRAS: an older file's two lines, this one first */
+    if (same_text(name, "ORIGINS_SUPER_SPRITES")) {
+        if (same_text(value, "OFF"))
+            option[DCRSDK_FEATURE_SUPER_SPRITES] = DCRSDK_SUPER_SPRITES_FIXED;
+        return;
+    }
+    if (same_text(name, "FIX_SUPER_SONIC_SPRITES")) {
+        if (same_text(value, "HARDWARE") && option[DCRSDK_FEATURE_SUPER_SPRITES] == DCRSDK_SUPER_SPRITES_FIXED)
+            option[DCRSDK_FEATURE_SUPER_SPRITES] = DCRSDK_SUPER_SPRITES_HARDWARE;
+        return;
+    }
+#endif
     if (same_text(name, "SONIC_BIG_ARM_ROUTE")) {   /* an older file's line: ON was S3&K's Big Arm */
         if (same_text(value, "ON") || same_text(value, "OFF"))
             option[DCRSDK_FEATURE_BIG_ARM_ROUTE] = same_text(value, "ON") ? DCRSDK_BIG_ARM_ROUTE_S3K : DCRSDK_BIG_ARM_ROUTE_OFF;

@@ -79,6 +79,22 @@ the Mega Drive patch needs the 4 MB ROM. ROM hacks and `.smd` files won't work.
 
 ## What's new
 
+### In v1.0.1
+
+- **Super Sonic's sprites** now have three choices, in **SUPER SONIC SPRITES**: the original's (HARDWARE), the original's
+  with the mistakes fixed (FIXED), and Sonic Origins' (ORIGINS). The Origins ones no longer shake or lose their edges.
+- **Sonic CD's Spin Dash** now stays on the ground and spins properly as it charges, and works for Tails too. Set
+  **SPIN DASH** to SONIC CD.
+- **Sonic CD's camera**, which moves ahead at top speed to show what's coming. Set **CAMERA** to SONIC CD.
+- **Speed shoes** keep their speed when you come out of the water, which they lost in the original game. For the original
+  way, set **SPEED SHOES IN WATER** to HARDWARE.
+- **The level select** is spaced out better. With **LAUNCH BASE ENDING** set to ORIGINS, it also has a HALFWAY POINT, which
+  plays the Death Egg falling onto Angel Island and then starts Mushroom Hill.
+- **The Super Peel Out's** pictures stay steady.
+- **The ROM from Steam's** SEGA Mega Drive and Genesis Classics now works.
+
+### In v1.0
+
 - **More moves for Sonic:** the Drop Dash and the Super Peel Out, alongside the Insta-Shield and Spin Dash.
 - **Sonic CD's moves:** its own Spin Dash and Super Peel Out, and their sounds, if you prefer them.
 - **More for Tails:** Super and Hyper Tails when he plays alone, and Tails can carry Sonic without a second player.

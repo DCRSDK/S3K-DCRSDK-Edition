@@ -62,7 +62,10 @@ S3kResult s3k_origins_load(S3kMemory *m,uint32_t a,uint8_t frame) {
     uint8_t *o=RAM(m,a);unsigned index=frame;
     uint32_t old_map=s3k_be32(o+12);
     /* Super forms use the Origins Super sprites; normal Sonic only uses Origins art for peel-out poses. */
-#if S3K_TONGARA_EXTRAS
+#if DCRSDK_FIX_SUPER_SONIC_SPRITES   /* TONGARA-EXTRAS: SUPER SONIC SPRITES */
+    if (*RAM(m,S3K_RAM_SUPER_FLAG)?dcrsdk_feature_value(m,DCRSDK_FEATURE_SUPER_SPRITES)!=DCRSDK_SUPER_SPRITES_ORIGINS:
+        !dcrsdk_feature(m,DCRSDK_FEATURE_PEEL_OUT)) {
+#elif S3K_TONGARA_EXTRAS
     if (!dcrsdk_feature(m,*RAM(m,S3K_RAM_SUPER_FLAG)?DCRSDK_FEATURE_SUPER_SPRITES:DCRSDK_FEATURE_PEEL_OUT)) { /* TONGARA-EXTRAS: feature toggle */
 #else
     if (m->vanilla_mode) {

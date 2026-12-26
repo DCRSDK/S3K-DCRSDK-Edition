@@ -271,8 +271,8 @@ rm-elf:
 	-rm -f s3k-dc*.elf
 
 # TONGARA-EXTRAS: room before KallistiOS's code: see tail_pad.s (0: none, the link as it was)
-TAIL_PAD ?= 6416
-DATA_PAD ?= 2368
+TAIL_PAD ?= 1008
+DATA_PAD ?= 1100
 ifneq ($(TAIL_PAD),0)
 TAIL_OBJ = $(OBJ_DIR)/tail_pad.o
 TAIL_LINK = $(TAIL_OBJ) -Wl,-u,_dc_tail_pad
@@ -301,15 +301,17 @@ MKDCDISC ?= $(if $(wildcard tools/mkdcdisc-safe.exe),tools/mkdcdisc-safe.exe,mkd
 # TONGARA-EXTRAS: the product number in the disc's header (10 characters at most), the same for every release:
 # menus find the game's artwork by it. mkdcdisc makes up a new one each time if it is not given.
 PRODUCT ?= S3K-DCRSDK
-# and its title, author and release date there (TONGARA-EXTRAS)
-DISC_TITLE ?= SONIC 3 & KNUCKLES - DCRSDK EDITION (V1.0)
+# and its title, author, release date and version there (TONGARA-EXTRAS); V1.001 is v1.0.1
+DISC_TITLE ?= SONIC 3 & KNUCKLES - DCRSDK EDITION (V1.0.1)
 DISC_AUTHOR ?= DCRSDK
-DISC_DATE ?= 20261225
+DISC_DATE ?= 20261226
+DISC_VERSION ?= V1.001
 cdi: $(BOOTBIN)
 	mkdir -p disc
 	python3 tools/compress_music.py
 	python3 tools/prepare_music.py
 	$(MKDCDISC) -b $(BOOTBIN) -D disc -o $(CDI) -N -n "$(DISC_TITLE)" -a "$(DISC_AUTHOR)" -r $(DISC_DATE) -s "$(PRODUCT)"
+	python3 tools/set_disc_version.py $(CDI) $(DISC_VERSION)
 	python3 tools/check_music_disc.py $(CDI)
 	python3 tools/check_disc_files.py $(CDI)
 

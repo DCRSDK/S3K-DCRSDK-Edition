@@ -49,6 +49,9 @@ static S3kResult camera_x(S3kMemory *m,const S3kCameraTracking *s,int competitio
     } else TRY(word(m,s->object+16,&x));
     uint16_t wrap=s3k_be16(RAM(m,S3K_RAM_X_WRAP));
     uint16_t relative=(uint16_t)(x-old);if (competition) relative&=wrap;
+#if DCRSDK_CD_MOVES
+    if (!competition) relative=(uint16_t)(relative+(unsigned)dcrsdk_cd_camera(m));  /* TONGARA-EXTRAS: SONIC CD CAMERA */
+#endif
     uint16_t movement=(uint16_t)(relative-144u);
     if (competition) cpu_time(12,8,4);else cpu_time(8);                             /* TONGARA-EXTRAS: 68000 time: move.w, sub.w, and.w; or sub.w */
     cpu_time(8,s3k_signed16(relative)<144?10:8);                                    /* TONGARA-EXTRAS: 68000 time: subi.w, blt.s */

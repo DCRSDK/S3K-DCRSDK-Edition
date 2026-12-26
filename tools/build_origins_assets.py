@@ -24,6 +24,22 @@ for c in cells:
  if end==y1 and top==y0:continue
  top=top if top<y0 else old[1];end=end if end>y1 else old[3]
  ys,xs=np.where(sheet[top:end,x0:x1]);c['crop']=[x0+int(xs.min()),top,x0+int(xs.max())+1,end];hanging[old]=c['crop']
+# TONGARA-EXTRAS: spikes and hands that poke out of a picture's box at the sides belong to it too: what is joined to it out to SIDE
+# columns, up to the next box. Kept apart from the crop, which places the picture, so that nothing else of it moves.
+SIDE=8;in_a_box=np.zeros(sheet.shape,bool);sides={}
+for c in cells:x0,y0,x1,y1=c['box'];in_a_box[y0:y1,x0:x1]=True
+for c in cells:
+ x0,y0,x1,y1=c['box'];left=right=0
+ for step in (-1,1):
+  edge=x0 if step<0 else x1-1;rows=sheet[y0:y1,edge]!=0;reach=0
+  while reach<SIDE and 0<=edge+(reach+1)*step<sheet.shape[1]:
+   column=edge+(reach+1)*step;near=rows|np.append(rows[1:],False)|np.append(False,rows[:-1])
+   rows=(sheet[y0:y1,column]!=0)&~in_a_box[y0:y1,column]&near
+   if not rows.any():break
+   reach+=1
+  if step<0:left=reach
+  else:right=reach
+ if left or right:sides[tuple(c['crop'])]=(x0-left if left else c['crop'][0],x1+right if right else c['crop'][2])
 overrides={}
 def seq(start,values):
  for j,v in enumerate(values):overrides[start+j]=(v,0)
@@ -38,6 +54,32 @@ seq(0x3d,list(range(179,191)));seq(0x5c,[323,324,325,326,327,328,322]);seq(0x63,
 # FBZ2's spider crane sets animation $0E, which holds frame $C8.
 # The supplied grab reference exactly matches cell 171, not adjacent cell 170.
 overrides[0xc8]=(171,0)
+# TONGARA-EXTRAS: RIGHT_DRAWINGS: moves that had a neighbouring drawing where the sheet has the game's own pose: hands up,
+# hanging by bare hands as he turns, balancing, turning on the floor, and hanging from a bar as he turns. False: as they were.
+RIGHT_DRAWINGS=True
+if RIGHT_DRAWINGS:
+ seq(0x63,[141]);seq(0x80,[108,109,110,111,112,107]);seq(0x94,[138,141]);seq(0xa1,[85,86,87])
+ seq(0xc8,list(range(171,179)));seq(0xe4,[125,126,127,128,132,134,135])
+# TONGARA-EXTRAS: PLACED_AS_THE_GAME puts each picture where the game's own frame has the same drawing: every place within
+# nine pixels is tried, and the one where the two pictures agree best is taken when they are surely the same drawing. Where the drawing
+# is a new one, its 48x48 box on the sheet goes at the place all the others have, 24 left of his middle and 28 above it.
+# False: as it was, centred by the picture's own width and height, which arms, feet and spikes change, so he shook.
+PLACED_AS_THE_GAME=True;REACH=9;SHEET_BOX=(-24,-28);SURE=.45;SAME_DRAWING=.62;CLEARLY=.07;STANDING=(0xba,0xbb,0xbc)
+def placed_as_the_game(i,v,a,cell):
+ h,w=a.shape;y0,x0=v['y']+40,v['x']+40;tried=[]
+ for dy in range(-REACH,REACH+1):
+  for dx in range(-REACH,REACH+1):
+   y,x=y0+dy,x0+dx
+   if y<0 or x<0 or y+h>80 or x+w>80:continue
+   b=np.zeros((80,80),np.uint8);b[y:y+h,x:x+w]=a;either=(b!=0)|(native[i]!=0)
+   tried.append((float((b!=native[i])[either].mean()),abs(dx)+abs(dy),dx,dy))
+ best=min(tried);rest=min(p[0] for p in tried if abs(p[2]-best[2])+abs(p[3]-best[3])>1)
+ if native[i].any() and (best[0]<=SURE or best[0]<=SAME_DRAWING and rest-best[0]>=CLEARLY) and i not in STANDING:return v['x']+best[2],v['y']+best[3],'game'
+ box=cell['box']
+ if v.get('manual') and not v['rotation'] and box[2]-box[0]==48 and box[3]-box[1]==48:
+  x,y=SHEET_BOX[0]+v['source'][0]-box[0],SHEET_BOX[1]+v['source'][1]-box[1]
+  if 0<=y+40 and y+40+h<=80 and 0<=x+40 and x+40+w<=80:return x,y,'sheet'
+ return v['x'],v['y'],'as it was'
 frames=[]
 for i,v in enumerate(manifest):
  if not v:frames.append(np.zeros((80,80),np.uint8));continue
@@ -50,7 +92,12 @@ for i,v in enumerate(manifest):
  if tuple(v['source']) in hanging:      # a picture placed by matching: its top left stays where it was
   old=v['source'];new=hanging[tuple(old)];turn=v['rotation']%4;left,up,right,down=old[0]-new[0],old[1]-new[1],new[2]-old[2],new[3]-old[3]
   v['x']-=(left,up,right,down)[turn];v['y']-=(up,right,down,left)[turn];v['source']=new
- box=v['source'];a=np.rot90(sheet[box[1]:box[3],box[0]:box[2]],v['rotation']);h,w=a.shape;b=np.zeros((80,80),np.uint8);x=v['x']+40;y=v['y']+40;b[y:y+h,x:x+w]=a;frames.append(b)
+ box=v['source'];a=np.rot90(sheet[box[1]:box[3],box[0]:box[2]],v['rotation'])
+ if PLACED_AS_THE_GAME:v['x'],v['y'],v['placed_by']=placed_as_the_game(i,v,a,cells[v['cell']])
+ if tuple(box) in sides:
+  assert v['rotation']==0,i
+  x0,x1=sides[tuple(box)];v['x']-=box[0]-x0;v['source']=box=[x0,box[1],x1,box[3]];a=sheet[box[1]:box[3],x0:x1]
+ h,w=a.shape;b=np.zeros((80,80),np.uint8);x=v['x']+40;y=v['y']+40;b[y:y+h,x:x+w]=a;frames.append(b)
 # The eight peel-out poses, with each foot planted on the normal standing baseline.
 normal=indexed('sonic-sheet.png');ncells=json.loads((out/'sonic-cells.json').read_text());peels=[]
 # TONGARA-EXTRAS: PEEL_AS_THE_SHEET places each pose by its box on the sheet, where the body keeps still and only the

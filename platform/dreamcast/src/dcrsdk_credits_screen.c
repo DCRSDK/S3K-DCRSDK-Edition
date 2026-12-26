@@ -50,7 +50,7 @@ static const uint16_t text_palette[16] = { 0, 0xeee, 0x444, 0x0ee, 0x046, 0xea6,
 typedef struct { uint8_t y, colour; const char *text; } CreditLine;
 static const CreditLine credit_lines[] = {
     { 8, WHITE, "SONIC THE HEDGEHOG 3 & KNUCKLES" },
-    { 16, WHITE, "DCRSDK EDITION V1.0 (2026.12.25)" },
+    { 16, WHITE, "DCRSDK EDITION V1.0.1 (2026.12.26)" },
     { 36, BLUE, PORT_NAME " PORT CREDITS" },
     { 56, YELLOW, "PROJECT LEAD" },
     { 64, WHITE, "DCRSDK" },
@@ -94,32 +94,55 @@ static S3kResult put_character(S3kVdp *vdp, char c, unsigned to, unsigned colour
     return S3K_OK;
 }
 
-/* A line's words, centred, as sprites up to four characters wide. A space between
- * two words in the same sprite is an empty tile (fewer sprites: the table holds 80); others are left out */
-static S3kResult put_line(S3kVdp *vdp, const CreditLine *line, unsigned *tile, unsigned *sprites)
+/* A line's character so many places from the left of the line it is drawn with: a space where it has none */
+static char character_at(const char *text, unsigned indent, unsigned at)
+{
+    return text && at >= indent && at - indent < strlen(text) ? text[at - indent] : ' ';
+}
+
+/* The line right under this one, if the same sprites can hold it: one row down, in the same colour, no longer, and its
+ * characters centred straight under this one's */
+static const char *line_under(const CreditLine *line, const CreditLine *next)
+{
+    size_t length = strlen(line->text), under = strlen(next->text);
+    int fits = next->y == line->y + 8u && next->colour == line->colour && under <= length && !((length - under) & 1u);
+    return fits ? next->text : NULL;
+}
+
+/* A line's words, centred, as sprites up to four characters wide, and two high where there are words of the line under
+ * it (NULL: none). A space between two words in the same sprite is an empty tile (fewer sprites: the table holds 80);
+ * others are left out */
+static S3kResult put_line(S3kVdp *vdp, const CreditLine *line, const char *under, unsigned *tile, unsigned *sprites)
 {
     unsigned length = (unsigned)strlen(line->text), left = (SCREEN_WIDTH - 8u * length) / 2u;
+    unsigned indent = under ? (length - (unsigned)strlen(under)) / 2u : 0;
     for (unsigned at = 0; at < length;) {
-        if (line->text[at] == ' ') {
+        if (line->text[at] == ' ' && character_at(under, indent, at) == ' ') {
             at++;
             continue;
         }
-        unsigned cells = 0;
-        while (cells < SPRITE_CELLS && at + cells < length) {
-            TRY(put_character(vdp, line->text[at + cells], *tile + cells, line->colour));
-            cells++;
+        unsigned cells = 0, rows = 1;
+        for (unsigned i = 0; i < SPRITE_CELLS && at + i < length; i++) {
+            int below = character_at(under, indent, at + i) != ' ';
+            if (below)
+                rows = 2;
+            if (below || line->text[at + i] != ' ')
+                cells = i + 1u;
         }
-        while (line->text[at + cells - 1u] == ' ')
-            cells--;
+        for (unsigned i = 0; i < cells; i++) {       /* a sprite's tiles go down, then across */
+            TRY(put_character(vdp, line->text[at + i], *tile + i * rows, line->colour));
+            if (rows == 2)
+                TRY(put_character(vdp, character_at(under, indent, at + i), *tile + i * rows + 1u, line->colour));
+        }
         if (*sprites == SPRITES)
             return S3K_BAD_ARGUMENT;
         uint8_t *sprite = RAM(vdp->memory, S3K_RAM_SPRITE_TABLE) + 8u * *sprites;
         s3k_put16(sprite, (uint16_t)(line->y + 128u));
-        sprite[2] = (uint8_t)((cells - 1u) << 2);
+        sprite[2] = (uint8_t)((cells - 1u) << 2 | (rows - 1u));
         sprite[3] = (uint8_t)(++*sprites);
         s3k_put16(sprite + 4, (uint16_t)(TEXT_PRIORITY | TEXT_LINE << 13 | *tile));
         s3k_put16(sprite + 6, (uint16_t)(left + 8u * at + 128u));
-        *tile += cells;
+        *tile += cells * rows;
         at += cells;
     }
     return S3K_OK;
@@ -180,8 +203,13 @@ static S3kResult draw_credits(S3kGameHost *host)
     TRY(begin(host));
     TRY(dcrsdk_options_load_font(vdp));
     unsigned tile = TEXT_TILES, sprites = 0;
-    for (unsigned i = 0; i < sizeof credit_lines / sizeof *credit_lines; i++)
-        TRY(put_line(vdp, &credit_lines[i], &tile, &sprites));
+    const unsigned lines = sizeof credit_lines / sizeof *credit_lines;
+    for (unsigned i = 0; i < lines; i++) {
+        const char *under = i + 1u < lines ? line_under(&credit_lines[i], &credit_lines[i + 1u]) : NULL;
+        TRY(put_line(vdp, &credit_lines[i], under, &tile, &sprites));
+        if (under)
+            i++;                         /* drawn with the line over it */
+    }
     return finish(vdp, sprites, &dare, text_palette);
 }
 

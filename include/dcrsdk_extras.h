@@ -293,12 +293,15 @@ uint32_t dcrsdk_rom_crc32(uint8_t *rom, size_t size);
 #define DCRSDK_FIX_FBZ2_EGGMAN_SWING S3K_TONGARA_EXTRAS
 #endif
 
-/* TONGARA-EXTRAS: BUG FIXES: SUPER SONIC SPRITES, one piece of six Super Sonic frames (balancing,
- * standing, transforming) sits a pixel or two out of line with the rest of him and is drawn back
- * in line. Only the game's own Super Sonic art, not the Origins art (src/dcrsdk_objects.c).
- * Off: no such line. */
+/* TONGARA-EXTRAS: VISUALS: SUPER SONIC SPRITES, in place of ORIGINS SUPER SPRITES: ORIGINS; FIXED, the
+ * game's own sprites with one piece of six frames (balancing, standing, transforming) drawn back in line
+ * by a pixel or two (src/dcrsdk_objects.c) and the third standing picture (src/dcrsdk_idle.c); or HARDWARE,
+ * just as the game has them. Off: ORIGINS SUPER SPRITES, ON or OFF. */
 #ifndef DCRSDK_FIX_SUPER_SONIC_SPRITES
 #define DCRSDK_FIX_SUPER_SONIC_SPRITES S3K_TONGARA_EXTRAS
+#endif
+#if DCRSDK_FIX_SUPER_SONIC_SPRITES
+enum { DCRSDK_SUPER_SPRITES_HARDWARE, DCRSDK_SUPER_SPRITES_FIXED, DCRSDK_SUPER_SPRITES_ORIGINS };
 #endif
 
 /* TONGARA-EXTRAS: VISUALS: IDLE ANIMATIONS, left alone Sonic falls asleep (frames the game has and never
@@ -347,6 +350,13 @@ uint32_t dcrsdk_rom_crc32(uint8_t *rom, size_t size);
 /* TONGARA-EXTRAS: DEMO END SOUND (BUG FIXES): a sound effect still playing as a demo ends (Hydrocity's
  * water, say) carries on into the SEGA screen until the SEGA voice. DCRSDK stops the sound effects
  * there (the driver's E4, zStopSFX), as the demo ends (src/level_run.c). Off: no such line. */
+/* TONGARA-EXTRAS: the DCRSDK Edition's level select lines each at a height of their own (src/dcrsdk_level_select_words.c) */
+#ifndef DCRSDK_LEVEL_SELECT_WORDS
+#define DCRSDK_LEVEL_SELECT_WORDS S3K_TONGARA_EXTRAS
+#endif
+#ifndef DCRSDK_FIX_SHOES_IN_WATER   /* SPEED SHOES IN WATER: their speed comes back out of the water (src/dcrsdk_objects.c) */
+#define DCRSDK_FIX_SHOES_IN_WATER S3K_TONGARA_EXTRAS
+#endif
 #ifndef DCRSDK_FIX_DEMO_END_SOUND
 #define DCRSDK_FIX_DEMO_END_SOUND S3K_TONGARA_EXTRAS
 #endif
@@ -426,7 +436,7 @@ uint32_t dcrsdk_rom_crc32(uint8_t *rom, size_t size);
 typedef enum {
     DCRSDK_FEATURE_DROP_DASH,
     DCRSDK_FEATURE_PEEL_OUT,
-    DCRSDK_FEATURE_SUPER_SPRITES,   /* Origins Super and Hyper Sonic sprites */
+    DCRSDK_FEATURE_SUPER_SPRITES,   /* Origins Super and Hyper Sonic sprites; TONGARA-EXTRAS: a DCRSDK_SUPER_SPRITES_* */
     DCRSDK_FEATURE_EGGROBO_ART,     /* Origins Eggrobo art */
     DCRSDK_FEATURE_EXPANDED_AUDIO,  /* sound effects on their own channels */
     DCRSDK_FEATURE_BIG_ARM_ROUTE,   /* Sonic's Launch Base 2 Big Arm route: a DCRSDK_BIG_ARM_ROUTE_* version */
@@ -497,13 +507,13 @@ typedef enum {
     DCRSDK_FEATURE_SECRET_ROOMS,            /* TONGARA-EXTRAS: the sealed LRZ 1 and DEZ 1 rooms open */
     DCRSDK_FEATURE_FIX_S_MONITOR_RINGS,     /* TONGARA-EXTRAS: the S monitor's rings stop at 999 */
     DCRSDK_FEATURE_FIX_AIZ2_CAMERA_LOCK,    /* TONGARA-EXTRAS: AIZ 2 keeps its left limit after a reload */
-    DCRSDK_FEATURE_FIX_SUPER_SONIC_SPRITES, /* TONGARA-EXTRAS: Super Sonic's out of line pieces moved */
     DCRSDK_FEATURE_GIANT_RING_GLOW,         /* TONGARA-EXTRAS: the giant ring's unused colour cycle */
     DCRSDK_FEATURE_CNZ_MUSIC,       /* SOUNDTRACK: 0 S3&K, 1 S3 1103 (the prototype's songs, both acts) */
     DCRSDK_FEATURE_ICZ_MUSIC,       /* 0 S3&K, 1 S3 1103 */
     DCRSDK_FEATURE_LBZ_MUSIC,       /* 0 S3&K, 1 S3 1103 */
     DCRSDK_FEATURE_COMPETITION_MUSIC,       /* 0 S3&K, 1 S3 1103 */
     DCRSDK_FEATURE_NO_TIME_OVER,            /* TONGARA-EXTRAS: TIME OVER OFF, the clock counts on to 99:59 */
+    DCRSDK_FEATURE_FIX_SHOES_IN_WATER,      /* TONGARA-EXTRAS: the speed shoes work again out of the water */
     DCRSDK_FEATURE_FIX_DEMO_END_SOUND,      /* TONGARA-EXTRAS: the sound effects stop as a demo ends */
     DCRSDK_FEATURE_PLAY_AS_AMY,     /* experimental: Sonic drawn as Origins Amy (src/dcrsdk_amy.c) */
     DCRSDK_FEATURE_INSTA_SHIELD,    /* TONGARA-EXTRAS: 1 (default) Sonic's second jump press is the insta-shield; 0 nothing */
@@ -511,6 +521,7 @@ typedef enum {
     DCRSDK_FEATURE_TAILS_ASSIST,    /* TONGARA-EXTRAS: a DCRSDK_TAILS_ASSIST_*: Up and jump in the air calls the CPU Tails to carry Sonic (src/dcrsdk_tails_assist.c) */
     DCRSDK_FEATURE_LBZ_ENDING,      /* TONGARA-EXTRAS: Launch Base's ending: 0 S3&K, 1 ORIGINS (src/dcrsdk_lbz_escape.c) */
     DCRSDK_FEATURE_CD_MOVE_SOUNDS,  /* TONGARA-EXTRAS: Sonic CD's sounds on the Spin Dash and the Peel Out (src/dcrsdk_cd_sounds.c) */
+    DCRSDK_FEATURE_CD_CAMERA,       /* TONGARA-EXTRAS: CAMERA: 0 S3&K, 1 Sonic CD's, ahead of a fast player (src/dcrsdk_cd_moves.c) */
     DCRSDK_FEATURE_SPIN_DASH,       /* TONGARA-EXTRAS: a DCRSDK_SPIN_DASH_* (src/dcrsdk_cd_moves.c) */
     DCRSDK_FEATURE_TITLE_BACK_LABEL,        /* TONGARA-EXTRAS: 1 (default) PRESS B TO EXIT shows on the title screens; 0 hidden, and B still works */
     DCRSDK_FEATURE_PLAY_AS_METAL,   /* experimental: Metal Sonic on data select, with a homing attack (src/dcrsdk_metal.c) */
@@ -783,11 +794,17 @@ const char *dcrsdk_option_name(DcrsdkFeature feature);   /* its value, as the IN
 int dcrsdk_feature(const S3kMemory *memory, DcrsdkFeature feature);
 /* The option's value in the DCRSDK Edition, 0 in the Original Edition. */
 int dcrsdk_feature_value(const S3kMemory *memory, DcrsdkFeature feature);
-/* TONGARA-EXTRAS: Sonic CD's moves (src/dcrsdk_cd_moves.c): SPIN DASH's choice for this player, a frame of the CD Spin Dash
- * (drop: how much lower he is rolling) and of the CD Peel Out */
-int dcrsdk_spin_dash(const S3kMemory *memory, uint32_t object);
-S3kResult dcrsdk_cd_spin_dash(S3kMemory *memory, uint32_t object, uint8_t held, uint32_t camera_shift, int drop,
-                              S3kZ80Bus bus, void *user);
+/* TONGARA-EXTRAS: Sonic CD's moves (src/dcrsdk_cd_moves.c): SPIN DASH's choice for this player, if he is charging the CD
+ * one, and a frame of the CD Spin Dash and of the CD Peel Out */
+int dcrsdk_spin_dash(S3kMemory *memory, uint32_t object);
+int dcrsdk_cd_spin_dash_charging(const S3kMemory *memory, uint32_t object);
+uint16_t dcrsdk_cd_spin_dash_speed(const S3kMemory *memory, uint32_t object, uint16_t speed);
+S3kResult dcrsdk_cd_spin_dash(S3kMemory *memory, uint32_t object, uint8_t held, uint32_t camera_shift, S3kZ80Bus bus,
+                              void *user);
+/* SONIC CD CAMERA: how many pixels ahead of the first player the view is */
+int dcrsdk_cd_camera(const S3kMemory *memory);
+/* SPEED SHOES IN WATER: a player who still has the shoes on comes out of the water (speeds: his three speed words) */
+void dcrsdk_shoes_out_of_water(S3kMemory *memory, uint32_t object, uint32_t speeds);
 S3kResult dcrsdk_cd_peelout(S3kMemory *memory, uint32_t object, int *skip, S3kZ80Bus bus, void *user);
 /* TONGARA-EXTRAS: Sonic CD's sounds (src/dcrsdk_cd_sounds.c): their numbers, the ones to play, and where the driver reads them */
 enum { DCRSDK_SOUND_CD_CHARGE = 0xdd, DCRSDK_SOUND_CD_LAUNCH, DCRSDK_SOUND_CD_STOP };
@@ -925,6 +942,15 @@ S3kResult dcrsdk_level_select_ending_art(S3kVdp *vdp);
 unsigned dcrsdk_level_select_shift(const S3kMemory *memory, unsigned line);
 int dcrsdk_level_select_step(const S3kMemory *memory, unsigned line, int up);
 int dcrsdk_level_select_across(const S3kMemory *memory, unsigned line);
+/* HALFWAY POINT, the level select's line for the Death Egg coming down; whether it is listed */
+#define DCRSDK_HALFWAY_LINE 0x24u
+int dcrsdk_level_select_halfway(const S3kMemory *memory);
+/* The number shown on MUSIC, or on SOUNDS */
+unsigned dcrsdk_sound_test_number(const S3kMemory *memory, int music);
+/* The level select's words as the screen is set up, and a line highlighted or not (src/dcrsdk_level_select_words.c) */
+S3kResult dcrsdk_level_select_words(S3kVdp *vdp);
+int dcrsdk_level_select_words_shown(void);
+S3kResult dcrsdk_level_select_words_mark(S3kVdp *vdp, unsigned chosen, unsigned character, int highlighted);
 S3kResult dcrsdk_sound_test_controls(S3kGameHost *host, unsigned line, uint8_t pressed);
 int dcrsdk_sound_test_back_pressed(const S3kMemory *memory);
 S3kResult dcrsdk_leave_sound_test(S3kGameHost *host);

@@ -82,7 +82,7 @@ int main(int argc,char **argv) {
     assert(argc>=2);FILE *f=fopen(argv[1],"rb");assert(f);assert(fread(rom,1,sizeof rom,f)==sizeof rom);fclose(f);
     assert(s3k_rom_open(&m.rom,rom,sizeof rom)==S3K_OK);m.io_read=read_io;m.io_write=write_io;
     dcrsdk_option_set(DCRSDK_FEATURE_PLAY_AS_METAL,1);dcrsdk_option_set(DCRSDK_FEATURE_PEEL_OUT,1);
-    dcrsdk_option_set(DCRSDK_FEATURE_SUPER_SPRITES,1);
+    dcrsdk_option_set(DCRSDK_FEATURE_SUPER_SPRITES,dcrsdk_option_choices(DCRSDK_FEATURE_SUPER_SPRITES)-1);
     for(unsigned form=0;form<2;form++) for(unsigned frame=1;frame<251;frame++) {
         uint8_t *p=player();if(form){R(S3K_RAM_SUPER_FLAG)=1;s3k_put32(p+12,S3K_ROM_SUPER_SONIC_MAP);}
         load(p,(uint8_t)frame);if(form && frame>=0x21u && frame<=0x30u) continue;   /* flight, below */

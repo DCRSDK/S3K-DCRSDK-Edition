@@ -26,9 +26,13 @@
  * own choice, from the character picked with C (on these lines too, as on the
  * zones) and the emeralds (the CHAOS EMERALDS cheat).
  *
+ * HALFWAY POINT, under LAUNCH BASE, plays the Death Egg coming down on Angel Island and goes on to
+ * MUSHROOM HILL. It is there only while LAUNCH BASE ENDING is ORIGINS, the ending that has that scene.
+ *
  * Only in the DCRSDK Edition; the Original Edition keeps the original line. */
 #include "dcrsdk_internal.h"
 #include "s3k_ending_eb.h"
+#include "dcrsdk_lbz_escape.h"
 #include <string.h>
 
 #if S3K_TONGARA_EXTRAS
@@ -38,6 +42,11 @@
 #define ENDING_LINE 0x22u
 #define CREDITS_LINE 0x23u
 #define LINE_COUNT 0x24u
+#define HALFWAY_LINE DCRSDK_HALFWAY_LINE
+#define HALFWAY_ROW 0x12u                /* the clear row under LAUNCH BASE; the zones below move a row down */
+#define LEFT_COLUMN 3u                   /* where the left hand names start */
+#define LEFT_MARK_COLUMN 6u              /* as MARK_COLUMN */
+#define LEFT_LAST_ROW 0x1au              /* SANDOPOLIS 2 */
 #define SOUND_TEST_ROW 0x16u             /* where the original draws SOUND TEST */
 #if DCRSDK_BONUS_GUMBALL
 #define BONUS_3_ROWS 1u                  /* BONUS has a third row: the lines under it a row lower still, clear of it */
@@ -114,6 +123,30 @@ static void put_label(uint8_t *map, unsigned row, const char *text, unsigned wid
     }
 }
 
+/* HALFWAY POINT is listed */
+int dcrsdk_level_select_halfway(const S3kMemory *memory)
+{
+#if DCRSDK_LBZ_ESCAPE
+    return dcrsdk_feature_value(memory, DCRSDK_FEATURE_LBZ_ENDING) != 0
+        && !s3k_be16(RAM(memory, S3K_RAM_SK_ALONE_FLAG));       /* (Sonic & Knuckles alone has no Launch Base) */
+#else
+    (void)memory;
+    return 0;
+#endif
+}
+
+/* MUSHROOM HILL, FLYING BATTERY and SANDOPOLIS a row down, HALFWAY POINT in the room made */
+static void put_halfway(uint8_t *map)
+{
+    static const char name[] = "HALFWAY POINT";
+    for (unsigned row = LEFT_LAST_ROW; row > HALFWAY_ROW; row--)
+        memcpy(map + (row + 1u) * ROW_CELLS * 2u, map + row * ROW_CELLS * 2u, RIGHT_COLUMN * 2u);
+    memset(map + (HALFWAY_ROW + 1u) * ROW_CELLS * 2u, 0, RIGHT_COLUMN * 2u);
+    for (unsigned i = 0; name[i]; i++)
+        s3k_put16(map + (HALFWAY_ROW * ROW_CELLS + LEFT_COLUMN + i) * 2u,
+                  name[i] == ' ' ? 0u : (uint16_t)(name[i] - 'A' + FONT_LETTER_A));
+}
+
 static void copy_row(uint8_t *map, unsigned to, unsigned from)
 {
     for (unsigned column = RIGHT_COLUMN; column < ROW_CELLS; column++)
@@ -141,6 +174,8 @@ void dcrsdk_sound_test_labels(S3kMemory *memory, uint8_t *map)
     put_label(map, SOUNDS_ROW, "SOUNDS", LABEL_WIDTH);
     put_label(map, ENDING_ROW, "ENDING", LABEL_WIDTH);
     put_label(map, CREDITS_ROW, "CREDITS", LABEL_WIDTH);
+    if (dcrsdk_level_select_halfway(memory))
+        put_halfway(map);
     uint16_t music = s3k_be16(RAM(memory, S3K_LEVEL_SOUND_TEST_SOUND));
     if ((music & 255u) >= MUSIC_COUNT)
         s3k_put16(RAM(memory, S3K_LEVEL_SOUND_TEST_SOUND), (uint16_t)(music & 0xff00u));
@@ -164,15 +199,16 @@ static S3kResult draw_number(S3kVdp *vdp, unsigned row, uint8_t value, uint16_t 
     return S3K_OK;
 }
 
-/* Draws the SOUNDS, ENDING or CREDITS line, highlighted (palette $6000) or not, and
+/* Draws the SOUNDS, ENDING, CREDITS or HALFWAY POINT line, highlighted (palette $6000) or not, and
  * SOUNDS' number. MUSIC, BONUS and SPECIAL STAGE are drawn by the original's code,
  * three rows down, those under BONUS 3 four (dcrsdk_level_select_shift). */
 S3kResult dcrsdk_level_select_mark(S3kVdp *vdp, unsigned line, uint16_t palette)
 {
     S3kMemory *memory = vdp->memory;
-    unsigned row = line == ENDING_LINE ? ENDING_ROW : line == CREDITS_LINE ? CREDITS_ROW : SOUNDS_ROW;
-    const uint8_t *cells = memory->ram + row * ROW_CELLS * 2u + MARK_COLUMN;
-    TRY(vram_write(vdp, PLANE_A + row * PLANE_ROW_BYTES + MARK_COLUMN));
+    unsigned row = line == ENDING_LINE ? ENDING_ROW : line == CREDITS_LINE ? CREDITS_ROW : line == HALFWAY_LINE ? HALFWAY_ROW : SOUNDS_ROW;
+    unsigned column = line == HALFWAY_LINE ? LEFT_MARK_COLUMN : MARK_COLUMN;
+    const uint8_t *cells = memory->ram + row * ROW_CELLS * 2u + column;
+    TRY(vram_write(vdp, PLANE_A + row * PLANE_ROW_BYTES + column));
     for (unsigned i = 0; i < MARK_CELLS; i++)
         TRY(s3k_vdp_data_write(vdp, (uint16_t)(s3k_be16(cells + i * 2u) + palette)));
     return row == SOUNDS_ROW ? draw_number(vdp, SOUNDS_ROW, sound_place, palette) : S3K_OK;
@@ -184,6 +220,11 @@ S3kResult dcrsdk_sound_test_draw(S3kVdp *vdp)
     if (!dcrsdk_edition_on(vdp->memory))
         return S3K_OK;
     return dcrsdk_level_select_mark(vdp, SOUNDS_LINE, 0);
+}
+
+unsigned dcrsdk_sound_test_number(const S3kMemory *memory, int music)
+{
+    return music ? s3k_be16(RAM(memory, S3K_LEVEL_SOUND_TEST_SOUND)) & 255u : sound_place;
 }
 
 /* The MUSIC, SOUNDS, ENDING and CREDITS lines' buttons. */
@@ -231,6 +272,8 @@ S3kResult dcrsdk_sound_test_controls(S3kGameHost *host, unsigned line, uint8_t p
 /* How far down the original's lines that moved are drawn: BONUS, SPECIAL STAGE and MUSIC */
 unsigned dcrsdk_level_select_shift(const S3kMemory *memory, unsigned line)
 {
+    if (line >= MUSHROOM_HILL_LINE && line < SANDOPOLIS_LINE + 2u)
+        return dcrsdk_level_select_halfway(memory) ? 1u : 0u;
     if (!dcrsdk_edition_on(memory) || line < BONUS_LINE || line > MUSIC_LINE)
         return 0u;
     return SLOT_ROWS + (line >= SPECIAL_STAGE_LINE ? BONUS_3_ROWS : 0u);
@@ -240,16 +283,21 @@ unsigned dcrsdk_level_select_shift(const S3kMemory *memory, unsigned line)
 int dcrsdk_level_select_step(const S3kMemory *memory, unsigned line, int up)
 {
     static const uint8_t order[] = {
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, HALFWAY_LINE, 12, 13, 14, 15, 16, 17,
         18, 19, 20, 21, 22, 23, 24, 25, 26, DOOMSDAY_LINE, ENDING_LINE, CREDITS_LINE,
         BONUS_LINE, BONUS_LINE + 1, SPECIAL_STAGE_LINE, SPECIAL_STAGE_LINE + 1, MUSIC_LINE, SOUNDS_LINE,
     };
     const unsigned count = sizeof order / sizeof order[0];
     if (!dcrsdk_edition_on(memory))
         return -1;
+    const unsigned by = up ? count - 1u : 1u;
     for (unsigned i = 0; i < count; i++)
-        if (order[i] == line)
-            return order[(i + (up ? count - 1u : 1u)) % count];
+        if (order[i] == line) {
+            unsigned next = (i + by) % count;
+            if (order[next] == HALFWAY_LINE && !dcrsdk_level_select_halfway(memory))
+                next = (next + by) % count;
+            return order[next];
+        }
     return 0;
 }
 

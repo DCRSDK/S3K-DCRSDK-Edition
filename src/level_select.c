@@ -1,6 +1,7 @@
 #include "s3k.h"
 #include "s3k_rom_symbols.h"
 #include "dcrsdk_extras.h"                                                    /* TONGARA-EXTRAS */
+#include "dcrsdk_lbz_escape.h"                                                /* TONGARA-EXTRAS */
 #include <string.h>
 /* LevelSelect_S2Options .. LevelSelect_StartZone (sonic3k.asm): the S2-style
  * text level select (Game_mode $28). The 40x28 plane map of zone names is
@@ -23,6 +24,9 @@
 #define LS_CMD_MUTE_PSG 0xe3u
 #define LS_SFX_ERROR 0xb2u
 #define LS_PLANE_A 0xc000u
+#define LS_WORDS_UP 4u                                                              /* TONGARA-EXTRAS: half a row */
+#define LS_LAUNCH_BASE_2_LINE 11u                                                   /* TONGARA-EXTRAS */
+#define LS_MUSHROOM_HILL_LINE 12u                                                   /* TONGARA-EXTRAS */
 #define LS_TILES(w) ((w)*0x50u)       /* row stride of the 40-column map in bytes */
 
 /* TONGARA-EXTRAS: 68000 time of the original clearRAM macro over 'passes' longwords: */
@@ -178,6 +182,9 @@ static S3kResult draw_sound_number(S3kVdp *v,uint16_t d3) {
 static S3kResult mark_fields(S3kVdp *v,uint16_t d3) {
     S3kMemory *m=v->memory;
     unsigned option=rd16(m,LS_LEVEL_SELECT_OPTION);
+#if DCRSDK_LEVEL_SELECT_WORDS
+    if (dcrsdk_level_select_words_shown()) return dcrsdk_level_select_words_mark(v,option,character_number(m),d3!=0);   /* TONGARA-EXTRAS */
+#endif
 #if S3K_TONGARA_EXTRAS && DCRSDK_BONUS_GUMBALL
     int bonus_3=option==LS_BONUS_3_LINE;                                            /* TONGARA-EXTRAS: BONUS 3 */
     if (bonus_3) option=LS_BONUS_2_LINE;                                            /* TONGARA-EXTRAS: drawn as BONUS 2 is, moved down with it */
@@ -270,6 +277,9 @@ S3kResult s3k_level_select_controls(S3kGameHost *h) {
 #if S3K_TONGARA_EXTRAS && DCRSDK_BONUS_GUMBALL
     if (option==LS_BONUS_3_LINE) option=LS_BONUS_2_LINE;                            /* TONGARA-EXTRAS: Left, Right and C on BONUS 3 work as on BONUS 2 */
 #endif
+#if DCRSDK_LBZ_ESCAPE
+    if (option==DCRSDK_HALFWAY_LINE) option=LS_LAUNCH_BASE_2_LINE;                   /* TONGARA-EXTRAS: Left, Right and C on HALFWAY POINT work as on LAUNCH BASE 2 */
+#endif
 #if S3K_TONGARA_EXTRAS
     if (option>=0x20u && dcrsdk_edition_on(m))                              /* TONGARA-EXTRAS: MUSIC and SOUNDS lines */
         return dcrsdk_sound_test_controls(h,option,pressed);
@@ -358,6 +368,13 @@ S3kResult s3k_level_select_start(S3kGameHost *h,int *done) {
     if (option==0x21u && dcrsdk_edition_on(m)) option=0x20u;               /* TONGARA-EXTRAS: SOUNDS acts as SOUND TEST */
     uint16_t ending=dcrsdk_level_select_ending(m,option);                  /* TONGARA-EXTRAS: ENDING and CREDITS */
     if (ending) option=0;
+#endif
+#if DCRSDK_LBZ_ESCAPE
+    if (option==DCRSDK_HALFWAY_LINE) {                                              /* TONGARA-EXTRAS: HALFWAY POINT: the Death Egg comes down, then MUSHROOM HILL */
+        if (rd16(m,S3K_RAM_PLAYER_MODE)==3u) return deny_selection(h);              /* TONGARA-EXTRAS: (Knuckles never sees it) */
+        dcrsdk_lbz_death_egg_next();
+        option=LS_MUSHROOM_HILL_LINE;
+    }
 #endif
 #if S3K_TONGARA_EXTRAS && DCRSDK_BONUS_GUMBALL
     int bonus_3=option==LS_BONUS_3_LINE;                                            /* TONGARA-EXTRAS: BONUS 3 */
@@ -455,6 +472,10 @@ S3kResult s3k_level_select(S3kGameHost *h) {
     S3kVdp *v=h->vdp;S3kMemory *m=v->memory;
     cpu_time(16);                                                                   /* TONGARA-EXTRAS: 68000 time: clr.w */
     wr16(m,S3K_RAM_ZONE_ACT,0);
+#if DCRSDK_LBZ_ESCAPE
+    if (rd16(m,LS_LEVEL_SELECT_OPTION)==DCRSDK_HALFWAY_LINE && !dcrsdk_level_select_halfway(m))
+        wr16(m,LS_LEVEL_SELECT_OPTION,LS_LAUNCH_BASE_2_LINE);                       /* TONGARA-EXTRAS: HALFWAY POINT, chosen last time, is not listed now */
+#endif
     cpu_time(18);                                                                   /* TONGARA-EXTRAS: 68000 time: bsr.w Pal_FadeToBlack */
     TRY(s3k_pal_fade_out(m,S3K_FADE_TO_BLACK,s3k_game_wait_vsync,h));
     cpu_time(16);                                                                   /* TONGARA-EXTRAS: 68000 time: move to sr */
@@ -463,6 +484,9 @@ S3kResult s3k_level_select(S3kGameHost *h) {
     TRY(s3k_vdp_control_write(v,(uint16_t)(rd16(m,S3K_RAM_VDP_REG_1_COMMAND)&0xffbfu)));   /* display off */
     cpu_time(18);                                                                   /* TONGARA-EXTRAS: 68000 time: bsr.w Clear_DisplayData */
     TRY(s3k_clear_display_data(v,h->bus,h->bus_user));
+#if S3K_TONGARA_EXTRAS && !DCRSDK_LEVEL_SELECT_WORDS
+    if (dcrsdk_edition_on(m)) wr16(m,S3K_RAM_V_SCROLL_VALUE,LS_WORDS_UP);           /* TONGARA-EXTRAS: SOUNDS is on the last row: the words sit as far from the top as from the bottom */
+#endif
     static const uint16_t setup[]={0x8004,0x8230,0x8407,0x8230,0x8700,0x8c81,0x9001,0x8b00};
     cpu_time(12);                                                                   /* TONGARA-EXTRAS: 68000 time: lea */
     for (unsigned i=0;i<sizeof setup/sizeof *setup;i++) {
@@ -521,6 +545,10 @@ S3kResult s3k_level_select(S3kGameHost *h) {
     TRY(draw_sound_number(v,0));
 #if S3K_TONGARA_EXTRAS
     TRY(dcrsdk_sound_test_draw(v));                                               /* TONGARA-EXTRAS: SOUNDS number */
+    if (dcrsdk_edition_on(m)) {                                                     /* TONGARA-EXTRAS: the character's too: a line of ours chosen last time does not draw it */
+        TRY(vram_write_command(v,LS_PLANE_A+0x19cu));
+        TRY(draw_continued(v,character_number(m),0));
+    }
 #endif
     cpu_time(16,16,16,16,12,20,8);                                                  /* TONGARA-EXTRAS: 68000 time: clr.w, clr.w, clr.b, clr.w, lea, jsr AnimateTiles_DoAniPLC, lea */
     wr16(m,S3K_RAM_PLAYER_MODE,0);wr16(m,LS_RESULTS_SCREEN_2P,0);*RAM(m,S3K_RAM_LEVEL_STARTED)=0;
@@ -532,6 +560,9 @@ S3kResult s3k_level_select(S3kGameHost *h) {
     for (unsigned i=0;i<8u;i++) cpu_time(20,20,i<7u?10:14);                         /* TONGARA-EXTRAS: 68000 time: move.l, clr.l, dbf */
     memcpy(RAM(m,S3K_RAM_TARGET_PALETTE)+0x40,RAM(m,S3K_RAM_NORMAL_PALETTE)+0x40,0x20);   /* Normal_palette_line_3: Normal -> Target */
     memset(RAM(m,S3K_RAM_NORMAL_PALETTE)+0x40,0,0x20);
+#if DCRSDK_LEVEL_SELECT_WORDS
+    TRY(dcrsdk_level_select_words(v));                                              /* TONGARA-EXTRAS: the DCRSDK Edition's, over the plane just drawn */
+#endif
     cpu_time(4,20);                                                                 /* TONGARA-EXTRAS: 68000 time: moveq, jsr Play_Music */
     TRY(s3k_play_music(m,LS_MUS_DATA_SELECT,h->bus,h->bus_user));
     cpu_time(16,16,24,24,24,24,16,16,16,4,4,4,4,4,4,16,16);                         /* TONGARA-EXTRAS: 68000 time: move.w, clr.w, clr.l, clr.l, clr.l, clr.l, clr.b, clr.b, clr.b, nop, nop, nop, nop, nop, nop, clr.w, clr.w */

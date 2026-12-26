@@ -198,7 +198,7 @@ The defaults are the release's. These are for testing:
 | `LTO=0` | No optimising across files: slower, but easier to debug |
 | `RENDER=fast PVR_OPERATORS=0 HUD=0` | Draws everything in software |
 | `MUSIC=0 SFX=live CONT_SFX=0` | Makes the music live too, with no recordings |
-| `PRODUCT`, `DISC_TITLE`, `DISC_AUTHOR`, `DISC_DATE` | The disc's details. Keep `PRODUCT` the same in every version |
+| `PRODUCT`, `DISC_TITLE`, `DISC_AUTHOR`, `DISC_DATE`, `DISC_VERSION` | The disc's details. Keep `PRODUCT` the same in every version |
 
 ## Changing the code
 

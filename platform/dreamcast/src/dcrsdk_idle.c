@@ -3,8 +3,9 @@
  * Sonic falls asleep: Map_Sonic frames $BF to $C2 (heavy eyes, foot down and up, then the head going down),
  * drawn for the game and used by none of its animations. Order and lengths are Sonic Origins'.
  * Amy looks about, then stands hand to cheek, as in Sonic Origins Plus, from the pictures on her own sheet.
- * Super Sonic's third standing picture, $BC, is under SUPER SONIC SPRITES: Map_SuperSonic has it, and its
- * tile list in the ROM is a copy of $BA's, so the game never shows it.
+ * Super Sonic's spikes rise and fall as he stands: three pictures there and back, where the game shows only two.
+ * The third one is $BC. Map_SuperSonic has it, but its tile list in the ROM is a copy of $BA's (src/terrain.c has the
+ * right one), so with the game's own art this is SUPER SONIC SPRITES: FIXED. The Origins art has all three already.
  *
  * The game's own animation runs underneath untouched; only the picture is changed after it. */
 #include "s3k_amy.h"
@@ -14,6 +15,9 @@
 #include "dcrsdk_extras.h"
 
 #if DCRSDK_IDLE_ANIMATIONS || DCRSDK_FIX_SUPER_SONIC_SPRITES
+#if DCRSDK_FIX_SUPER_SONIC_SPRITES
+static const uint8_t spikes[4]={0xba,0xbb,0xbc,0xbb};   /* there and back again, in the game's own art and the Origins art */
+#endif
 #define RAM(m,a) ((m)->ram+((a)&0xffffu))
 enum { ANIMATION_WAIT=5, SUPER_STEP=8, ROUND=318 };
 
@@ -106,8 +110,10 @@ void dcrsdk_idle(S3kMemory *m,uint32_t object,int fresh)
     if (m->amy || m->metal) return;
 #if DCRSDK_FIX_SUPER_SONIC_SPRITES
     if (*RAM(m,S3K_RAM_SUPER_FLAG)) {
-        if (s3k_be32(o+12)==S3K_ROM_SUPER_SONIC_MAP && dcrsdk_feature(m,DCRSDK_FEATURE_FIX_SUPER_SONIC_SPRITES))
-            o[34]=(uint8_t)(0xbau+(tick/SUPER_STEP)%3u);
+        unsigned step=s3k_be16(RAM(m,S3K_RAM_LEVEL_FRAME_COUNTER))/SUPER_STEP%4u;   /* it runs in cutscenes too */
+        uint32_t map=s3k_be32(o+12);
+        if (dcrsdk_feature(m,DCRSDK_FEATURE_SUPER_SPRITES) && (map==S3K_ORIGINS_SUPER_MAP || map==S3K_ROM_SUPER_SONIC_MAP))
+            o[34]=spikes[step];
         return;
     }
 #endif

@@ -75,12 +75,12 @@ static const uint8_t ending_sonic_pose_pieces[6 * 6] = {
 #endif
 
 #if DCRSDK_FIX_SUPER_SONIC_SPRITES
-/* Map_SuperSonic frames with one piece out of line: frame, piece, pixels to the right. Each moved
+/* Map_SuperSonic frames with pieces out of line: frame, piece, pixels to the right. Each moved
  * frame matches the intended sprite pixel for pixel; the rest of the frame is read from the ROM. */
 #define MAP_SUPER_SONIC 0x146816u
 static const struct { uint8_t frame, piece; int8_t move; } super_sonic_moves[] = {
     { 0xa1, 2, -2 }, { 0xa2, 2, -2 },  /* balancing, the top of the head */
-    { 0xba, 2, 1 }, { 0xbb, 2, 1 },    /* standing, the middle of the head */
+    { 0xba, 1, 1 }, { 0xba, 2, 1 }, { 0xbb, 1, 1 }, { 0xbb, 2, 1 }, { 0xbc, 1, 1 },   /* standing, the head */
     { 0xd5, 0, 2 }, { 0xd6, 0, 2 },    /* transforming, the head and the top of the body */
 };
 
@@ -89,28 +89,32 @@ static int super_sonic_pieces_for(const S3kMemory *memory, const uint8_t *object
 {
     static uint8_t moved[4 * 6];
     const uint8_t *p;
+    unsigned n = 0;
     if (s3k_be32(object + OBJECT_MAPPINGS) != MAP_SUPER_SONIC ||
-        !dcrsdk_feature(memory, DCRSDK_FEATURE_FIX_SUPER_SONIC_SPRITES))
+        !dcrsdk_feature(memory, DCRSDK_FEATURE_SUPER_SPRITES))
         return 0;
     for (unsigned i = 0; i < sizeof super_sonic_moves / sizeof super_sonic_moves[0]; i++) {
         if (super_sonic_moves[i].frame != object[OBJECT_FRAME])
             continue;
-        if (s3k_rom_slice(&memory->rom, MAP_SUPER_SONIC + 2u * object[OBJECT_FRAME], 2, &p) != S3K_OK)
-            return 0;
-        uint32_t frame = MAP_SUPER_SONIC + (uint32_t)s3k_signed16(s3k_be16(p));
-        if (s3k_rom_slice(&memory->rom, frame, 2, &p) != S3K_OK)
-            return 0;
-        unsigned n = s3k_be16(p);
-        if (n > 4u || s3k_rom_slice(&memory->rom, frame + 2u, 6u * n, &p) != S3K_OK)
-            return 0;
-        memcpy(moved, p, 6u * n);
+        if (!n) {
+            if (s3k_rom_slice(&memory->rom, MAP_SUPER_SONIC + 2u * object[OBJECT_FRAME], 2, &p) != S3K_OK)
+                return 0;
+            uint32_t frame = MAP_SUPER_SONIC + (uint32_t)s3k_signed16(s3k_be16(p));
+            if (s3k_rom_slice(&memory->rom, frame, 2, &p) != S3K_OK)
+                return 0;
+            n = s3k_be16(p);
+            if (n > 4u || s3k_rom_slice(&memory->rom, frame + 2u, 6u * n, &p) != S3K_OK)
+                return 0;
+            memcpy(moved, p, 6u * n);
+        }
         uint8_t *x = moved + 6u * super_sonic_moves[i].piece + 4u;
         s3k_put16(x, (uint16_t)(s3k_be16(x) + super_sonic_moves[i].move));
-        *pieces = moved;
-        *count = n;
-        return 1;
     }
-    return 0;
+    if (!n)
+        return 0;
+    *pieces = moved;
+    *count = n;
+    return 1;
 }
 #endif
 
@@ -278,4 +282,21 @@ void dcrsdk_secret_room_layout(S3kMemory *memory)
 
 #else
 typedef int dcrsdk_objects_unused;
+#endif
+
+#if DCRSDK_FIX_SHOES_IN_WATER
+/* SPEED SHOES IN WATER. Out of the water the game gives him his running speed back (Sonic_Water, Tails_Water, Knuckles_Water),
+ * and asks only if he is Super, not if the shoes are still on. The SPEED SHOES cheat's never run out, so it has this too. */
+void dcrsdk_shoes_out_of_water(S3kMemory *memory, uint32_t object, uint32_t speeds)
+{
+    enum { SHOES_ON = 4, SHOES_TOP_SPEED = 0xc00, SHOES_ACCELERATION = 0x18, SHOES_DECELERATION = 0x80 };   /* the monitor's */
+    const uint8_t *player = memory->ram + (object & 65535u);
+    if (!(player[43] & SHOES_ON) || !player[54] || s3k_be16(memory->ram + (S3K_RAM_DEMO_MODE_FLAG & 65535u))   /* demos play as recorded */
+        || !(dcrsdk_feature(memory, DCRSDK_FEATURE_FIX_SHOES_IN_WATER) || dcrsdk_feature(memory, DCRSDK_FEATURE_SPEED_SHOES)))
+        return;
+    uint8_t *speed = memory->ram + (speeds & 65535u);
+    s3k_put16(speed, SHOES_TOP_SPEED);
+    s3k_put16(speed + 2, SHOES_ACCELERATION);
+    s3k_put16(speed + 4, SHOES_DECELERATION);
+}
 #endif

@@ -183,7 +183,12 @@ S3kResult s3k_knux_movement_mode(S3kMemory *m,uint32_t object,uint32_t dust,uint
     switch (mode) {
     case 0:return s3k_knux_stand_path(m,object,dust,speeds,camera_shift,bus,user);
     case 2:return s3k_knux_stand_freespace(m,object,dust,speeds,camera_shift,bus,user);
-    case 4:return s3k_knux_spin_path(m,object,speeds,camera_shift,bus,user);
+    case 4:
+#if DCRSDK_CD_MOVES
+        /* TONGARA-EXTRAS: SPIN DASH: SONIC CD's charges as a ball, on the spot */
+        if (dcrsdk_cd_spin_dash_charging(m,object)) {int skip;return s3k_sonic_knux_spindash(m,object,dust,camera_shift,&skip,bus,user);}
+#endif
+        return s3k_knux_spin_path(m,object,speeds,camera_shift,bus,user);
     default:return s3k_knux_spin_freespace(m,object,speeds,camera_shift,bus,user);
     }
 }
@@ -282,6 +287,9 @@ S3kResult s3k_knux_water(S3kMemory *m,uint32_t object,uint32_t dust,uint32_t spe
     cpu_time(12,16,16,12,super?8:10);                                               /* TONGARA-EXTRAS: 68000 time: move.w, move.w, move.w, tst.b, beq.s */
     if (super) cpu_time(12,16,16);                                                  /* TONGARA-EXTRAS: 68000 time: move.w, move.w, move.w */
     if (super) write_speeds(m,speeds,2048,24,192);else write_speeds(m,speeds,1536,12,128);
+#if DCRSDK_FIX_SHOES_IN_WATER
+    if (!super) dcrsdk_shoes_out_of_water(m,object,speeds);   /* TONGARA-EXTRAS: SPEED SHOES IN WATER */
+#endif
     int doubled=o[5]!=4u && !o[46];                                                 /* TONGARA-EXTRAS: 68000 time: loc_167A8, for the costs */
     cpu_time(16,o[5]==4u?10:8);                                                     /* TONGARA-EXTRAS: 68000 time: cmpi.b, beq.s */
     if (o[5]!=4u) cpu_time(12,o[46]?10:8);                                          /* TONGARA-EXTRAS: 68000 time: tst.b, bne.s */
