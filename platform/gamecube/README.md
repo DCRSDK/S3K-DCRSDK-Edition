@@ -11,17 +11,53 @@ an emulator. It comes without a ROM: each player supplies their own, and the dis
 | **Picture** | 480p where the cable allows, otherwise 240p |
 | **Sound** | Live, from the game's own sound driver, at 32 kHz |
 | **Players** | 2 |
-| **You get** | `s3k-gc.iso`, a disc you build with your ROM on it |
+| **You get** | `s3k-gc.iso`, a disc you build with your ROM on it, or `s3k-gc.dol`, the program alone, for an SD card |
 
 **The disc has your ROM on it, so please don't share it.** What can be shared is `s3k-gc.dol`, the program alone, which
 reads the ROM from an SD card.
 
 ## Playing
 
+There are two ways to play: a **disc image** with your ROM built into it, or the **program alone** (`s3k-gc.dol`) with
+your ROM beside it on an SD card. They play the same.
+
 - **Dolphin:** [build the disc](#building) and open `s3k-gc.iso`. The picture is small at first: raise
   **Graphics > Enhancements > Internal Resolution**, or press Alt+Enter for full screen.
 - **GameCube, from a disc image:** start `s3k-gc.iso` with Swiss or an optical drive emulator.
-- **GameCube, from an SD card:** put your ROM in a folder called `s3k-c` on the card, and start `s3k-gc.dol` with Swiss.
+- **Wii or Wii U, with Nintendont:** put `s3k-gc.iso` in Nintendont's games folder and start it from there. See
+  [Known limits](#known-limits).
+- **GameCube, from an SD card:** see below.
+
+### From an SD card
+
+The program reads the ROM from the SD card instead of from a disc, so nothing has your ROM built into it. It's also the
+way to share the game: `s3k-gc.dol` has no ROM in it.
+
+1. Build the program with `make` (see [Building](#building)). It makes `build/s3k-gc.dol`.
+2. On the SD card, make a folder called `s3k-c` at the top level, and put your ROM in it, under any file name.
+3. For the [Sonic Jam layouts](../../JAM_LAYOUTS.md), put `normal.lay` and `easy.lay` in `s3k-c/jam/`. They can be left out.
+4. Copy `s3k-gc.dol` anywhere Swiss can see it, such as the top of the same card.
+5. Start `s3k-gc.dol` with Swiss.
+
+The card can be in an SD Gecko in memory card slot A or B, or in an SD2SP2 in the serial port. If the ROM isn't in
+`s3k-c`, the top level of the card is searched too. With a card in, saves, options and `s3k-unmapped.txt` are kept in
+`s3k-c` as well.
+
+The card layout:
+
+```
+SD card
+├── s3k-gc.dol
+└── s3k-c/
+    ├── <your ROM>
+    ├── jam/                 (optional)
+    │   ├── normal.lay
+    │   └── easy.lay
+    ├── s3k-save.bin         (made by the game)
+    └── s3k-options.ini      (made by the game)
+```
+
+A disc image also uses an SD card if one is in, for saves, and for the ROM if the disc has none it can use.
 
 ### ROMs
 
@@ -70,13 +106,17 @@ differ from the Windows version:
 - Sound effects share the music's sound chip, as on a Mega Drive, to keep the speed up. There are no FM MIX or SPEED
   options, and **EXPANDED SOUND** changes nothing here.
 - The Mega Drive's slowdown isn't reproduced, in either edition.
-- The picture shown at start-up is silent.
 - There's no SCREEN TYPE option. The picture is 4:3.
 
 ### If something goes wrong
 
-- **"No supported ROM found":** the disc was made without a ROM it can use. Check it against the list above, and build the
-  disc again.
+- **"No supported ROM found":** the disc was made without a ROM it can use, or, from an SD card, the ROM isn't in `s3k-c`.
+  Check it against the list above, and build the disc again or move the ROM.
+- **It stops at the start-up text:** the text says how far it got (`SD card: ...`, `Disc: reading header...`,
+  `Disc: mounting...`). If the drive doesn't answer, the game gives up on the disc after a few seconds and looks on the SD
+  card instead. Please report where it stopped, and try the [SD card](#from-an-sd-card) way meanwhile.
+- **It runs slowly in Dolphin:** check that **Config > Advanced > Enable Write-Back Cache** and **Enable MMU** are off,
+  and **Config > General > Enable Dual Core** is on.
 - **An occasional hitch in Dolphin:** the GameCube's picture runs at 59.82 or 59.94 frames a second, and a 60 Hz monitor
   has to show one twice now and then. A variable refresh rate monitor, or a faster one, avoids it.
 - **The TV won't show the picture:** build with `VIDEO=480i`.
@@ -188,6 +228,10 @@ While things are moving, `M`, `D`, `P` and `S` should stay at 0.
 
 - **It hasn't been tested on a real GameCube or Wii yet.** If you try one, reports are welcome, with the speed readout's
   numbers.
+- **Nintendont is untested since its fix.** Earlier discs stopped at "looking for ROMs" there
+  ([issue #1](https://github.com/DCRSDK/S3K-DCRSDK-Edition/issues/1)). Starting through the GameCube's own menu (the
+  IPL) works in Dolphin, with **Skip Main Menu** off, but hasn't been tried on a console. If either fails, start
+  `s3k-gc.dol` from an SD card with Swiss.
 
 ## Tested
 

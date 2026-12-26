@@ -28,10 +28,55 @@ ALIGN_FILE = 0x8000
 
 def align(n, a): return (n + a - 1) // a * a
 
+# opening.bnr: the banner the IPL's menu shows, and a file the IPL insists on: after the apploader it loads
+# /opening.bnr, and without one it never marks the disc ready (it waits for the lid instead), so an IPL boot hangs
+# during the boot animation. Original art only: a gradient with "S3K-C" / "DCRSDK" in a 3x5 pixel font.
+FONT = {"S": (7,4,7,1,7), "3": (7,1,7,1,7), "K": (5,5,6,5,5), "-": (0,0,7,0,0), "C": (7,4,4,4,7),
+        "D": (6,5,5,5,6), "R": (6,5,6,5,5), " ": (0,0,0,0,0)}
+
+def banner_image() -> bytes:
+    W, H = 96, 32
+    px = [[0] * W for _ in range(H)]
+    for y in range(H):                               # dark-to-light blue, top to bottom
+        for x in range(W):
+            b = 10 + (y * 16) // H
+            px[y][x] = 0x8000 | (1 << 10) | (3 << 5) | b
+    def text(t, x0, y0, scale, colour):
+        for i, ch in enumerate(t):
+            g = FONT[ch]
+            for r in range(5):
+                for c in range(3):
+                    if g[r] & (4 >> c):
+                        for dy in range(scale):
+                            for dx in range(scale):
+                                X, Y = x0 + (i * 4 + c) * scale + dx, y0 + r * scale + dy
+                                if 0 <= X < W and 0 <= Y < H:
+                                    px[Y][X] = colour
+    text("S3K-C", (W - (5 * 4 - 1) * 3) // 2, 3, 3, 0xFFFF)          # white, large
+    text("DCRSDK", (W - (6 * 4 - 1) * 2) // 2, 21, 2, 0x8000 | (31 << 10) | (26 << 5) | 6)   # gold
+    out = bytearray()                                # RGB5A3, 4x4 tiles, tiles row-major
+    for ty in range(0, H, 4):
+        for tx in range(0, W, 4):
+            for y in range(ty, ty + 4):
+                for x in range(tx, tx + 4):
+                    out += struct.pack(">H", px[y][x])
+    return bytes(out)
+
+def banner(region: str) -> bytes:
+    def field(t, n): return t.encode("ascii")[: n - 1].ljust(n, b"\0")
+    info = (field("Sonic 3 & Knuckles", 0x20) + field("DCRSDK", 0x20) +
+            field("Sonic 3 & Knuckles - DCRSDK Edition", 0x40) + field("DCRSDK and Tongara", 0x40) +
+            field("Native C translation, played from your own ROM.", 0x80))
+    magic, langs = (b"BNR2", 6) if region == "pal" else (b"BNR1", 1)   # PAL: one block per language
+    return magic + b"\0" * 0x1C + banner_image() + info * langs
+
 def build_apploader(code: bytes) -> bytes:
     hdr = b"2026/12/03".ljust(16, b"\0")
-    hdr += struct.pack(">III", 0x81200000, len(code), 0) + b"\0" * 4
-    return hdr + code + b"\0" * (align(len(code), 32) - len(code))
+    # The size is a 32-byte multiple: the real IPL loads the apploader by DVD DMA, which only moves whole 32-byte
+    # blocks (Dolphin's Skip Main Menu boot does not care, so an odd size only broke IPL boots).
+    size = align(len(code), 32)
+    hdr += struct.pack(">III", 0x81200000, size, 0) + b"\0" * 4
+    return hdr + code + b"\0" * (size - len(code))
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -80,6 +125,7 @@ def main():
         sys.exit(f"mkgcm: no usable ROM in {a.files} (put your own unmodified dump there: the lock-on combination, "
                  "or Sonic & Knuckles [+ Sonic 3])")
     files += jam
+    files.append(("opening.bnr", banner(a.region)))
 
     # Place everything.
     loader_off = 0x2440
@@ -121,7 +167,7 @@ def main():
 
     with open(a.output, "wb") as f: f.write(img)
     print(f"mkgcm: wrote {a.output} ({total / 1048576:.1f} MB): apploader {loader_off:#x}, DOL {dol_off:#x}, "
-          f"FST {fst_off:#x}, {len(files) - len(jam)} ROM file(s), {len(jam)} Jam layout pack(s). Personal use only - do not distribute.")
+          f"FST {fst_off:#x}, {len(files) - len(jam) - 1} ROM file(s), {len(jam)} Jam layout pack(s), banner. Personal use only - do not distribute.")
 
 if __name__ == "__main__":
     main()

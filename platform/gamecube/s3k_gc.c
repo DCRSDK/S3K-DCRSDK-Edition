@@ -23,6 +23,7 @@
  * Pads 1/2: D-pad/stick = D-pad, B/Y = A, A = B, X = C, Start = Start. Z + Start = exit to the loader. */
 #include <gccore.h>
 #include <ogc/dvd.h>
+#include <ogc/machine/processor.h>
 #include <ogc/lwp_watchdog.h>
 #include <ogc/usbgecko.h>
 #include <fat.h>
@@ -61,6 +62,7 @@
 #define CRC_SK       UINT32_C(0x0658f691)
 #define CRC_S3       UINT32_C(0x9bc192ce)
 
+static int console_live;                          /* the boot console is still on screen (the game has not drawn) */
 static GXRModeObj *rmode;static void *xfb[2];static unsigned xfb_index;
 static uint16_t *tex_buf;static GXTexObj tex_obj;
 static uint8_t indices[320*240];
@@ -187,7 +189,7 @@ static void draw(unsigned w,unsigned h) {
     GX_Position2f32(x1,y1);GX_TexCoord2f32(u1,v1);
     GX_Position2f32(x0,y1);GX_TexCoord2f32(0.0f,v1);
     GX_End();
-    xfb_index^=1u;
+    xfb_index^=1u;console_live=0;
     GX_CopyDisp(xfb[xfb_index],GX_TRUE);
     GX_DrawDone();
     VIDEO_SetNextFramebuffer(xfb[xfb_index]);VIDEO_Flush();
@@ -590,15 +592,56 @@ static void rom_offer(RomSet *r,uint8_t *d,size_t n) {   /* takes ownership of d
 }
 /* Boot disc. GCM: header at 0 (FST offset/size at 0x424/0x428); FST = 12-byte entries then names.
  * DVD reads need a 32-byte-aligned buffer, a 32-byte-multiple length and a 4-byte-aligned offset. */
-static dvdcmdblk dvd_blk;
+/* Every disc command is asynchronous with a time limit, so a drive that never answers (Nintendont's emulated
+ * drive after a reset, a loader that left the drive in a state libogc does not expect) makes the frontend give up
+ * on the disc and go on to SD instead of hanging at "looking for ROMs". Once a command has timed out the disc is
+ * not touched again. */
+#define DVD_TIMEOUT_MS 4000u
+static dvdcmdblk dvd_blk;static volatile int dvd_done;static volatile s32 dvd_result;static int dvd_dead;
+static void dvd_cb(s32 result,dvdcmdblk *block) {(void)block;dvd_result=result;dvd_done=1;}
+static int dvd_wait(unsigned ms) {
+    u64 start=gettime();
+    while (!dvd_done) {
+        if (ticks_to_millisecs(gettime()-start)>ms) {dvd_dead=1;printf("Disc: no answer after %u ms\n",ms);return 0;}
+        VIDEO_WaitVSync();
+    }
+    if (dvd_result<0) printf("Disc: command failed (%d)\n",(int)dvd_result);
+    return dvd_result>=0;
+}
 static int dvd_read(void *buf,uint32_t len,uint32_t off) {
     uint8_t *p=buf;uint32_t left=len;
+    if (dvd_dead) return 0;
     while (left) {
         uint32_t chunk=left>0x10000u?0x10000u:left;
-        if (DVD_ReadPrio(&dvd_blk,p,chunk,off,2)<0) return 0;
+        dvd_done=0;
+        s32 q=DVD_ReadAbsAsyncPrio(&dvd_blk,p,chunk,off,dvd_cb,2);
+        if (q<=0) {printf("Disc: read not queued (%d)\n",(int)q);return 0;}
+        if (!dvd_wait(DVD_TIMEOUT_MS)) return 0;
         p+=chunk;off+=chunk;left-=chunk;
     }
     DCInvalidateRange(buf,len);
+    return 1;
+}
+/* Opening the drive, as libogc's own disc driver does (dvdio_Startup in libogc/dvd.c): on a GameCube a full mount
+ * (reset, spin-up, disc ID); on a Wii or Wii U, which is where Nintendont runs it, a reset and the disc ID only,
+ * with no spin-up, which an emulated drive may never answer. A read without either is never answered (Dolphin), so
+ * one of them always comes first. Both have a time limit, so a drive that does not answer means SD, not a hang. */
+#define PVR_GAMECUBE 0x00083214u
+static dvddiskid dvd_id ATTRIBUTE_ALIGN(32);
+static int dvd_open(uint8_t *hdr,uint32_t len) {
+    DVD_Init();
+    int gamecube=mfpvr()==PVR_GAMECUBE;
+    printf("Disc: %s...\n",gamecube?"mounting":"reading the disc ID (Wii)");
+    dvd_done=0;
+    if (gamecube) {
+        if (DVD_MountAsync(&dvd_blk,dvd_cb)<=0 || !dvd_wait(10000u)) {printf("Disc: mount failed, skipping it.\n");return 0;}
+    } else {
+        DVD_Reset(DVD_RESETHARD);
+        if (DVD_ReadDiskID(&dvd_blk,&dvd_id,dvd_cb)<=0 || !dvd_wait(10000u)) {printf("Disc: no disc ID, skipping it.\n");return 0;}
+    }
+    printf("Disc: reading header...\n");
+    if (!dvd_read(hdr,len,0)) return 0;
+    printf("Disc: %.6s\n",(const char*)hdr);
     return 1;
 }
 /* Sonic Jam layout packs found on the disc (kept for the session: dcrsdk_jam_layouts_attach keeps the pointer). */
@@ -606,10 +649,8 @@ static int dvd_read(void *buf,uint32_t len,uint32_t off) {
 static uint8_t *jam_pack[2];static uint32_t jam_size[2];
 #endif
 static void scan_disc(RomSet *r) {
-    DVD_Init();
-    if (DVD_Mount()<0) return;
     static uint8_t hdr[0x440] ATTRIBUTE_ALIGN(32);
-    if (!dvd_read(hdr,sizeof hdr,0)) return;
+    if (!dvd_open(hdr,sizeof hdr)) return;
     uint32_t fst_off=be32(hdr+0x424),fst_size=be32(hdr+0x428);
     if (!fst_off || fst_size<12u || fst_size>0x100000u) return;
     uint32_t fst_len=(fst_size+31u)&~31u;
@@ -675,12 +716,14 @@ static void sd_init(void) {
 
 /* ---- boot console / failure ----------------------------------------------------------------------- */
 static void console_on(void) {
+    console_live=1;
     CON_Init(xfb[0],20,20,rmode->fbWidth,rmode->xfbHeight,rmode->fbWidth*VI_DISPLAY_PIX_SZ);
     VIDEO_SetNextFramebuffer(xfb[0]);VIDEO_Flush();VIDEO_WaitVSync();
 }
 static void fail(const char *text) {
-    console_on();
-    printf("\x1b[2J\n\nSonic 3 & Knuckles (C translation)\n\n%s\n\nPress START to exit.\n",text);
+    if (!console_live) console_on();               /* CON_Init clears the screen: keep the start-up lines if they're up */
+    else {VIDEO_SetNextFramebuffer(xfb[0]);VIDEO_Flush();VIDEO_WaitVSync();}
+    printf("\n%s\n\nPress START to exit.\n",text);   /* below the start-up lines, which say how far it got */
     for (;;) {PAD_ScanPads();if (PAD_ButtonsDown(0)&PAD_BUTTON_START) break;VIDEO_WaitVSync();}
 }
 
@@ -690,7 +733,9 @@ int main(int argc,char **argv) {
     console_on();printf("\n\nS3K-C DCRSDK Edition (GameCube) - video %s - looking for ROMs...\n",
         rmode==&TVNtsc480Prog?"480p":rmode->xfbHeight<=264u?"240p":"480i");
     gecko=usb_isgeckoalive(EXI_CHANNEL_1);
+    printf("SD card: checking...\n");
     sd_init();
+    printf(sd_root[0]?"SD card: %s\n":"SD card: none\n",sd_root);
     int rc=1;RomSet roms={0};int sk_alone=0;
     uint8_t *rom_image=memalign(32,ROM_SIZE);
     scan_disc(&roms);

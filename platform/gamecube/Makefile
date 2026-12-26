@@ -49,7 +49,9 @@ CFLAGS   := $(ARCH) -O3 -g -ffunction-sections -fdata-sections -fno-builtin-sinc
 LDFLAGS  := $(ARCH) -g -Wl,--gc-sections -Wl,-Map,$(BUILD)/s3k-gc.map -L$(OGC)/lib/cube
 
 # Apploader: freestanding, no small-data sections (no crt to set up r2/r13); -lgcc for any compiler helper.
-APP_CFLAGS := -mcpu=750 -meabi -mhard-float -G0 -msdata=none -O2 -ffreestanding -fno-builtin -nostdlib -nostartfiles -Wall
+# -msoft-float: the real IPL (BIOS) may call it with the FPU off, where any FP instruction would crash; Dolphin's
+# "Skip Main Menu" boot leaves it on, which is why only an IPL boot failed.
+APP_CFLAGS := -mcpu=750 -meabi -msoft-float -G0 -msdata=none -O2 -ffreestanding -fno-builtin -nostdlib -nostartfiles -Wall
 
 all: $(BUILD)/s3k-gc.dol
 
