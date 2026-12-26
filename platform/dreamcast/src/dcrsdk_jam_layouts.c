@@ -6,9 +6,8 @@
  * the option is on and the pack has the level, Load_Sprites and Load_Rings get an
  * address in S3K_JAM_BASE's window (src/core.c) in place of the ROM's.
  *
- * No layout bytes are compiled in. The player makes the packs from their own copy
- * of Sonic Jam with tools/pack_jam_layouts.py, and puts them in the disc's jam
- * folder beside the ROM: jam/normal.lay and jam/easy.lay.
+ * The layouts are assets, not compiled in: jam/normal.lay and jam/easy.lay, in the
+ * repo and in every build (JAM_LAYOUTS.md). tools/pack_jam_layouts.py made them.
  *
  * Pack format (all big-endian):
  *   "S3KJAMLY"  u16 version (1)  u16 entry count

@@ -1,383 +1,1516 @@
-; Made by tools/build_layouts_md.py. An entry: zone, act, 0 for objects or 1 for rings, 0, and where it is
+; Made by tools/build_layouts_md.py
+;
+; Where a level's layouts are: zone, act, 0 for objects or 1 for rings, 0, and the address
 
 Jam_Normal:
-		dc.w 94-1
+		dc.w 31-1
 		dc.b $0, 0, 0, 0
-		dc.l Jam_Layouts+$6
-		dc.b $0, 0, 1, 0
-		dc.l AIZ1_Rings
+		dc.l Jam_Normal_0_1+$80000000
 		dc.b $0, 1, 0, 0
-		dc.l Jam_Layouts+$39C
-		dc.b $0, 1, 1, 0
-		dc.l AIZ2_Rings
+		dc.l Jam_Normal_0_2+$80000000
 		dc.b $1, 0, 0, 0
-		dc.l Jam_Layouts+$150C
-		dc.b $1, 0, 1, 0
-		dc.l HCZ1_Rings
+		dc.l Jam_Normal_1_1+$80000000
 		dc.b $1, 1, 0, 0
-		dc.l Jam_Layouts+$1E06
+		dc.l Jam_Normal_1_2+$80000000
 		dc.b $1, 1, 1, 0
-		dc.l Jam_Layouts+$2A1E
+		dc.l Jam_Whole+$6
 		dc.b $2, 0, 0, 0
-		dc.l Jam_Layouts+$2E42
-		dc.b $2, 0, 1, 0
-		dc.l MGZ1_Rings
+		dc.l Jam_Normal_2_1+$80000000
 		dc.b $2, 1, 0, 0
-		dc.l Jam_Layouts+$38CE
-		dc.b $2, 1, 1, 0
-		dc.l MGZ2_Rings
+		dc.l Jam_Normal_2_2+$80000000
 		dc.b $3, 0, 0, 0
-		dc.l Jam_Layouts+$4096
-		dc.b $3, 0, 1, 0
-		dc.l CNZ1_Rings
+		dc.l Jam_Normal_3_1+$80000000
 		dc.b $3, 1, 0, 0
-		dc.l Jam_Layouts+$4B82
-		dc.b $3, 1, 1, 0
-		dc.l CNZ2_Rings
+		dc.l Jam_Normal_3_2+$80000000
 		dc.b $4, 0, 0, 0
-		dc.l Jam_Layouts+$5B90
-		dc.b $4, 0, 1, 0
-		dc.l FBZ1_Rings
+		dc.l Jam_Normal_4_1+$80000000
 		dc.b $4, 1, 0, 0
-		dc.l Jam_Layouts+$65DA
-		dc.b $4, 1, 1, 0
-		dc.l FBZ2_Rings
+		dc.l Jam_Normal_4_2+$80000000
 		dc.b $5, 0, 0, 0
-		dc.l Jam_Layouts+$7048
-		dc.b $5, 0, 1, 0
-		dc.l ICZ1_Rings
+		dc.l Jam_Normal_5_1+$80000000
 		dc.b $5, 1, 0, 0
-		dc.l Jam_Layouts+$7624
-		dc.b $5, 1, 1, 0
-		dc.l ICZ2_Rings
+		dc.l Jam_Normal_5_2+$80000000
 		dc.b $6, 0, 0, 0
-		dc.l Jam_Layouts+$7EB2
-		dc.b $6, 0, 1, 0
-		dc.l LBZ1_Rings
+		dc.l Jam_Normal_6_1+$80000000
 		dc.b $6, 1, 0, 0
-		dc.l Jam_Layouts+$889C
+		dc.l Jam_Normal_6_2+$80000000
 		dc.b $6, 1, 1, 0
-		dc.l Jam_Layouts+$9412
+		dc.l Jam_Whole+$42A
 		dc.b $7, 0, 0, 0
-		dc.l Jam_Layouts+$9A8E
-		dc.b $7, 0, 1, 0
-		dc.l MHZ1_Rings
+		dc.l Jam_Normal_7_1+$80000000
 		dc.b $7, 1, 0, 0
-		dc.l Jam_Layouts+$A84A
-		dc.b $7, 1, 1, 0
-		dc.l MHZ2_Rings
+		dc.l Jam_Normal_7_2+$80000000
 		dc.b $8, 0, 0, 0
-		dc.l Jam_Layouts+$B50A
-		dc.b $8, 0, 1, 0
-		dc.l SOZ1_Rings
+		dc.l Jam_Normal_8_1+$80000000
 		dc.b $8, 1, 0, 0
-		dc.l Jam_Layouts+$C2BA
+		dc.l Jam_Normal_8_2+$80000000
 		dc.b $8, 1, 1, 0
-		dc.l Jam_Layouts+$CE1E
+		dc.l Jam_Whole+$AA6
 		dc.b $9, 0, 0, 0
-		dc.l Jam_Layouts+$D2A6
+		dc.l Jam_Normal_9_1+$80000000
 		dc.b $9, 0, 1, 0
-		dc.l Jam_Layouts+$E0E6
+		dc.l Jam_Whole+$F2E
 		dc.b $9, 1, 0, 0
-		dc.l Jam_Layouts+$E60E
-		dc.b $9, 1, 1, 0
-		dc.l LRZ2_Rings
+		dc.l Jam_Normal_9_2+$80000000
 		dc.b $A, 0, 0, 0
-		dc.l Jam_Layouts+$F0B8
-		dc.b $A, 0, 1, 0
-		dc.l SSZ1_Rings
-		dc.b $A, 1, 0, 0
-		dc.l SSZ2_Sprites
-		dc.b $A, 1, 1, 0
-		dc.l SSZ2_Rings
+		dc.l Jam_Normal_A_1+$80000000
 		dc.b $B, 0, 0, 0
-		dc.l Jam_Layouts+$F5BC
-		dc.b $B, 0, 1, 0
-		dc.l DEZ1_Rings
+		dc.l Jam_Normal_B_1+$80000000
 		dc.b $B, 1, 0, 0
-		dc.l Jam_Layouts+$FE56
-		dc.b $B, 1, 1, 0
-		dc.l DEZ2_Rings
-		dc.b $C, 0, 0, 0
-		dc.l DDZ1_Sprites
+		dc.l Jam_Normal_B_2+$80000000
 		dc.b $C, 0, 1, 0
-		dc.l Jam_Layouts+$109F6
-		dc.b $C, 1, 0, 0
-		dc.l DDZ2_Sprites
-		dc.b $C, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $D, 0, 0, 0
-		dc.l DDZ2_Sprites
-		dc.b $D, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $D, 1, 0, 0
-		dc.l DDZ2_Sprites
-		dc.b $D, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $E, 0, 0, 0
-		dc.l ALZ_Sprites
-		dc.b $E, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $E, 1, 0, 0
-		dc.l ALZ_Sprites
-		dc.b $E, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $F, 0, 0, 0
-		dc.l BPZ_Sprites
-		dc.b $F, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $F, 1, 0, 0
-		dc.l BPZ_Sprites
-		dc.b $F, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $10, 0, 0, 0
-		dc.l DPZ_Sprites
-		dc.b $10, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $10, 1, 0, 0
-		dc.l DPZ_Sprites
-		dc.b $10, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $11, 0, 0, 0
-		dc.l CGZ_Sprites
-		dc.b $11, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $11, 1, 0, 0
-		dc.l CGZ_Sprites
-		dc.b $11, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $12, 0, 0, 0
-		dc.l EMZ_Sprites
-		dc.b $12, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $12, 1, 0, 0
-		dc.l EMZ_Sprites
-		dc.b $12, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $13, 0, 0, 0
-		dc.l Gumball_Sprites
-		dc.b $13, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $13, 1, 0, 0
-		dc.l Gumball_Sprites
-		dc.b $13, 1, 1, 0
-		dc.l SSZ2_Rings
+		dc.l Jam_Whole+$1456
 		dc.b $14, 0, 0, 0
-		dc.l Jam_Layouts+$10DBA
+		dc.l Jam_Whole+$181A
 		dc.b $14, 1, 0, 0
-		dc.l Jam_Layouts+$10DBA
-		dc.b $15, 0, 0, 0
-		dc.l DDZ2_Sprites
-		dc.b $15, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $15, 1, 0, 0
-		dc.l DDZ2_Sprites
-		dc.b $15, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $16, 0, 0, 0
-		dc.l LRZ3_Sprites
-		dc.b $16, 0, 1, 0
-		dc.l LRZ3_Rings
-		dc.b $16, 1, 0, 0
-		dc.l HPZ_Sprites
-		dc.b $16, 1, 1, 0
-		dc.l HPZ_Rings
-		dc.b $17, 0, 0, 0
-		dc.l DDZ2_Sprites
+		dc.l Jam_Whole+$181A
 		dc.b $17, 0, 1, 0
-		dc.l Jam_Layouts+$11018
-		dc.b $17, 1, 0, 0
-		dc.l HPZMini_Sprites
-		dc.b $17, 1, 1, 0
-		dc.l SSZ2_Rings
+		dc.l Jam_Whole+$1A78
 
 Jam_Easy:
-		dc.w 94-1
+		dc.w 32-1
 		dc.b $0, 0, 0, 0
-		dc.l Jam_Layouts+$11044
-		dc.b $0, 0, 1, 0
-		dc.l AIZ1_Rings
+		dc.l Jam_Easy_0_1+$80000000
 		dc.b $0, 1, 0, 0
-		dc.l Jam_Layouts+$113A4
-		dc.b $0, 1, 1, 0
-		dc.l AIZ2_Rings
-		dc.b $1, 0, 0, 0
-		dc.l HCZ1_Sprites
-		dc.b $1, 0, 1, 0
-		dc.l HCZ1_Rings
+		dc.l Jam_Easy_0_2+$80000000
 		dc.b $1, 1, 0, 0
-		dc.l Jam_Layouts+$1248A
+		dc.l Jam_Easy_1_2+$80000000
 		dc.b $1, 1, 1, 0
-		dc.l Jam_Layouts+$2A1E
+		dc.l Jam_Whole+$6
 		dc.b $2, 0, 0, 0
-		dc.l Jam_Layouts+$2E42
-		dc.b $2, 0, 1, 0
-		dc.l MGZ1_Rings
+		dc.l Jam_Normal_2_1+$80000000
 		dc.b $2, 1, 0, 0
-		dc.l Jam_Layouts+$12F8E
-		dc.b $2, 1, 1, 0
-		dc.l MGZ2_Rings
+		dc.l Jam_Easy_2_2+$80000000
 		dc.b $3, 0, 0, 0
-		dc.l Jam_Layouts+$4096
-		dc.b $3, 0, 1, 0
-		dc.l CNZ1_Rings
+		dc.l Jam_Normal_3_1+$80000000
 		dc.b $3, 1, 0, 0
-		dc.l Jam_Layouts+$13630
-		dc.b $3, 1, 1, 0
-		dc.l CNZ2_Rings
+		dc.l Jam_Easy_3_2+$80000000
 		dc.b $4, 0, 0, 0
-		dc.l Jam_Layouts+$5B90
-		dc.b $4, 0, 1, 0
-		dc.l FBZ1_Rings
+		dc.l Jam_Normal_4_1+$80000000
 		dc.b $4, 1, 0, 0
-		dc.l Jam_Layouts+$14542
-		dc.b $4, 1, 1, 0
-		dc.l FBZ2_Rings
+		dc.l Jam_Easy_4_2+$80000000
 		dc.b $5, 0, 0, 0
-		dc.l Jam_Layouts+$7048
-		dc.b $5, 0, 1, 0
-		dc.l ICZ1_Rings
+		dc.l Jam_Normal_5_1+$80000000
 		dc.b $5, 1, 0, 0
-		dc.l Jam_Layouts+$14D2E
-		dc.b $5, 1, 1, 0
-		dc.l ICZ2_Rings
+		dc.l Jam_Easy_5_2+$80000000
 		dc.b $6, 0, 0, 0
-		dc.l Jam_Layouts+$154DE
-		dc.b $6, 0, 1, 0
-		dc.l LBZ1_Rings
+		dc.l Jam_Easy_6_1+$80000000
 		dc.b $6, 1, 0, 0
-		dc.l Jam_Layouts+$15ECE
+		dc.l Jam_Easy_6_2+$80000000
 		dc.b $6, 1, 1, 0
-		dc.l Jam_Layouts+$169C6
+		dc.l Jam_Whole+$1AA4
 		dc.b $7, 0, 0, 0
-		dc.l Jam_Layouts+$17042
-		dc.b $7, 0, 1, 0
-		dc.l MHZ1_Rings
+		dc.l Jam_Easy_7_1+$80000000
 		dc.b $7, 1, 0, 0
-		dc.l Jam_Layouts+$17DB6
-		dc.b $7, 1, 1, 0
-		dc.l MHZ2_Rings
+		dc.l Jam_Easy_7_2+$80000000
 		dc.b $8, 0, 0, 0
-		dc.l Jam_Layouts+$B50A
-		dc.b $8, 0, 1, 0
-		dc.l SOZ1_Rings
+		dc.l Jam_Normal_8_1+$80000000
 		dc.b $8, 1, 0, 0
-		dc.l Jam_Layouts+$18A40
+		dc.l Jam_Easy_8_2+$80000000
 		dc.b $8, 1, 1, 0
-		dc.l Jam_Layouts+$CE1E
+		dc.l Jam_Whole+$AA6
 		dc.b $9, 0, 0, 0
-		dc.l Jam_Layouts+$19526
+		dc.l Jam_Easy_9_1+$80000000
 		dc.b $9, 0, 1, 0
-		dc.l Jam_Layouts+$1A17A
+		dc.l Jam_Whole+$2120
 		dc.b $9, 1, 0, 0
-		dc.l Jam_Layouts+$E60E
-		dc.b $9, 1, 1, 0
-		dc.l LRZ2_Rings
+		dc.l Jam_Normal_9_2+$80000000
 		dc.b $A, 0, 0, 0
-		dc.l Jam_Layouts+$1A6A2
+		dc.l Jam_Easy_A_1+$80000000
 		dc.b $A, 0, 1, 0
-		dc.l Jam_Layouts+$1ABA6
-		dc.b $A, 1, 0, 0
-		dc.l SSZ2_Sprites
-		dc.b $A, 1, 1, 0
-		dc.l SSZ2_Rings
+		dc.l Jam_Whole+$2648
 		dc.b $B, 0, 0, 0
-		dc.l Jam_Layouts+$1AE8A
-		dc.b $B, 0, 1, 0
-		dc.l DEZ1_Rings
+		dc.l Jam_Easy_B_1+$80000000
 		dc.b $B, 1, 0, 0
-		dc.l Jam_Layouts+$1B724
-		dc.b $B, 1, 1, 0
-		dc.l DEZ2_Rings
+		dc.l Jam_Easy_B_2+$80000000
 		dc.b $C, 0, 0, 0
-		dc.l Jam_Layouts+$1C28E
+		dc.l Jam_Easy_C_1+$80000000
 		dc.b $C, 0, 1, 0
-		dc.l Jam_Layouts+$109F6
-		dc.b $C, 1, 0, 0
-		dc.l DDZ2_Sprites
-		dc.b $C, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $D, 0, 0, 0
-		dc.l DDZ2_Sprites
-		dc.b $D, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $D, 1, 0, 0
-		dc.l DDZ2_Sprites
-		dc.b $D, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $E, 0, 0, 0
-		dc.l ALZ_Sprites
-		dc.b $E, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $E, 1, 0, 0
-		dc.l ALZ_Sprites
-		dc.b $E, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $F, 0, 0, 0
-		dc.l BPZ_Sprites
-		dc.b $F, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $F, 1, 0, 0
-		dc.l BPZ_Sprites
-		dc.b $F, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $10, 0, 0, 0
-		dc.l DPZ_Sprites
-		dc.b $10, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $10, 1, 0, 0
-		dc.l DPZ_Sprites
-		dc.b $10, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $11, 0, 0, 0
-		dc.l CGZ_Sprites
-		dc.b $11, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $11, 1, 0, 0
-		dc.l CGZ_Sprites
-		dc.b $11, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $12, 0, 0, 0
-		dc.l EMZ_Sprites
-		dc.b $12, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $12, 1, 0, 0
-		dc.l EMZ_Sprites
-		dc.b $12, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $13, 0, 0, 0
-		dc.l Gumball_Sprites
-		dc.b $13, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $13, 1, 0, 0
-		dc.l Gumball_Sprites
-		dc.b $13, 1, 1, 0
-		dc.l SSZ2_Rings
+		dc.l Jam_Whole+$1456
 		dc.b $14, 0, 0, 0
-		dc.l Jam_Layouts+$10DBA
+		dc.l Jam_Whole+$181A
 		dc.b $14, 1, 0, 0
-		dc.l Jam_Layouts+$10DBA
-		dc.b $15, 0, 0, 0
-		dc.l DDZ2_Sprites
-		dc.b $15, 0, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $15, 1, 0, 0
-		dc.l DDZ2_Sprites
-		dc.b $15, 1, 1, 0
-		dc.l SSZ2_Rings
-		dc.b $16, 0, 0, 0
-		dc.l LRZ3_Sprites
-		dc.b $16, 0, 1, 0
-		dc.l LRZ3_Rings
-		dc.b $16, 1, 0, 0
-		dc.l HPZ_Sprites
-		dc.b $16, 1, 1, 0
-		dc.l HPZ_Rings
-		dc.b $17, 0, 0, 0
-		dc.l DDZ2_Sprites
+		dc.l Jam_Whole+$181A
 		dc.b $17, 0, 1, 0
-		dc.l Jam_Layouts+$11018
-		dc.b $17, 1, 0, 0
-		dc.l HPZMini_Sprites
-		dc.b $17, 1, 1, 0
-		dc.l SSZ2_Rings
+		dc.l Jam_Whole+$1A78
+
+Jam_Stop:
+		dc.w $FFFF, 0, 0
+
+; The lists: how many entries, and where the first is
+Jam_Parts:
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_0_1:
+		dc.l AIZ1_Sprites+$0+(89<<24)
+		dc.l AIZ1_Sprites+$21C+(31<<24)
+		dc.l AIZ1_Sprites+$2DC+(32<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_0_2:
+		dc.l AIZ2_Sprites+$0+(127<<24)
+		dc.l Jam_Entries+$0+(1<<24)
+		dc.l AIZ2_Sprites+$2FA+(66<<24)
+		dc.l AIZ2_Sprites+$48C+(43<<24)
+		dc.l AIZ2_Sprites+$594+(12<<24)
+		dc.l AIZ2_Sprites+$5E2+(29<<24)
+		dc.l AIZ2_Sprites+$696+(31<<24)
+		dc.l AIZ2_Sprites+$756+(255<<24)
+		dc.l AIZ2_Sprites+$D50+(47<<24)
+		dc.l AIZ2_Sprites+$E70+(15<<24)
+		dc.l AIZ2_Sprites+$ED0+(2<<24)
+		dc.l AIZ2_Sprites+$EE2+(55<<24)
+		dc.l AIZ2_Sprites+$1032+(17<<24)
+		dc.l AIZ2_Sprites+$109E+(43<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_1_1:
+		dc.l HCZ1_Sprites+$0+(255<<24)
+		dc.l HCZ1_Sprites+$5FA+(9<<24)
+		dc.l HCZ1_Sprites+$636+(8<<24)
+		dc.l HCZ1_Sprites+$66C+(110<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_1_2:
+		dc.l HCZ2_Sprites+$0+(9<<24)
+		dc.l Jam_Entries+$6+(7<<24)
+		dc.l HCZ2_Sprites+$42+(2<<24)
+		dc.l Jam_Entries+$30+(1<<24)
+		dc.l HCZ2_Sprites+$4E+(21<<24)
+		dc.l HCZ2_Sprites+$D2+(7<<24)
+		dc.l HCZ2_Sprites+$102+(3<<24)
+		dc.l Jam_Entries+$36+(1<<24)
+		dc.l HCZ2_Sprites+$114+(188<<24)
+		dc.l HCZ2_Sprites+$582+(242<<24)
+		dc.l Jam_Entries+$3C+(1<<24)
+		dc.l HCZ2_Sprites+$B2E+(17<<24)
+		dc.l HCZ2_Sprites+$B9A+(16<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_2_1:
+		dc.l MGZ1_Sprites+$0+(78<<24)
+		dc.l Jam_Entries+$42+(1<<24)
+		dc.l MGZ1_Sprites+$1DA+(10<<24)
+		dc.l MGZ1_Sprites+$21C+(1<<24)
+		dc.l MGZ1_Sprites+$228+(6<<24)
+		dc.l MGZ1_Sprites+$252+(1<<24)
+		dc.l MGZ1_Sprites+$25E+(57<<24)
+		dc.l MGZ1_Sprites+$3C0+(1<<24)
+		dc.l Jam_Entries+$48+(3<<24)
+		dc.l MGZ1_Sprites+$3C6+(38<<24)
+		dc.l MGZ1_Sprites+$4B0+(35<<24)
+		dc.l Jam_Entries+$5A+(1<<24)
+		dc.l MGZ1_Sprites+$582+(73<<24)
+		dc.l Jam_Entries+$60+(1<<24)
+		dc.l MGZ1_Sprites+$738+(5<<24)
+		dc.l MGZ1_Sprites+$75C+(22<<24)
+		dc.l MGZ1_Sprites+$7E6+(64<<24)
+		dc.l Jam_Entries+$66+(1<<24)
+		dc.l MGZ1_Sprites+$96C+(1<<24)
+		dc.l MGZ1_Sprites+$978+(5<<24)
+		dc.l MGZ1_Sprites+$99C+(23<<24)
+		dc.l MGZ1_Sprites+$A2C+(22<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_2_2:
+		dc.l MGZ2_Sprites+$0+(5<<24)
+		dc.l MGZ2_Sprites+$24+(38<<24)
+		dc.l MGZ2_Sprites+$10E+(42<<24)
+		dc.l Jam_Entries+$6C+(1<<24)
+		dc.l MGZ2_Sprites+$216+(45<<24)
+		dc.l MGZ2_Sprites+$32A+(30<<24)
+		dc.l Jam_Entries+$72+(1<<24)
+		dc.l MGZ2_Sprites+$3DE+(1<<24)
+		dc.l MGZ2_Sprites+$3F0+(1<<24)
+		dc.l Jam_Entries+$78+(1<<24)
+		dc.l MGZ2_Sprites+$3F6+(16<<24)
+		dc.l MGZ2_Sprites+$462+(1<<24)
+		dc.l MGZ2_Sprites+$46E+(37<<24)
+		dc.l MGZ2_Sprites+$552+(85<<24)
+		dc.l MGZ2_Sprites+$756+(1<<24)
+		dc.l MGZ2_Sprites+$762+(19<<24)
+		dc.l MGZ2_Sprites+$7E0+(7<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_3_1:
+		dc.l CNZ1_Sprites+$0+(92<<24)
+		dc.l CNZ1_Sprites+$22E+(7<<24)
+		dc.l CNZ1_Sprites+$25E+(11<<24)
+		dc.l CNZ1_Sprites+$2A6+(21<<24)
+		dc.l CNZ1_Sprites+$32A+(46<<24)
+		dc.l CNZ1_Sprites+$44A+(7<<24)
+		dc.l CNZ1_Sprites+$480+(21<<24)
+		dc.l CNZ1_Sprites+$504+(68<<24)
+		dc.l CNZ1_Sprites+$6A2+(21<<24)
+		dc.l CNZ1_Sprites+$726+(16<<24)
+		dc.l CNZ1_Sprites+$792+(8<<24)
+		dc.l CNZ1_Sprites+$7CE+(11<<24)
+		dc.l CNZ1_Sprites+$816+(66<<24)
+		dc.l CNZ1_Sprites+$9A8+(14<<24)
+		dc.l CNZ1_Sprites+$A02+(5<<24)
+		dc.l CNZ1_Sprites+$A26+(2<<24)
+		dc.l Jam_Entries+$7E+(1<<24)
+		dc.l CNZ1_Sprites+$A32+(4<<24)
+		dc.l CNZ1_Sprites+$A56+(2<<24)
+		dc.l CNZ1_Sprites+$A6E+(13<<24)
+		dc.l CNZ1_Sprites+$AC2+(12<<24)
+		dc.l CNZ1_Sprites+$B10+(17<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_3_2:
+		dc.l CNZ2_Sprites+$0+(79<<24)
+		dc.l CNZ2_Sprites+$1E0+(5<<24)
+		dc.l CNZ2_Sprites+$210+(1<<24)
+		dc.l Jam_Entries+$84+(1<<24)
+		dc.l CNZ2_Sprites+$216+(37<<24)
+		dc.l CNZ2_Sprites+$2FA+(2<<24)
+		dc.l CNZ2_Sprites+$30C+(19<<24)
+		dc.l CNZ2_Sprites+$384+(11<<24)
+		dc.l CNZ2_Sprites+$3CC+(11<<24)
+		dc.l CNZ2_Sprites+$414+(6<<24)
+		dc.l CNZ2_Sprites+$43E+(18<<24)
+		dc.l CNZ2_Sprites+$4B0+(33<<24)
+		dc.l CNZ2_Sprites+$57C+(13<<24)
+		dc.l CNZ2_Sprites+$5D0+(11<<24)
+		dc.l CNZ2_Sprites+$618+(7<<24)
+		dc.l CNZ2_Sprites+$648+(5<<24)
+		dc.l CNZ2_Sprites+$66C+(14<<24)
+		dc.l CNZ2_Sprites+$6C6+(19<<24)
+		dc.l CNZ2_Sprites+$73E+(20<<24)
+		dc.l CNZ2_Sprites+$7BC+(52<<24)
+		dc.l CNZ2_Sprites+$8FA+(41<<24)
+		dc.l CNZ2_Sprites+$9F6+(6<<24)
+		dc.l Jam_Entries+$8A+(1<<24)
+		dc.l CNZ2_Sprites+$A1A+(5<<24)
+		dc.l Jam_Entries+$90+(1<<24)
+		dc.l CNZ2_Sprites+$A38+(27<<24)
+		dc.l Jam_Entries+$96+(1<<24)
+		dc.l CNZ2_Sprites+$ADA+(76<<24)
+		dc.l CNZ2_Sprites+$CA8+(62<<24)
+		dc.l CNZ2_Sprites+$E2E+(19<<24)
+		dc.l CNZ2_Sprites+$EAC+(2<<24)
+		dc.l CNZ2_Sprites+$EC4+(79<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_4_1:
+		dc.l FBZ1_Sprites+$0+(49<<24)
+		dc.l Jam_Entries+$9C+(3<<24)
+		dc.l FBZ1_Sprites+$12C+(2<<24)
+		dc.l Jam_Entries+$AE+(1<<24)
+		dc.l FBZ1_Sprites+$138+(2<<24)
+		dc.l Jam_Entries+$B4+(1<<24)
+		dc.l FBZ1_Sprites+$144+(2<<24)
+		dc.l Jam_Entries+$BA+(1<<24)
+		dc.l FBZ1_Sprites+$150+(2<<24)
+		dc.l Jam_Entries+$C0+(1<<24)
+		dc.l FBZ1_Sprites+$15C+(3<<24)
+		dc.l Jam_Entries+$C6+(3<<24)
+		dc.l FBZ1_Sprites+$174+(3<<24)
+		dc.l Jam_Entries+$D8+(3<<24)
+		dc.l FBZ1_Sprites+$18C+(9<<24)
+		dc.l Jam_Entries+$EA+(3<<24)
+		dc.l FBZ1_Sprites+$1C8+(9<<24)
+		dc.l Jam_Entries+$FC+(1<<24)
+		dc.l FBZ1_Sprites+$1FE+(3<<24)
+		dc.l Jam_Entries+$102+(1<<24)
+		dc.l FBZ1_Sprites+$210+(3<<24)
+		dc.l Jam_Entries+$108+(1<<24)
+		dc.l FBZ1_Sprites+$222+(6<<24)
+		dc.l Jam_Entries+$10E+(1<<24)
+		dc.l FBZ1_Sprites+$246+(5<<24)
+		dc.l Jam_Entries+$114+(1<<24)
+		dc.l FBZ1_Sprites+$264+(2<<24)
+		dc.l Jam_Entries+$11A+(1<<24)
+		dc.l FBZ1_Sprites+$270+(54<<24)
+		dc.l Jam_Entries+$120+(1<<24)
+		dc.l FBZ1_Sprites+$3BA+(205<<24)
+		dc.l FBZ1_Sprites+$88E+(56<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_4_2:
+		dc.l FBZ2_Sprites+$0+(137<<24)
+		dc.l Jam_Entries+$126+(1<<24)
+		dc.l FBZ2_Sprites+$336+(8<<24)
+		dc.l Jam_Entries+$12C+(1<<24)
+		dc.l FBZ2_Sprites+$366+(17<<24)
+		dc.l Jam_Entries+$132+(1<<24)
+		dc.l FBZ2_Sprites+$3CC+(255<<24)
+		dc.l FBZ2_Sprites+$9C6+(24<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_5_1:
+		dc.l ICZ1_Sprites+$0+(212<<24)
+		dc.l ICZ1_Sprites+$4FE+(37<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_5_2:
+		dc.l ICZ2_Sprites+$0+(96<<24)
+		dc.l ICZ2_Sprites+$246+(59<<24)
+		dc.l Jam_Entries+$138+(1<<24)
+		dc.l ICZ2_Sprites+$3A8+(57<<24)
+		dc.l Jam_Entries+$13E+(1<<24)
+		dc.l ICZ2_Sprites+$4FE+(9<<24)
+		dc.l Jam_Entries+$144+(1<<24)
+		dc.l ICZ2_Sprites+$534+(3<<24)
+		dc.l Jam_Entries+$14A+(1<<24)
+		dc.l ICZ2_Sprites+$546+(2<<24)
+		dc.l Jam_Entries+$150+(1<<24)
+		dc.l ICZ2_Sprites+$552+(5<<24)
+		dc.l Jam_Entries+$156+(1<<24)
+		dc.l ICZ2_Sprites+$570+(5<<24)
+		dc.l Jam_Entries+$15C+(1<<24)
+		dc.l ICZ2_Sprites+$58E+(8<<24)
+		dc.l Jam_Entries+$162+(1<<24)
+		dc.l ICZ2_Sprites+$5BE+(112<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_6_1:
+		dc.l LBZ1_Sprites+$0+(69<<24)
+		dc.l LBZ1_Sprites+$1A4+(1<<24)
+		dc.l LBZ1_Sprites+$19E+(1<<24)
+		dc.l LBZ1_Sprites+$1AA+(25<<24)
+		dc.l LBZ1_Sprites+$246+(18<<24)
+		dc.l LBZ1_Sprites+$2B8+(58<<24)
+		dc.l Jam_Entries+$168+(1<<24)
+		dc.l LBZ1_Sprites+$41A+(9<<24)
+		dc.l LBZ1_Sprites+$45C+(1<<24)
+		dc.l LBZ1_Sprites+$456+(1<<24)
+		dc.l LBZ1_Sprites+$462+(2<<24)
+		dc.l Jam_Entries+$16E+(1<<24)
+		dc.l LBZ1_Sprites+$474+(2<<24)
+		dc.l LBZ1_Sprites+$486+(14<<24)
+		dc.l LBZ1_Sprites+$4E0+(19<<24)
+		dc.l LBZ1_Sprites+$558+(20<<24)
+		dc.l Jam_Entries+$174+(2<<24)
+		dc.l LBZ1_Sprites+$5D0+(1<<24)
+		dc.l LBZ1_Sprites+$5DC+(18<<24)
+		dc.l LBZ1_Sprites+$64E+(25<<24)
+		dc.l LBZ1_Sprites+$6EA+(8<<24)
+		dc.l Jam_Entries+$180+(1<<24)
+		dc.l LBZ1_Sprites+$720+(41<<24)
+		dc.l LBZ1_Sprites+$828+(1<<24)
+		dc.l LBZ1_Sprites+$816+(3<<24)
+		dc.l LBZ1_Sprites+$82E+(6<<24)
+		dc.l LBZ1_Sprites+$858+(1<<24)
+		dc.l LBZ1_Sprites+$852+(1<<24)
+		dc.l LBZ1_Sprites+$85E+(1<<24)
+		dc.l LBZ1_Sprites+$86A+(7<<24)
+		dc.l LBZ1_Sprites+$89A+(32<<24)
+		dc.l LBZ1_Sprites+$960+(1<<24)
+		dc.l LBZ1_Sprites+$95A+(1<<24)
+		dc.l LBZ1_Sprites+$966+(17<<24)
+		dc.l LBZ1_Sprites+$9DE+(1<<24)
+		dc.l LBZ1_Sprites+$9CC+(3<<24)
+		dc.l LBZ1_Sprites+$9E4+(9<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_6_2:
+		dc.l LBZ2_Sprites+$0+(113<<24)
+		dc.l Jam_Entries+$186+(1<<24)
+		dc.l LBZ2_Sprites+$2A6+(45<<24)
+		dc.l LBZ2_Sprites+$3BA+(1<<24)
+		dc.l LBZ2_Sprites+$3B4+(1<<24)
+		dc.l LBZ2_Sprites+$3C0+(39<<24)
+		dc.l LBZ2_Sprites+$4B0+(46<<24)
+		dc.l LBZ2_Sprites+$5CA+(16<<24)
+		dc.l LBZ2_Sprites+$630+(59<<24)
+		dc.l LBZ2_Sprites+$798+(148<<24)
+		dc.l Jam_Entries+$18C+(1<<24)
+		dc.l LBZ2_Sprites+$B10+(18<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_7_1:
+		dc.l MHZ1_Sprites+$0+(255<<24)
+		dc.l MHZ1_Sprites+$5FA+(47<<24)
+		dc.l MHZ1_Sprites+$71A+(35<<24)
+		dc.l MHZ1_Sprites+$7F2+(27<<24)
+		dc.l MHZ1_Sprites+$89A+(163<<24)
+		dc.l MHZ1_Sprites+$C72+(2<<24)
+		dc.l MHZ1_Sprites+$C84+(56<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_7_2:
+		dc.l MHZ2_Sprites+$0+(67<<24)
+		dc.l MHZ2_Sprites+$198+(3<<24)
+		dc.l MHZ2_Sprites+$1B0+(6<<24)
+		dc.l Jam_Entries+$192+(1<<24)
+		dc.l MHZ2_Sprites+$1E0+(81<<24)
+		dc.l MHZ2_Sprites+$3D2+(119<<24)
+		dc.l MHZ2_Sprites+$6A2+(2<<24)
+		dc.l MHZ2_Sprites+$6B4+(10<<24)
+		dc.l MHZ2_Sprites+$6F6+(8<<24)
+		dc.l MHZ2_Sprites+$72C+(31<<24)
+		dc.l MHZ2_Sprites+$7EC+(169<<24)
+		dc.l MHZ2_Sprites+$BE8+(27<<24)
+		dc.l MHZ2_Sprites+$C90+(19<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_8_1:
+		dc.l SOZ1_Sprites+$0+(11<<24)
+		dc.l SOZ1_Sprites+$48+(1<<24)
+		dc.l SOZ1_Sprites+$42+(1<<24)
+		dc.l SOZ1_Sprites+$4E+(25<<24)
+		dc.l SOZ1_Sprites+$EA+(2<<24)
+		dc.l SOZ1_Sprites+$FC+(17<<24)
+		dc.l SOZ1_Sprites+$168+(8<<24)
+		dc.l SOZ1_Sprites+$19E+(1<<24)
+		dc.l SOZ1_Sprites+$1AA+(16<<24)
+		dc.l SOZ1_Sprites+$210+(35<<24)
+		dc.l SOZ1_Sprites+$2E8+(2<<24)
+		dc.l Jam_Entries+$198+(1<<24)
+		dc.l SOZ1_Sprites+$2F4+(2<<24)
+		dc.l SOZ1_Sprites+$306+(17<<24)
+		dc.l SOZ1_Sprites+$372+(41<<24)
+		dc.l SOZ1_Sprites+$474+(3<<24)
+		dc.l SOZ1_Sprites+$48C+(1<<24)
+		dc.l Jam_Entries+$19E+(1<<24)
+		dc.l SOZ1_Sprites+$492+(12<<24)
+		dc.l SOZ1_Sprites+$4E0+(47<<24)
+		dc.l Jam_Entries+$1A4+(1<<24)
+		dc.l SOZ1_Sprites+$600+(91<<24)
+		dc.l SOZ1_Sprites+$828+(11<<24)
+		dc.l Jam_Entries+$1AA+(1<<24)
+		dc.l SOZ1_Sprites+$870+(46<<24)
+		dc.l Jam_Entries+$1B0+(1<<24)
+		dc.l SOZ1_Sprites+$98A+(22<<24)
+		dc.l SOZ1_Sprites+$A14+(18<<24)
+		dc.l SOZ1_Sprites+$A86+(12<<24)
+		dc.l SOZ1_Sprites+$AD4+(73<<24)
+		dc.l Jam_Entries+$1B6+(1<<24)
+		dc.l SOZ1_Sprites+$C90+(21<<24)
+		dc.l SOZ1_Sprites+$D14+(9<<24)
+		dc.l SOZ1_Sprites+$D50+(32<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_8_2:
+		dc.l SOZ2_Sprites+$0+(116<<24)
+		dc.l SOZ2_Sprites+$2BE+(1<<24)
+		dc.l Jam_Entries+$1BC+(1<<24)
+		dc.l SOZ2_Sprites+$2C4+(58<<24)
+		dc.l SOZ2_Sprites+$426+(10<<24)
+		dc.l SOZ2_Sprites+$468+(63<<24)
+		dc.l Jam_Entries+$1C2+(1<<24)
+		dc.l SOZ2_Sprites+$5EE+(6<<24)
+		dc.l SOZ2_Sprites+$618+(16<<24)
+		dc.l SOZ2_Sprites+$67E+(6<<24)
+		dc.l SOZ2_Sprites+$6A8+(2<<24)
+		dc.l Jam_Entries+$1C8+(1<<24)
+		dc.l SOZ2_Sprites+$6B4+(76<<24)
+		dc.l SOZ2_Sprites+$882+(88<<24)
+		dc.l Jam_Entries+$1CE+(3<<24)
+		dc.l SOZ2_Sprites+$AA4+(4<<24)
+		dc.l Jam_Entries+$1E0+(1<<24)
+		dc.l SOZ2_Sprites+$AC8+(4<<24)
+		dc.l Jam_Entries+$1E6+(1<<24)
+		dc.l SOZ2_Sprites+$AE0+(27<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_9_1:
+		dc.l LRZ1_Sprites+$0+(148<<24)
+		dc.l LRZ1_Sprites+$37E+(97<<24)
+		dc.l LRZ1_Sprites+$5CA+(246<<24)
+		dc.l LRZ1_Sprites+$B94+(116<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_9_2:
+		dc.l LRZ2_Sprites+$0+(255<<24)
+		dc.l LRZ2_Sprites+$5FA+(146<<24)
+		dc.l LRZ2_Sprites+$96C+(3<<24)
+		dc.l LRZ2_Sprites+$984+(50<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_A_1:
+		dc.l SSZ1_Sprites+$0+(20<<24)
+		dc.l Jam_Entries+$1EC+(1<<24)
+		dc.l SSZ1_Sprites+$7E+(124<<24)
+		dc.l SSZ1_Sprites+$36C+(40<<24)
+		dc.l SSZ1_Sprites+$468+(1<<24)
+		dc.l SSZ1_Sprites+$462+(1<<24)
+		dc.l SSZ1_Sprites+$45C+(1<<24)
+		dc.l SSZ1_Sprites+$46E+(25<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_B_1:
+		dc.l DEZ1_Sprites+$0+(9<<24)
+		dc.l Jam_Entries+$1F2+(1<<24)
+		dc.l DEZ1_Sprites+$3C+(59<<24)
+		dc.l Jam_Entries+$1F8+(1<<24)
+		dc.l DEZ1_Sprites+$1A4+(4<<24)
+		dc.l Jam_Entries+$1FE+(1<<24)
+		dc.l DEZ1_Sprites+$1C2+(12<<24)
+		dc.l Jam_Entries+$204+(1<<24)
+		dc.l DEZ1_Sprites+$210+(25<<24)
+		dc.l Jam_Entries+$20A+(1<<24)
+		dc.l DEZ1_Sprites+$2AC+(3<<24)
+		dc.l Jam_Entries+$210+(1<<24)
+		dc.l DEZ1_Sprites+$2C4+(15<<24)
+		dc.l Jam_Entries+$216+(1<<24)
+		dc.l DEZ1_Sprites+$324+(5<<24)
+		dc.l Jam_Entries+$21C+(1<<24)
+		dc.l DEZ1_Sprites+$348+(7<<24)
+		dc.l Jam_Entries+$222+(3<<24)
+		dc.l DEZ1_Sprites+$384+(4<<24)
+		dc.l Jam_Entries+$234+(1<<24)
+		dc.l DEZ1_Sprites+$3A2+(4<<24)
+		dc.l Jam_Entries+$23A+(3<<24)
+		dc.l DEZ1_Sprites+$3CC+(4<<24)
+		dc.l Jam_Entries+$24C+(1<<24)
+		dc.l DEZ1_Sprites+$3EA+(3<<24)
+		dc.l Jam_Entries+$252+(1<<24)
+		dc.l DEZ1_Sprites+$402+(27<<24)
+		dc.l Jam_Entries+$258+(2<<24)
+		dc.l DEZ1_Sprites+$4B0+(9<<24)
+		dc.l Jam_Entries+$264+(1<<24)
+		dc.l DEZ1_Sprites+$4EC+(14<<24)
+		dc.l Jam_Entries+$26A+(3<<24)
+		dc.l DEZ1_Sprites+$552+(14<<24)
+		dc.l Jam_Entries+$27C+(2<<24)
+		dc.l DEZ1_Sprites+$5B2+(16<<24)
+		dc.l Jam_Entries+$288+(3<<24)
+		dc.l DEZ1_Sprites+$624+(9<<24)
+		dc.l Jam_Entries+$29A+(1<<24)
+		dc.l DEZ1_Sprites+$660+(6<<24)
+		dc.l Jam_Entries+$2A0+(1<<24)
+		dc.l DEZ1_Sprites+$68A+(28<<24)
+		dc.l Jam_Entries+$2A6+(1<<24)
+		dc.l DEZ1_Sprites+$738+(15<<24)
+		dc.l Jam_Entries+$2AC+(2<<24)
+		dc.l DEZ1_Sprites+$79E+(9<<24)
+		dc.l Jam_Entries+$2B8+(3<<24)
+		dc.l DEZ1_Sprites+$7E6+(15<<24)
+		dc.l Jam_Entries+$2CA+(3<<24)
+		dc.l DEZ1_Sprites+$852+(11<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Normal_B_2:
+		dc.l DEZ2_Sprites+$0+(14<<24)
+		dc.l Jam_Entries+$2DC+(2<<24)
+		dc.l DEZ2_Sprites+$60+(9<<24)
+		dc.l Jam_Entries+$2E8+(1<<24)
+		dc.l DEZ2_Sprites+$9C+(41<<24)
+		dc.l Jam_Entries+$2EE+(1<<24)
+		dc.l DEZ2_Sprites+$198+(33<<24)
+		dc.l Jam_Entries+$2F4+(1<<24)
+		dc.l DEZ2_Sprites+$264+(3<<24)
+		dc.l Jam_Entries+$2FA+(1<<24)
+		dc.l DEZ2_Sprites+$27C+(42<<24)
+		dc.l Jam_Entries+$300+(1<<24)
+		dc.l DEZ2_Sprites+$37E+(23<<24)
+		dc.l Jam_Entries+$306+(2<<24)
+		dc.l DEZ2_Sprites+$414+(12<<24)
+		dc.l Jam_Entries+$312+(1<<24)
+		dc.l DEZ2_Sprites+$462+(2<<24)
+		dc.l Jam_Entries+$318+(2<<24)
+		dc.l DEZ2_Sprites+$47A+(22<<24)
+		dc.l Jam_Entries+$324+(1<<24)
+		dc.l DEZ2_Sprites+$504+(11<<24)
+		dc.l Jam_Entries+$32A+(1<<24)
+		dc.l DEZ2_Sprites+$54C+(7<<24)
+		dc.l Jam_Entries+$330+(4<<24)
+		dc.l DEZ2_Sprites+$58E+(57<<24)
+		dc.l Jam_Entries+$348+(3<<24)
+		dc.l DEZ2_Sprites+$6F6+(18<<24)
+		dc.l Jam_Entries+$35A+(1<<24)
+		dc.l DEZ2_Sprites+$768+(18<<24)
+		dc.l Jam_Entries+$360+(1<<24)
+		dc.l DEZ2_Sprites+$7DA+(16<<24)
+		dc.l Jam_Entries+$366+(1<<24)
+		dc.l DEZ2_Sprites+$840+(16<<24)
+		dc.l Jam_Entries+$36C+(1<<24)
+		dc.l DEZ2_Sprites+$8A6+(8<<24)
+		dc.l Jam_Entries+$372+(1<<24)
+		dc.l DEZ2_Sprites+$8DC+(4<<24)
+		dc.l Jam_Entries+$378+(4<<24)
+		dc.l DEZ2_Sprites+$90C+(6<<24)
+		dc.l Jam_Entries+$390+(1<<24)
+		dc.l DEZ2_Sprites+$936+(57<<24)
+		dc.l Jam_Entries+$396+(1<<24)
+		dc.l DEZ2_Sprites+$A92+(2<<24)
+		dc.l Jam_Entries+$39C+(1<<24)
+		dc.l DEZ2_Sprites+$AA4+(5<<24)
+		dc.l Jam_Entries+$3A2+(1<<24)
+		dc.l DEZ2_Sprites+$AC8+(10<<24)
+		dc.l Jam_Entries+$3A8+(2<<24)
+		dc.l DEZ2_Sprites+$B10+(3<<24)
+		dc.l Jam_Entries+$3B4+(1<<24)
+		dc.l DEZ2_Sprites+$B28+(7<<24)
+		dc.l Jam_Entries+$3BA+(1<<24)
+		dc.l DEZ2_Sprites+$B58+(11<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_0_1:
+		dc.l AIZ1_Sprites+$0+(20<<24)
+		dc.l Jam_Entries+$3C0+(1<<24)
+		dc.l AIZ1_Sprites+$78+(8<<24)
+		dc.l AIZ1_Sprites+$AE+(7<<24)
+		dc.l AIZ1_Sprites+$E4+(2<<24)
+		dc.l AIZ1_Sprites+$F6+(10<<24)
+		dc.l AIZ1_Sprites+$138+(1<<24)
+		dc.l AIZ1_Sprites+$14A+(27<<24)
+		dc.l AIZ1_Sprites+$1F2+(6<<24)
+		dc.l AIZ1_Sprites+$21C+(17<<24)
+		dc.l AIZ1_Sprites+$288+(11<<24)
+		dc.l AIZ1_Sprites+$2D0+(1<<24)
+		dc.l AIZ1_Sprites+$2DC+(32<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_0_2:
+		dc.l AIZ2_Sprites+$0+(29<<24)
+		dc.l AIZ2_Sprites+$B4+(3<<24)
+		dc.l AIZ2_Sprites+$CC+(28<<24)
+		dc.l AIZ2_Sprites+$17A+(15<<24)
+		dc.l AIZ2_Sprites+$1DA+(16<<24)
+		dc.l AIZ2_Sprites+$240+(26<<24)
+		dc.l AIZ2_Sprites+$2E2+(4<<24)
+		dc.l Jam_Entries+$0+(1<<24)
+		dc.l AIZ2_Sprites+$2FA+(11<<24)
+		dc.l AIZ2_Sprites+$342+(52<<24)
+		dc.l AIZ2_Sprites+$480+(1<<24)
+		dc.l AIZ2_Sprites+$492+(1<<24)
+		dc.l AIZ2_Sprites+$49E+(1<<24)
+		dc.l AIZ2_Sprites+$4AA+(17<<24)
+		dc.l AIZ2_Sprites+$516+(15<<24)
+		dc.l AIZ2_Sprites+$576+(4<<24)
+		dc.l AIZ2_Sprites+$594+(7<<24)
+		dc.l AIZ2_Sprites+$5C4+(4<<24)
+		dc.l AIZ2_Sprites+$5E2+(29<<24)
+		dc.l AIZ2_Sprites+$696+(15<<24)
+		dc.l AIZ2_Sprites+$6F6+(14<<24)
+		dc.l AIZ2_Sprites+$75C+(4<<24)
+		dc.l AIZ2_Sprites+$780+(84<<24)
+		dc.l AIZ2_Sprites+$97E+(200<<24)
+		dc.l AIZ2_Sprites+$E34+(9<<24)
+		dc.l AIZ2_Sprites+$E70+(15<<24)
+		dc.l AIZ2_Sprites+$ED0+(2<<24)
+		dc.l AIZ2_Sprites+$EE2+(55<<24)
+		dc.l AIZ2_Sprites+$1032+(14<<24)
+		dc.l AIZ2_Sprites+$108C+(2<<24)
+		dc.l AIZ2_Sprites+$109E+(5<<24)
+		dc.l AIZ2_Sprites+$10C2+(37<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_1_2:
+		dc.l HCZ2_Sprites+$0+(1<<24)
+		dc.l HCZ2_Sprites+$1E+(4<<24)
+		dc.l Jam_Entries+$6+(7<<24)
+		dc.l HCZ2_Sprites+$42+(2<<24)
+		dc.l Jam_Entries+$30+(1<<24)
+		dc.l HCZ2_Sprites+$4E+(13<<24)
+		dc.l HCZ2_Sprites+$A8+(1<<24)
+		dc.l HCZ2_Sprites+$B4+(1<<24)
+		dc.l HCZ2_Sprites+$C0+(1<<24)
+		dc.l Jam_Entries+$3C6+(1<<24)
+		dc.l HCZ2_Sprites+$E4+(1<<24)
+		dc.l HCZ2_Sprites+$F0+(1<<24)
+		dc.l HCZ2_Sprites+$108+(6<<24)
+		dc.l HCZ2_Sprites+$132+(1<<24)
+		dc.l Jam_Entries+$3CC+(2<<24)
+		dc.l HCZ2_Sprites+$144+(1<<24)
+		dc.l HCZ2_Sprites+$150+(1<<24)
+		dc.l Jam_Entries+$3D8+(1<<24)
+		dc.l HCZ2_Sprites+$156+(5<<24)
+		dc.l HCZ2_Sprites+$17A+(2<<24)
+		dc.l HCZ2_Sprites+$18C+(1<<24)
+		dc.l HCZ2_Sprites+$198+(1<<24)
+		dc.l HCZ2_Sprites+$1A4+(1<<24)
+		dc.l HCZ2_Sprites+$1BC+(1<<24)
+		dc.l HCZ2_Sprites+$1C8+(1<<24)
+		dc.l HCZ2_Sprites+$1E6+(1<<24)
+		dc.l HCZ2_Sprites+$1F2+(1<<24)
+		dc.l HCZ2_Sprites+$20A+(1<<24)
+		dc.l Jam_Entries+$3DE+(3<<24)
+		dc.l HCZ2_Sprites+$1F8+(1<<24)
+		dc.l HCZ2_Sprites+$210+(2<<24)
+		dc.l HCZ2_Sprites+$1FE+(1<<24)
+		dc.l HCZ2_Sprites+$21C+(1<<24)
+		dc.l HCZ2_Sprites+$204+(1<<24)
+		dc.l HCZ2_Sprites+$222+(20<<24)
+		dc.l Jam_Entries+$3F0+(1<<24)
+		dc.l HCZ2_Sprites+$29A+(49<<24)
+		dc.l Jam_Entries+$3F6+(1<<24)
+		dc.l HCZ2_Sprites+$3C0+(5<<24)
+		dc.l HCZ2_Sprites+$3E4+(6<<24)
+		dc.l Jam_Entries+$3FC+(3<<24)
+		dc.l HCZ2_Sprites+$414+(19<<24)
+		dc.l HCZ2_Sprites+$48C+(22<<24)
+		dc.l HCZ2_Sprites+$516+(9<<24)
+		dc.l HCZ2_Sprites+$552+(5<<24)
+		dc.l HCZ2_Sprites+$57C+(2<<24)
+		dc.l HCZ2_Sprites+$58E+(2<<24)
+		dc.l Jam_Entries+$40E+(1<<24)
+		dc.l HCZ2_Sprites+$59A+(6<<24)
+		dc.l HCZ2_Sprites+$5C4+(45<<24)
+		dc.l Jam_Entries+$414+(1<<24)
+		dc.l HCZ2_Sprites+$6D2+(24<<24)
+		dc.l Jam_Entries+$41A+(4<<24)
+		dc.l HCZ2_Sprites+$7AA+(2<<24)
+		dc.l LBZ1_Sprites+$684+(1<<24)
+		dc.l HCZ2_Sprites+$7B6+(14<<24)
+		dc.l HCZ2_Sprites+$81C+(1<<24)
+		dc.l HCZ2_Sprites+$80A+(3<<24)
+		dc.l HCZ2_Sprites+$822+(1<<24)
+		dc.l Jam_Entries+$432+(1<<24)
+		dc.l HCZ2_Sprites+$828+(25<<24)
+		dc.l HCZ2_Sprites+$8C4+(5<<24)
+		dc.l HCZ2_Sprites+$8E8+(4<<24)
+		dc.l HCZ2_Sprites+$906+(3<<24)
+		dc.l HCZ2_Sprites+$91E+(5<<24)
+		dc.l HCZ2_Sprites+$942+(1<<24)
+		dc.l HCZ2_Sprites+$954+(1<<24)
+		dc.l HCZ2_Sprites+$948+(2<<24)
+		dc.l Jam_Entries+$438+(3<<24)
+		dc.l HCZ2_Sprites+$966+(22<<24)
+		dc.l Jam_Entries+$44A+(5<<24)
+		dc.l HCZ2_Sprites+$A02+(2<<24)
+		dc.l Jam_Entries+$468+(1<<24)
+		dc.l HCZ2_Sprites+$A0E+(5<<24)
+		dc.l HCZ2_Sprites+$A32+(3<<24)
+		dc.l Jam_Entries+$46E+(4<<24)
+		dc.l HCZ2_Sprites+$A74+(1<<24)
+		dc.l HCZ2_Sprites+$A80+(3<<24)
+		dc.l HCZ2_Sprites+$A98+(6<<24)
+		dc.l HCZ2_Sprites+$AC2+(1<<24)
+		dc.l HCZ2_Sprites+$ACE+(9<<24)
+		dc.l Jam_Entries+$486+(1<<24)
+		dc.l HCZ2_Sprites+$B0A+(6<<24)
+		dc.l Jam_Entries+$3C+(1<<24)
+		dc.l HCZ2_Sprites+$B2E+(3<<24)
+		dc.l Jam_Entries+$48C+(1<<24)
+		dc.l HCZ2_Sprites+$B40+(14<<24)
+		dc.l HCZ2_Sprites+$BA6+(14<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_2_2:
+		dc.l MGZ2_Sprites+$0+(4<<24)
+		dc.l MGZ2_Sprites+$24+(9<<24)
+		dc.l MGZ2_Sprites+$60+(2<<24)
+		dc.l MGZ2_Sprites+$72+(2<<24)
+		dc.l MGZ2_Sprites+$84+(4<<24)
+		dc.l MGZ2_Sprites+$A2+(1<<24)
+		dc.l MGZ2_Sprites+$AE+(15<<24)
+		dc.l MGZ2_Sprites+$10E+(11<<24)
+		dc.l MGZ2_Sprites+$156+(9<<24)
+		dc.l MGZ2_Sprites+$192+(12<<24)
+		dc.l Jam_Entries+$492+(1<<24)
+		dc.l MGZ2_Sprites+$1EC+(1<<24)
+		dc.l MGZ2_Sprites+$1F8+(1<<24)
+		dc.l Jam_Entries+$498+(1<<24)
+		dc.l MGZ2_Sprites+$1FE+(2<<24)
+		dc.l Jam_Entries+$6C+(1<<24)
+		dc.l MGZ2_Sprites+$216+(12<<24)
+		dc.l MGZ2_Sprites+$264+(8<<24)
+		dc.l MGZ2_Sprites+$2A0+(16<<24)
+		dc.l MGZ2_Sprites+$306+(3<<24)
+		dc.l Jam_Entries+$49E+(1<<24)
+		dc.l MGZ2_Sprites+$318+(2<<24)
+		dc.l MGZ2_Sprites+$32A+(4<<24)
+		dc.l MGZ2_Sprites+$348+(2<<24)
+		dc.l Jam_Entries+$4A4+(1<<24)
+		dc.l MGZ2_Sprites+$354+(5<<24)
+		dc.l MGZ2_Sprites+$378+(3<<24)
+		dc.l Jam_Entries+$4AA+(1<<24)
+		dc.l MGZ2_Sprites+$390+(2<<24)
+		dc.l Jam_Entries+$4B0+(1<<24)
+		dc.l MGZ2_Sprites+$3A8+(1<<24)
+		dc.l MGZ2_Sprites+$3BA+(1<<24)
+		dc.l MGZ2_Sprites+$3C6+(4<<24)
+		dc.l Jam_Entries+$72+(1<<24)
+		dc.l MGZ2_Sprites+$3F0+(1<<24)
+		dc.l Jam_Entries+$78+(1<<24)
+		dc.l MGZ2_Sprites+$3F6+(2<<24)
+		dc.l MGZ2_Sprites+$40E+(3<<24)
+		dc.l MGZ2_Sprites+$426+(8<<24)
+		dc.l MGZ2_Sprites+$462+(1<<24)
+		dc.l MGZ2_Sprites+$46E+(17<<24)
+		dc.l MGZ2_Sprites+$4DA+(3<<24)
+		dc.l Jam_Entries+$4B6+(1<<24)
+		dc.l MGZ2_Sprites+$4F2+(2<<24)
+		dc.l MGZ2_Sprites+$504+(12<<24)
+		dc.l MGZ2_Sprites+$552+(7<<24)
+		dc.l MGZ2_Sprites+$582+(3<<24)
+		dc.l Jam_Entries+$4BC+(1<<24)
+		dc.l MGZ2_Sprites+$594+(7<<24)
+		dc.l MGZ2_Sprites+$5C4+(4<<24)
+		dc.l MGZ2_Sprites+$5E2+(3<<24)
+		dc.l Jam_Entries+$4C2+(1<<24)
+		dc.l MGZ2_Sprites+$600+(3<<24)
+		dc.l MGZ2_Sprites+$618+(1<<24)
+		dc.l MGZ2_Sprites+$62A+(1<<24)
+		dc.l MGZ2_Sprites+$636+(4<<24)
+		dc.l MGZ2_Sprites+$654+(3<<24)
+		dc.l MGZ2_Sprites+$672+(5<<24)
+		dc.l MGZ2_Sprites+$696+(2<<24)
+		dc.l MGZ2_Sprites+$6B4+(4<<24)
+		dc.l MGZ2_Sprites+$6D2+(3<<24)
+		dc.l MGZ2_Sprites+$6EA+(16<<24)
+		dc.l Jam_Entries+$4C8+(4<<24)
+		dc.l MGZ2_Sprites+$77A+(1<<24)
+		dc.l MGZ2_Sprites+$786+(5<<24)
+		dc.l MGZ2_Sprites+$7AA+(1<<24)
+		dc.l MGZ2_Sprites+$7B6+(1<<24)
+		dc.l MGZ2_Sprites+$7C8+(2<<24)
+		dc.l MGZ2_Sprites+$7E0+(1<<24)
+		dc.l MGZ2_Sprites+$7EC+(2<<24)
+		dc.l MGZ2_Sprites+$7FE+(2<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_3_2:
+		dc.l CNZ2_Sprites+$0+(79<<24)
+		dc.l CNZ2_Sprites+$1E0+(5<<24)
+		dc.l Jam_Entries+$4E0+(1<<24)
+		dc.l CNZ2_Sprites+$21C+(4<<24)
+		dc.l CNZ2_Sprites+$23A+(20<<24)
+		dc.l Jam_Entries+$4E6+(1<<24)
+		dc.l CNZ2_Sprites+$2C4+(8<<24)
+		dc.l CNZ2_Sprites+$2FA+(2<<24)
+		dc.l CNZ2_Sprites+$30C+(5<<24)
+		dc.l CNZ2_Sprites+$330+(3<<24)
+		dc.l Jam_Entries+$4EC+(1<<24)
+		dc.l CNZ2_Sprites+$342+(10<<24)
+		dc.l CNZ2_Sprites+$384+(1<<24)
+		dc.l CNZ2_Sprites+$390+(1<<24)
+		dc.l CNZ2_Sprites+$39C+(7<<24)
+		dc.l CNZ2_Sprites+$3CC+(11<<24)
+		dc.l CNZ2_Sprites+$414+(6<<24)
+		dc.l CNZ2_Sprites+$43E+(14<<24)
+		dc.l CNZ2_Sprites+$498+(3<<24)
+		dc.l CNZ2_Sprites+$4B0+(3<<24)
+		dc.l Jam_Entries+$4F2+(2<<24)
+		dc.l CNZ2_Sprites+$4C8+(5<<24)
+		dc.l CNZ2_Sprites+$4F8+(1<<24)
+		dc.l CNZ2_Sprites+$504+(19<<24)
+		dc.l CNZ2_Sprites+$57C+(6<<24)
+		dc.l CNZ2_Sprites+$5A6+(2<<24)
+		dc.l CNZ2_Sprites+$5B8+(1<<24)
+		dc.l CNZ2_Sprites+$5C4+(1<<24)
+		dc.l CNZ2_Sprites+$5D0+(10<<24)
+		dc.l CNZ2_Sprites+$618+(7<<24)
+		dc.l CNZ2_Sprites+$648+(5<<24)
+		dc.l CNZ2_Sprites+$66C+(14<<24)
+		dc.l CNZ2_Sprites+$6C6+(3<<24)
+		dc.l CNZ2_Sprites+$6DE+(7<<24)
+		dc.l CNZ2_Sprites+$70E+(7<<24)
+		dc.l CNZ2_Sprites+$73E+(9<<24)
+		dc.l CNZ2_Sprites+$77A+(9<<24)
+		dc.l CNZ2_Sprites+$7BC+(9<<24)
+		dc.l CNZ2_Sprites+$810+(8<<24)
+		dc.l CNZ2_Sprites+$846+(1<<24)
+		dc.l Jam_Entries+$4FE+(3<<24)
+		dc.l CNZ2_Sprites+$852+(13<<24)
+		dc.l CNZ2_Sprites+$8A6+(4<<24)
+		dc.l CNZ2_Sprites+$8CA+(7<<24)
+		dc.l CNZ2_Sprites+$8FA+(5<<24)
+		dc.l CNZ2_Sprites+$91E+(7<<24)
+		dc.l CNZ2_Sprites+$94E+(1<<24)
+		dc.l CNZ2_Sprites+$95A+(2<<24)
+		dc.l CNZ2_Sprites+$96C+(3<<24)
+		dc.l CNZ2_Sprites+$98A+(12<<24)
+		dc.l CNZ2_Sprites+$9D8+(3<<24)
+		dc.l CNZ2_Sprites+$9F6+(4<<24)
+		dc.l Jam_Entries+$510+(4<<24)
+		dc.l CNZ2_Sprites+$A14+(1<<24)
+		dc.l Jam_Entries+$8A+(1<<24)
+		dc.l CNZ2_Sprites+$A1A+(1<<24)
+		dc.l CNZ2_Sprites+$A26+(3<<24)
+		dc.l Jam_Entries+$90+(1<<24)
+		dc.l CNZ2_Sprites+$A38+(1<<24)
+		dc.l CNZ2_Sprites+$A44+(2<<24)
+		dc.l Jam_Entries+$528+(1<<24)
+		dc.l CNZ2_Sprites+$A50+(9<<24)
+		dc.l CNZ2_Sprites+$A8C+(3<<24)
+		dc.l CNZ2_Sprites+$AA4+(8<<24)
+		dc.l Jam_Entries+$96+(1<<24)
+		dc.l CNZ2_Sprites+$ADA+(16<<24)
+		dc.l CNZ2_Sprites+$B4C+(34<<24)
+		dc.l CNZ2_Sprites+$C1E+(22<<24)
+		dc.l CNZ2_Sprites+$CA8+(2<<24)
+		dc.l CNZ2_Sprites+$CBA+(2<<24)
+		dc.l CNZ2_Sprites+$CCC+(2<<24)
+		dc.l CNZ2_Sprites+$CDE+(53<<24)
+		dc.l CNZ2_Sprites+$E2E+(19<<24)
+		dc.l CNZ2_Sprites+$EAC+(2<<24)
+		dc.l CNZ2_Sprites+$EC4+(79<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_4_2:
+		dc.l FBZ2_Sprites+$0+(8<<24)
+		dc.l FBZ2_Sprites+$54+(5<<24)
+		dc.l FBZ2_Sprites+$90+(8<<24)
+		dc.l FBZ2_Sprites+$C6+(1<<24)
+		dc.l FBZ2_Sprites+$D8+(3<<24)
+		dc.l FBZ2_Sprites+$F0+(1<<24)
+		dc.l Jam_Entries+$52E+(1<<24)
+		dc.l FBZ2_Sprites+$FC+(1<<24)
+		dc.l FBZ2_Sprites+$138+(4<<24)
+		dc.l FBZ2_Sprites+$17A+(15<<24)
+		dc.l FBZ2_Sprites+$1DA+(1<<24)
+		dc.l FBZ2_Sprites+$1E6+(2<<24)
+		dc.l FBZ2_Sprites+$20A+(2<<24)
+		dc.l FBZ2_Sprites+$252+(6<<24)
+		dc.l FBZ2_Sprites+$282+(9<<24)
+		dc.l FBZ2_Sprites+$2BE+(3<<24)
+		dc.l FBZ2_Sprites+$2D6+(2<<24)
+		dc.l FBZ2_Sprites+$2E8+(13<<24)
+		dc.l Jam_Entries+$126+(1<<24)
+		dc.l FBZ2_Sprites+$336+(8<<24)
+		dc.l Jam_Entries+$12C+(1<<24)
+		dc.l FBZ2_Sprites+$366+(17<<24)
+		dc.l Jam_Entries+$132+(1<<24)
+		dc.l FBZ2_Sprites+$3CC+(40<<24)
+		dc.l FBZ2_Sprites+$4C2+(3<<24)
+		dc.l FBZ2_Sprites+$4DA+(1<<24)
+		dc.l FBZ2_Sprites+$4F8+(9<<24)
+		dc.l FBZ2_Sprites+$54C+(4<<24)
+		dc.l FBZ2_Sprites+$576+(3<<24)
+		dc.l FBZ2_Sprites+$59A+(31<<24)
+		dc.l FBZ2_Sprites+$666+(3<<24)
+		dc.l FBZ2_Sprites+$690+(5<<24)
+		dc.l FBZ2_Sprites+$6C6+(2<<24)
+		dc.l FBZ2_Sprites+$6F6+(8<<24)
+		dc.l FBZ2_Sprites+$72C+(4<<24)
+		dc.l FBZ2_Sprites+$74A+(5<<24)
+		dc.l FBZ2_Sprites+$76E+(4<<24)
+		dc.l FBZ2_Sprites+$78C+(5<<24)
+		dc.l FBZ2_Sprites+$7B6+(17<<24)
+		dc.l Jam_Entries+$534+(2<<24)
+		dc.l FBZ2_Sprites+$81C+(14<<24)
+		dc.l Jam_Entries+$540+(1<<24)
+		dc.l FBZ2_Sprites+$88E+(5<<24)
+		dc.l FBZ2_Sprites+$8BE+(1<<24)
+		dc.l FBZ2_Sprites+$8CA+(7<<24)
+		dc.l FBZ2_Sprites+$8FA+(1<<24)
+		dc.l FBZ2_Sprites+$90C+(6<<24)
+		dc.l FBZ2_Sprites+$948+(6<<24)
+		dc.l FBZ2_Sprites+$972+(6<<24)
+		dc.l FBZ2_Sprites+$99C+(31<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_5_2:
+		dc.l ICZ2_Sprites+$0+(41<<24)
+		dc.l ICZ2_Sprites+$102+(48<<24)
+		dc.l Jam_Entries+$546+(1<<24)
+		dc.l ICZ2_Sprites+$228+(4<<24)
+		dc.l ICZ2_Sprites+$246+(53<<24)
+		dc.l ICZ2_Sprites+$3A2+(1<<24)
+		dc.l Jam_Entries+$138+(1<<24)
+		dc.l ICZ2_Sprites+$3A8+(14<<24)
+		dc.l ICZ2_Sprites+$41A+(16<<24)
+		dc.l ICZ2_Sprites+$498+(17<<24)
+		dc.l Jam_Entries+$13E+(1<<24)
+		dc.l ICZ2_Sprites+$4FE+(1<<24)
+		dc.l ICZ2_Sprites+$522+(3<<24)
+		dc.l Jam_Entries+$144+(1<<24)
+		dc.l ICZ2_Sprites+$534+(3<<24)
+		dc.l Jam_Entries+$14A+(1<<24)
+		dc.l ICZ2_Sprites+$546+(2<<24)
+		dc.l Jam_Entries+$150+(1<<24)
+		dc.l ICZ2_Sprites+$552+(5<<24)
+		dc.l Jam_Entries+$156+(1<<24)
+		dc.l ICZ2_Sprites+$570+(5<<24)
+		dc.l Jam_Entries+$15C+(1<<24)
+		dc.l ICZ2_Sprites+$5AC+(3<<24)
+		dc.l Jam_Entries+$162+(1<<24)
+		dc.l ICZ2_Sprites+$5BE+(4<<24)
+		dc.l ICZ2_Sprites+$5F4+(27<<24)
+		dc.l ICZ2_Sprites+$69C+(1<<24)
+		dc.l ICZ2_Sprites+$6A8+(2<<24)
+		dc.l ICZ2_Sprites+$6C0+(4<<24)
+		dc.l Jam_Entries+$54C+(1<<24)
+		dc.l ICZ2_Sprites+$6DE+(38<<24)
+		dc.l ICZ2_Sprites+$7C8+(25<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_6_1:
+		dc.l LBZ1_Sprites+$0+(69<<24)
+		dc.l LBZ1_Sprites+$1A4+(1<<24)
+		dc.l LBZ1_Sprites+$19E+(1<<24)
+		dc.l LBZ1_Sprites+$1AA+(25<<24)
+		dc.l LBZ1_Sprites+$246+(18<<24)
+		dc.l LBZ1_Sprites+$2B8+(58<<24)
+		dc.l Jam_Entries+$168+(1<<24)
+		dc.l LBZ1_Sprites+$41A+(10<<24)
+		dc.l LBZ1_Sprites+$45C+(1<<24)
+		dc.l LBZ1_Sprites+$456+(1<<24)
+		dc.l LBZ1_Sprites+$462+(2<<24)
+		dc.l LBZ1_Sprites+$474+(2<<24)
+		dc.l LBZ1_Sprites+$486+(34<<24)
+		dc.l LBZ1_Sprites+$558+(20<<24)
+		dc.l Jam_Entries+$174+(2<<24)
+		dc.l LBZ1_Sprites+$5D0+(1<<24)
+		dc.l LBZ1_Sprites+$5DC+(18<<24)
+		dc.l LBZ1_Sprites+$64E+(25<<24)
+		dc.l LBZ1_Sprites+$6EA+(8<<24)
+		dc.l Jam_Entries+$180+(1<<24)
+		dc.l LBZ1_Sprites+$720+(41<<24)
+		dc.l LBZ1_Sprites+$828+(1<<24)
+		dc.l LBZ1_Sprites+$816+(3<<24)
+		dc.l LBZ1_Sprites+$82E+(6<<24)
+		dc.l LBZ1_Sprites+$858+(1<<24)
+		dc.l LBZ1_Sprites+$852+(1<<24)
+		dc.l LBZ1_Sprites+$85E+(1<<24)
+		dc.l LBZ1_Sprites+$86A+(7<<24)
+		dc.l LBZ1_Sprites+$89A+(32<<24)
+		dc.l LBZ1_Sprites+$960+(1<<24)
+		dc.l LBZ1_Sprites+$95A+(1<<24)
+		dc.l LBZ1_Sprites+$966+(17<<24)
+		dc.l LBZ1_Sprites+$9DE+(1<<24)
+		dc.l LBZ1_Sprites+$9CC+(3<<24)
+		dc.l LBZ1_Sprites+$9E4+(9<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_6_2:
+		dc.l LBZ2_Sprites+$0+(31<<24)
+		dc.l LBZ2_Sprites+$C0+(9<<24)
+		dc.l Jam_Entries+$552+(1<<24)
+		dc.l LBZ2_Sprites+$FC+(3<<24)
+		dc.l LBZ2_Sprites+$114+(2<<24)
+		dc.l LBZ2_Sprites+$126+(54<<24)
+		dc.l Jam_Entries+$558+(1<<24)
+		dc.l LBZ2_Sprites+$276+(8<<24)
+		dc.l Jam_Entries+$186+(1<<24)
+		dc.l LBZ2_Sprites+$2A6+(5<<24)
+		dc.l LBZ2_Sprites+$2CA+(10<<24)
+		dc.l Jam_Entries+$55E+(1<<24)
+		dc.l LBZ2_Sprites+$306+(1<<24)
+		dc.l LBZ2_Sprites+$312+(1<<24)
+		dc.l LBZ2_Sprites+$31E+(1<<24)
+		dc.l LBZ2_Sprites+$32A+(2<<24)
+		dc.l Jam_Entries+$564+(1<<24)
+		dc.l LBZ2_Sprites+$336+(16<<24)
+		dc.l LBZ2_Sprites+$39C+(4<<24)
+		dc.l LBZ2_Sprites+$3BA+(1<<24)
+		dc.l LBZ2_Sprites+$3B4+(1<<24)
+		dc.l LBZ2_Sprites+$3C0+(2<<24)
+		dc.l LBZ2_Sprites+$3D2+(8<<24)
+		dc.l LBZ2_Sprites+$414+(4<<24)
+		dc.l LBZ2_Sprites+$432+(1<<24)
+		dc.l LBZ2_Sprites+$444+(1<<24)
+		dc.l Jam_Entries+$56A+(1<<24)
+		dc.l LBZ2_Sprites+$456+(14<<24)
+		dc.l LBZ2_Sprites+$4B0+(12<<24)
+		dc.l LBZ2_Sprites+$4FE+(33<<24)
+		dc.l LBZ2_Sprites+$5CA+(10<<24)
+		dc.l LBZ2_Sprites+$60C+(5<<24)
+		dc.l LBZ2_Sprites+$630+(9<<24)
+		dc.l LBZ2_Sprites+$66C+(6<<24)
+		dc.l Jam_Entries+$570+(1<<24)
+		dc.l LBZ2_Sprites+$690+(27<<24)
+		dc.l LBZ2_Sprites+$738+(11<<24)
+		dc.l LBZ2_Sprites+$780+(2<<24)
+		dc.l LBZ2_Sprites+$798+(80<<24)
+		dc.l LBZ2_Sprites+$97E+(47<<24)
+		dc.l Jam_Entries+$576+(1<<24)
+		dc.l LBZ2_Sprites+$A98+(20<<24)
+		dc.l Jam_Entries+$18C+(1<<24)
+		dc.l LBZ2_Sprites+$B10+(12<<24)
+		dc.l LBZ2_Sprites+$B5E+(5<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_7_1:
+		dc.l MHZ1_Sprites+$0+(71<<24)
+		dc.l MHZ1_Sprites+$1B0+(48<<24)
+		dc.l MHZ1_Sprites+$2D6+(2<<24)
+		dc.l MHZ1_Sprites+$2E8+(24<<24)
+		dc.l MHZ1_Sprites+$37E+(51<<24)
+		dc.l MHZ1_Sprites+$4B6+(1<<24)
+		dc.l MHZ1_Sprites+$4C2+(39<<24)
+		dc.l MHZ1_Sprites+$5B2+(25<<24)
+		dc.l MHZ1_Sprites+$64E+(12<<24)
+		dc.l MHZ1_Sprites+$69C+(10<<24)
+		dc.l MHZ1_Sprites+$6DE+(9<<24)
+		dc.l MHZ1_Sprites+$71A+(35<<24)
+		dc.l MHZ1_Sprites+$7F2+(27<<24)
+		dc.l MHZ1_Sprites+$89A+(38<<24)
+		dc.l MHZ1_Sprites+$984+(58<<24)
+		dc.l MHZ1_Sprites+$AE6+(65<<24)
+		dc.l MHZ1_Sprites+$C72+(2<<24)
+		dc.l MHZ1_Sprites+$C84+(56<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_7_2:
+		dc.l MHZ2_Sprites+$0+(67<<24)
+		dc.l MHZ2_Sprites+$198+(3<<24)
+		dc.l MHZ2_Sprites+$1B0+(6<<24)
+		dc.l Jam_Entries+$192+(1<<24)
+		dc.l MHZ2_Sprites+$1E0+(4<<24)
+		dc.l MHZ2_Sprites+$1FE+(1<<24)
+		dc.l MHZ2_Sprites+$20A+(3<<24)
+		dc.l MHZ2_Sprites+$222+(49<<24)
+		dc.l MHZ2_Sprites+$34E+(20<<24)
+		dc.l MHZ2_Sprites+$3D2+(76<<24)
+		dc.l MHZ2_Sprites+$5A0+(15<<24)
+		dc.l MHZ2_Sprites+$600+(15<<24)
+		dc.l MHZ2_Sprites+$660+(10<<24)
+		dc.l MHZ2_Sprites+$6A2+(2<<24)
+		dc.l MHZ2_Sprites+$6B4+(10<<24)
+		dc.l MHZ2_Sprites+$6F6+(8<<24)
+		dc.l MHZ2_Sprites+$72C+(25<<24)
+		dc.l MHZ2_Sprites+$7C8+(5<<24)
+		dc.l MHZ2_Sprites+$7EC+(169<<24)
+		dc.l MHZ2_Sprites+$BE8+(12<<24)
+		dc.l MHZ2_Sprites+$C36+(14<<24)
+		dc.l MHZ2_Sprites+$C90+(19<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_8_2:
+		dc.l SOZ2_Sprites+$0+(4<<24)
+		dc.l SOZ2_Sprites+$24+(10<<24)
+		dc.l SOZ2_Sprites+$6C+(23<<24)
+		dc.l Jam_Entries+$57C+(1<<24)
+		dc.l SOZ2_Sprites+$FC+(2<<24)
+		dc.l SOZ2_Sprites+$10E+(56<<24)
+		dc.l SOZ2_Sprites+$264+(1<<24)
+		dc.l Jam_Entries+$582+(3<<24)
+		dc.l SOZ2_Sprites+$270+(12<<24)
+		dc.l SOZ2_Sprites+$2BE+(2<<24)
+		dc.l SOZ2_Sprites+$2D0+(2<<24)
+		dc.l SOZ2_Sprites+$2E2+(1<<24)
+		dc.l SOZ2_Sprites+$2EE+(1<<24)
+		dc.l SOZ2_Sprites+$300+(1<<24)
+		dc.l Jam_Entries+$594+(2<<24)
+		dc.l SOZ2_Sprites+$306+(17<<24)
+		dc.l Jam_Entries+$5A0+(1<<24)
+		dc.l SOZ2_Sprites+$36C+(1<<24)
+		dc.l SOZ2_Sprites+$378+(2<<24)
+		dc.l SOZ2_Sprites+$38A+(3<<24)
+		dc.l SOZ2_Sprites+$3A2+(18<<24)
+		dc.l Jam_Entries+$5A6+(1<<24)
+		dc.l SOZ2_Sprites+$40E+(1<<24)
+		dc.l SOZ2_Sprites+$41A+(1<<24)
+		dc.l SOZ2_Sprites+$426+(10<<24)
+		dc.l Jam_Entries+$5AC+(1<<24)
+		dc.l SOZ2_Sprites+$468+(9<<24)
+		dc.l Jam_Entries+$5B2+(1<<24)
+		dc.l SOZ2_Sprites+$49E+(42<<24)
+		dc.l SOZ2_Sprites+$5A0+(3<<24)
+		dc.l SOZ2_Sprites+$5C4+(5<<24)
+		dc.l SOZ2_Sprites+$5FA+(4<<24)
+		dc.l SOZ2_Sprites+$618+(8<<24)
+		dc.l SOZ2_Sprites+$64E+(7<<24)
+		dc.l SOZ2_Sprites+$67E+(6<<24)
+		dc.l SOZ2_Sprites+$6A8+(2<<24)
+		dc.l Jam_Entries+$1C8+(1<<24)
+		dc.l SOZ2_Sprites+$6B4+(5<<24)
+		dc.l SOZ2_Sprites+$6D8+(13<<24)
+		dc.l SOZ2_Sprites+$72C+(4<<24)
+		dc.l Jam_Entries+$5B8+(1<<24)
+		dc.l SOZ2_Sprites+$744+(4<<24)
+		dc.l Jam_Entries+$5BE+(1<<24)
+		dc.l SOZ2_Sprites+$762+(18<<24)
+		dc.l SOZ2_Sprites+$7D4+(4<<24)
+		dc.l Jam_Entries+$5C4+(1<<24)
+		dc.l SOZ2_Sprites+$7F2+(17<<24)
+		dc.l Jam_Entries+$5CA+(1<<24)
+		dc.l SOZ2_Sprites+$858+(3<<24)
+		dc.l SOZ2_Sprites+$870+(2<<24)
+		dc.l SOZ2_Sprites+$882+(42<<24)
+		dc.l Jam_Entries+$5D0+(1<<24)
+		dc.l SOZ2_Sprites+$984+(4<<24)
+		dc.l SOZ2_Sprites+$9A2+(40<<24)
+		dc.l Jam_Entries+$1CE+(3<<24)
+		dc.l SOZ2_Sprites+$AA4+(4<<24)
+		dc.l Jam_Entries+$1E0+(1<<24)
+		dc.l SOZ2_Sprites+$AC8+(4<<24)
+		dc.l Jam_Entries+$1E6+(1<<24)
+		dc.l SOZ2_Sprites+$AE0+(10<<24)
+		dc.l SOZ2_Sprites+$B22+(1<<24)
+		dc.l SOZ2_Sprites+$B2E+(14<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_9_1:
+		dc.l LRZ1_Sprites+$0+(7<<24)
+		dc.l LRZ1_Sprites+$30+(1<<24)
+		dc.l LRZ1_Sprites+$3C+(1<<24)
+		dc.l LRZ1_Sprites+$48+(2<<24)
+		dc.l LRZ1_Sprites+$5A+(1<<24)
+		dc.l LRZ1_Sprites+$6C+(1<<24)
+		dc.l LRZ1_Sprites+$78+(24<<24)
+		dc.l Jam_Entries+$5D6+(2<<24)
+		dc.l LRZ1_Sprites+$108+(5<<24)
+		dc.l Jam_Entries+$5E2+(2<<24)
+		dc.l LRZ1_Sprites+$126+(8<<24)
+		dc.l Jam_Entries+$5EE+(9<<24)
+		dc.l LRZ1_Sprites+$198+(2<<24)
+		dc.l Jam_Entries+$624+(3<<24)
+		dc.l LRZ1_Sprites+$1B0+(3<<24)
+		dc.l Jam_Entries+$636+(1<<24)
+		dc.l LRZ1_Sprites+$1C8+(4<<24)
+		dc.l LRZ1_Sprites+$204+(2<<24)
+		dc.l LRZ1_Sprites+$22E+(36<<24)
+		dc.l LRZ1_Sprites+$30C+(18<<24)
+		dc.l LRZ1_Sprites+$37E+(23<<24)
+		dc.l Jam_Entries+$63C+(1<<24)
+		dc.l LRZ1_Sprites+$40E+(5<<24)
+		dc.l Jam_Entries+$642+(2<<24)
+		dc.l LRZ1_Sprites+$42C+(5<<24)
+		dc.l Jam_Entries+$64E+(1<<24)
+		dc.l LRZ1_Sprites+$44A+(36<<24)
+		dc.l Jam_Entries+$654+(1<<24)
+		dc.l LRZ1_Sprites+$528+(1<<24)
+		dc.l LRZ1_Sprites+$53A+(2<<24)
+		dc.l LRZ1_Sprites+$54C+(6<<24)
+		dc.l Jam_Entries+$65A+(3<<24)
+		dc.l LRZ1_Sprites+$5AC+(4<<24)
+		dc.l LRZ1_Sprites+$5CA+(3<<24)
+		dc.l LRZ1_Sprites+$5E2+(1<<24)
+		dc.l LRZ1_Sprites+$5EE+(3<<24)
+		dc.l Jam_Entries+$66C+(1<<24)
+		dc.l LRZ1_Sprites+$606+(14<<24)
+		dc.l Jam_Entries+$672+(3<<24)
+		dc.l LRZ1_Sprites+$66C+(6<<24)
+		dc.l LRZ1_Sprites+$696+(4<<24)
+		dc.l LRZ1_Sprites+$6B4+(29<<24)
+		dc.l LRZ1_Sprites+$76E+(16<<24)
+		dc.l Jam_Entries+$684+(1<<24)
+		dc.l LRZ1_Sprites+$7D4+(9<<24)
+		dc.l LRZ1_Sprites+$810+(32<<24)
+		dc.l LRZ1_Sprites+$8D6+(1<<24)
+		dc.l LRZ1_Sprites+$8E2+(1<<24)
+		dc.l LRZ1_Sprites+$8EE+(6<<24)
+		dc.l LRZ1_Sprites+$918+(15<<24)
+		dc.l LRZ1_Sprites+$978+(7<<24)
+		dc.l LRZ1_Sprites+$9A8+(2<<24)
+		dc.l LRZ1_Sprites+$9BA+(7<<24)
+		dc.l Jam_Entries+$68A+(3<<24)
+		dc.l LRZ1_Sprites+$A08+(9<<24)
+		dc.l Jam_Entries+$69C+(1<<24)
+		dc.l LRZ1_Sprites+$A4A+(8<<24)
+		dc.l Jam_Entries+$6A2+(1<<24)
+		dc.l LRZ1_Sprites+$A80+(1<<24)
+		dc.l LRZ1_Sprites+$A8C+(2<<24)
+		dc.l LRZ1_Sprites+$A9E+(7<<24)
+		dc.l LRZ1_Sprites+$ACE+(14<<24)
+		dc.l Jam_Entries+$6A8+(1<<24)
+		dc.l LRZ1_Sprites+$B4C+(1<<24)
+		dc.l LRZ1_Sprites+$B76+(4<<24)
+		dc.l LRZ1_Sprites+$B9A+(13<<24)
+		dc.l LRZ1_Sprites+$BF4+(2<<24)
+		dc.l LRZ1_Sprites+$C06+(4<<24)
+		dc.l LRZ1_Sprites+$C24+(1<<24)
+		dc.l LRZ1_Sprites+$C30+(4<<24)
+		dc.l LRZ1_Sprites+$C5A+(1<<24)
+		dc.l LRZ1_Sprites+$C6C+(2<<24)
+		dc.l LRZ1_Sprites+$C7E+(7<<24)
+		dc.l Jam_Entries+$6AE+(1<<24)
+		dc.l LRZ1_Sprites+$CAE+(1<<24)
+		dc.l LRZ1_Sprites+$CBA+(2<<24)
+		dc.l LRZ1_Sprites+$CCC+(1<<24)
+		dc.l Jam_Entries+$6B4+(2<<24)
+		dc.l LRZ1_Sprites+$CEA+(2<<24)
+		dc.l LRZ1_Sprites+$D08+(2<<24)
+		dc.l LRZ1_Sprites+$D1A+(4<<24)
+		dc.l LRZ1_Sprites+$D38+(1<<24)
+		dc.l LRZ1_Sprites+$D44+(1<<24)
+		dc.l Jam_Entries+$6C0+(1<<24)
+		dc.l LRZ1_Sprites+$D62+(16<<24)
+		dc.l LRZ1_Sprites+$DC8+(4<<24)
+		dc.l Jam_Entries+$6C6+(1<<24)
+		dc.l LRZ1_Sprites+$DE0+(7<<24)
+		dc.l Jam_Entries+$6CC+(1<<24)
+		dc.l LRZ1_Sprites+$E16+(9<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_A_1:
+		dc.l SSZ1_Sprites+$0+(7<<24)
+		dc.l Jam_Entries+$6D2+(3<<24)
+		dc.l SSZ1_Sprites+$3C+(10<<24)
+		dc.l Jam_Entries+$1EC+(1<<24)
+		dc.l Jam_Entries+$6E4+(1<<24)
+		dc.l SSZ1_Sprites+$7E+(2<<24)
+		dc.l SSZ1_Sprites+$90+(4<<24)
+		dc.l Jam_Entries+$6EA+(2<<24)
+		dc.l SSZ1_Sprites+$AE+(1<<24)
+		dc.l SSZ1_Sprites+$BA+(1<<24)
+		dc.l Jam_Entries+$6F6+(2<<24)
+		dc.l SSZ1_Sprites+$CC+(3<<24)
+		dc.l Jam_Entries+$702+(2<<24)
+		dc.l SSZ1_Sprites+$E4+(3<<24)
+		dc.l SSZ1_Sprites+$FC+(1<<24)
+		dc.l Jam_Entries+$70E+(3<<24)
+		dc.l SSZ1_Sprites+$108+(16<<24)
+		dc.l SSZ1_Sprites+$16E+(2<<24)
+		dc.l Jam_Entries+$720+(1<<24)
+		dc.l SSZ1_Sprites+$180+(4<<24)
+		dc.l Jam_Entries+$726+(1<<24)
+		dc.l SSZ1_Sprites+$19E+(7<<24)
+		dc.l Jam_Entries+$72C+(1<<24)
+		dc.l SSZ1_Sprites+$1CE+(4<<24)
+		dc.l Jam_Entries+$732+(1<<24)
+		dc.l SSZ1_Sprites+$1EC+(2<<24)
+		dc.l Jam_Entries+$738+(1<<24)
+		dc.l SSZ1_Sprites+$204+(3<<24)
+		dc.l Jam_Entries+$73E+(1<<24)
+		dc.l SSZ1_Sprites+$21C+(2<<24)
+		dc.l Jam_Entries+$744+(1<<24)
+		dc.l SSZ1_Sprites+$228+(4<<24)
+		dc.l SSZ1_Sprites+$246+(1<<24)
+		dc.l Jam_Entries+$74A+(1<<24)
+		dc.l SSZ1_Sprites+$252+(1<<24)
+		dc.l SSZ1_Sprites+$25E+(1<<24)
+		dc.l SSZ1_Sprites+$26A+(3<<24)
+		dc.l Jam_Entries+$750+(1<<24)
+		dc.l SSZ1_Sprites+$282+(2<<24)
+		dc.l SSZ1_Sprites+$294+(7<<24)
+		dc.l Jam_Entries+$756+(1<<24)
+		dc.l SSZ1_Sprites+$2C4+(2<<24)
+		dc.l Jam_Entries+$75C+(1<<24)
+		dc.l SSZ1_Sprites+$2D6+(7<<24)
+		dc.l Jam_Entries+$762+(2<<24)
+		dc.l SSZ1_Sprites+$30C+(2<<24)
+		dc.l Jam_Entries+$76E+(1<<24)
+		dc.l SSZ1_Sprites+$318+(2<<24)
+		dc.l Jam_Entries+$774+(1<<24)
+		dc.l SSZ1_Sprites+$324+(1<<24)
+		dc.l SSZ1_Sprites+$330+(3<<24)
+		dc.l Jam_Entries+$77A+(1<<24)
+		dc.l SSZ1_Sprites+$342+(6<<24)
+		dc.l Jam_Entries+$780+(1<<24)
+		dc.l SSZ1_Sprites+$372+(11<<24)
+		dc.l SSZ1_Sprites+$3C0+(2<<24)
+		dc.l SSZ1_Sprites+$3D2+(5<<24)
+		dc.l Jam_Entries+$786+(1<<24)
+		dc.l SSZ1_Sprites+$3F6+(3<<24)
+		dc.l Jam_Entries+$78C+(7<<24)
+		dc.l SSZ1_Sprites+$42C+(2<<24)
+		dc.l Jam_Entries+$7B6+(2<<24)
+		dc.l SSZ1_Sprites+$444+(3<<24)
+		dc.l Jam_Entries+$7C2+(3<<24)
+		dc.l SSZ1_Sprites+$468+(3<<24)
+		dc.l Jam_Entries+$7D4+(1<<24)
+		dc.l SSZ1_Sprites+$480+(5<<24)
+		dc.l Jam_Entries+$7DA+(1<<24)
+		dc.l SSZ1_Sprites+$4A4+(2<<24)
+		dc.l Jam_Entries+$7E0+(2<<24)
+		dc.l SSZ1_Sprites+$4B6+(3<<24)
+		dc.l Jam_Entries+$7EC+(3<<24)
+		dc.l SSZ1_Sprites+$4D4+(7<<24)
+		dc.l Jam_Entries+$7FE+(1<<24)
+		dc.l AIZ1_Sprites+$396+(1<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_B_1:
+		dc.l DEZ1_Sprites+$0+(9<<24)
+		dc.l Jam_Entries+$804+(1<<24)
+		dc.l DEZ1_Sprites+$3C+(59<<24)
+		dc.l Jam_Entries+$80A+(1<<24)
+		dc.l DEZ1_Sprites+$1A4+(4<<24)
+		dc.l Jam_Entries+$810+(1<<24)
+		dc.l DEZ1_Sprites+$1C2+(12<<24)
+		dc.l Jam_Entries+$204+(1<<24)
+		dc.l DEZ1_Sprites+$210+(25<<24)
+		dc.l Jam_Entries+$20A+(1<<24)
+		dc.l DEZ1_Sprites+$2AC+(3<<24)
+		dc.l Jam_Entries+$210+(1<<24)
+		dc.l DEZ1_Sprites+$2C4+(15<<24)
+		dc.l Jam_Entries+$216+(1<<24)
+		dc.l DEZ1_Sprites+$324+(5<<24)
+		dc.l Jam_Entries+$21C+(1<<24)
+		dc.l DEZ1_Sprites+$348+(7<<24)
+		dc.l Jam_Entries+$222+(3<<24)
+		dc.l DEZ1_Sprites+$384+(4<<24)
+		dc.l Jam_Entries+$234+(1<<24)
+		dc.l DEZ1_Sprites+$3A2+(4<<24)
+		dc.l Jam_Entries+$23A+(3<<24)
+		dc.l DEZ1_Sprites+$3CC+(4<<24)
+		dc.l Jam_Entries+$24C+(1<<24)
+		dc.l DEZ1_Sprites+$3EA+(3<<24)
+		dc.l Jam_Entries+$252+(1<<24)
+		dc.l DEZ1_Sprites+$402+(27<<24)
+		dc.l Jam_Entries+$258+(2<<24)
+		dc.l DEZ1_Sprites+$4B0+(9<<24)
+		dc.l Jam_Entries+$264+(1<<24)
+		dc.l DEZ1_Sprites+$4EC+(14<<24)
+		dc.l Jam_Entries+$26A+(3<<24)
+		dc.l DEZ1_Sprites+$552+(14<<24)
+		dc.l Jam_Entries+$27C+(2<<24)
+		dc.l DEZ1_Sprites+$5B2+(16<<24)
+		dc.l Jam_Entries+$288+(3<<24)
+		dc.l DEZ1_Sprites+$624+(9<<24)
+		dc.l Jam_Entries+$29A+(1<<24)
+		dc.l DEZ1_Sprites+$660+(6<<24)
+		dc.l Jam_Entries+$2A0+(1<<24)
+		dc.l DEZ1_Sprites+$68A+(28<<24)
+		dc.l Jam_Entries+$2A6+(1<<24)
+		dc.l DEZ1_Sprites+$738+(15<<24)
+		dc.l Jam_Entries+$2AC+(2<<24)
+		dc.l DEZ1_Sprites+$79E+(9<<24)
+		dc.l Jam_Entries+$2B8+(3<<24)
+		dc.l DEZ1_Sprites+$7E6+(15<<24)
+		dc.l Jam_Entries+$2CA+(3<<24)
+		dc.l DEZ1_Sprites+$852+(11<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_B_2:
+		dc.l DEZ2_Sprites+$0+(2<<24)
+		dc.l DEZ2_Sprites+$12+(4<<24)
+		dc.l DEZ2_Sprites+$30+(6<<24)
+		dc.l Jam_Entries+$816+(2<<24)
+		dc.l DEZ2_Sprites+$66+(6<<24)
+		dc.l Jam_Entries+$822+(1<<24)
+		dc.l DEZ2_Sprites+$9C+(11<<24)
+		dc.l DEZ2_Sprites+$E4+(29<<24)
+		dc.l Jam_Entries+$828+(1<<24)
+		dc.l DEZ2_Sprites+$198+(33<<24)
+		dc.l Jam_Entries+$82E+(1<<24)
+		dc.l DEZ2_Sprites+$264+(3<<24)
+		dc.l Jam_Entries+$834+(1<<24)
+		dc.l DEZ2_Sprites+$27C+(37<<24)
+		dc.l DEZ2_Sprites+$360+(4<<24)
+		dc.l Jam_Entries+$83A+(1<<24)
+		dc.l DEZ2_Sprites+$37E+(13<<24)
+		dc.l DEZ2_Sprites+$3D2+(9<<24)
+		dc.l Jam_Entries+$840+(2<<24)
+		dc.l DEZ2_Sprites+$414+(12<<24)
+		dc.l Jam_Entries+$84C+(1<<24)
+		dc.l DEZ2_Sprites+$462+(2<<24)
+		dc.l Jam_Entries+$852+(2<<24)
+		dc.l DEZ2_Sprites+$47A+(7<<24)
+		dc.l Jam_Entries+$85E+(1<<24)
+		dc.l DEZ2_Sprites+$4A4+(9<<24)
+		dc.l Jam_Entries+$864+(1<<24)
+		dc.l DEZ2_Sprites+$4DA+(6<<24)
+		dc.l Jam_Entries+$86A+(1<<24)
+		dc.l DEZ2_Sprites+$516+(1<<24)
+		dc.l DEZ2_Sprites+$522+(6<<24)
+		dc.l Jam_Entries+$870+(1<<24)
+		dc.l DEZ2_Sprites+$54C+(5<<24)
+		dc.l Jam_Entries+$876+(4<<24)
+		dc.l DEZ2_Sprites+$58E+(57<<24)
+		dc.l Jam_Entries+$88E+(3<<24)
+		dc.l DEZ2_Sprites+$6F6+(16<<24)
+		dc.l Jam_Entries+$8A0+(1<<24)
+		dc.l DEZ2_Sprites+$768+(11<<24)
+		dc.l Jam_Entries+$8A6+(1<<24)
+		dc.l DEZ2_Sprites+$7AA+(6<<24)
+		dc.l Jam_Entries+$8AC+(3<<24)
+		dc.l DEZ2_Sprites+$7DA+(16<<24)
+		dc.l Jam_Entries+$8BE+(1<<24)
+		dc.l DEZ2_Sprites+$846+(4<<24)
+		dc.l Jam_Entries+$8C4+(4<<24)
+		dc.l DEZ2_Sprites+$86A+(2<<24)
+		dc.l Jam_Entries+$8DC+(1<<24)
+		dc.l DEZ2_Sprites+$876+(4<<24)
+		dc.l Jam_Entries+$8E2+(1<<24)
+		dc.l DEZ2_Sprites+$88E+(3<<24)
+		dc.l Jam_Entries+$8E8+(1<<24)
+		dc.l DEZ2_Sprites+$8A6+(8<<24)
+		dc.l Jam_Entries+$8EE+(2<<24)
+		dc.l DEZ2_Sprites+$8DC+(4<<24)
+		dc.l Jam_Entries+$8FA+(2<<24)
+		dc.l DEZ2_Sprites+$912+(4<<24)
+		dc.l Jam_Entries+$906+(6<<24)
+		dc.l DEZ2_Sprites+$936+(57<<24)
+		dc.l Jam_Entries+$92A+(1<<24)
+		dc.l DEZ2_Sprites+$A92+(2<<24)
+		dc.l Jam_Entries+$930+(1<<24)
+		dc.l DEZ2_Sprites+$AA4+(5<<24)
+		dc.l DEZ2_Sprites+$AC8+(10<<24)
+		dc.l Jam_Entries+$936+(2<<24)
+		dc.l DEZ2_Sprites+$B10+(3<<24)
+		dc.l Jam_Entries+$942+(1<<24)
+		dc.l DEZ2_Sprites+$B28+(7<<24)
+		dc.l DEZ2_Sprites+$B58+(11<<24)
+		dc.l Jam_Stop+(1<<24)
+Jam_Easy_C_1:
+		dc.l DDZ1_Sprites+$0+(54<<24)
+		dc.l DDZ1_Sprites+$14A+(4<<24)
+		dc.l DDZ1_Sprites+$168+(2<<24)
+		dc.l DDZ1_Sprites+$180+(9<<24)
+		dc.l DDZ1_Sprites+$1BC+(13<<24)
+		dc.l DDZ1_Sprites+$210+(11<<24)
+		dc.l DDZ1_Sprites+$25E+(11<<24)
+		dc.l DDZ1_Sprites+$2AC+(14<<24)
+		dc.l DDZ1_Sprites+$30C+(8<<24)
+		dc.l DDZ1_Sprites+$342+(8<<24)
+		dc.l DDZ1_Sprites+$378+(9<<24)
+		dc.l DDZ1_Sprites+$3BA+(3<<24)
+		dc.l DDZ1_Sprites+$3D8+(2<<24)
+		dc.l DDZ1_Sprites+$3F0+(2<<24)
+		dc.l DDZ1_Sprites+$408+(2<<24)
+		dc.l DDZ1_Sprites+$420+(4<<24)
+		dc.l DDZ1_Sprites+$444+(1<<24)
+		dc.l DDZ1_Sprites+$456+(3<<24)
+		dc.l DDZ1_Sprites+$474+(1<<24)
+		dc.l DDZ1_Sprites+$486+(2<<24)
+		dc.l DDZ1_Sprites+$49E+(8<<24)
+		dc.l DDZ1_Sprites+$4D4+(2<<24)
+		dc.l DDZ1_Sprites+$4E6+(2<<24)
+		dc.l DDZ1_Sprites+$4F8+(4<<24)
+		dc.l DDZ1_Sprites+$516+(17<<24)
+		dc.l DDZ1_Sprites+$582+(2<<24)
+		dc.l DDZ1_Sprites+$59A+(34<<24)
+		dc.l DDZ1_Sprites+$66C+(15<<24)
+		dc.l DDZ1_Sprites+$6CC+(3<<24)
+		dc.l DDZ1_Sprites+$6EA+(1<<24)
+		dc.l DDZ1_Sprites+$6F6+(4<<24)
+		dc.l DDZ1_Sprites+$714+(5<<24)
+		dc.l DDZ1_Sprites+$738+(9<<24)
+		dc.l DDZ1_Sprites+$77A+(56<<24)
+		dc.l DDZ1_Sprites+$8D0+(10<<24)
+		dc.l DDZ1_Sprites+$912+(23<<24)
+		dc.l DDZ1_Sprites+$9A2+(20<<24)
+		dc.l DDZ1_Sprites+$A20+(8<<24)
+		dc.l DDZ1_Sprites+$A56+(12<<24)
+		dc.l DDZ1_Sprites+$AA4+(22<<24)
+		dc.l AIZ1_Sprites+$396+(1<<24)

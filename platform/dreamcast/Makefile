@@ -271,8 +271,8 @@ rm-elf:
 	-rm -f s3k-dc*.elf
 
 # TONGARA-EXTRAS: room before KallistiOS's code: see tail_pad.s (0: none, the link as it was)
-TAIL_PAD ?= 1008
-DATA_PAD ?= 1100
+TAIL_PAD ?= 15944
+DATA_PAD ?= 600
 ifneq ($(TAIL_PAD),0)
 TAIL_OBJ = $(OBJ_DIR)/tail_pad.o
 TAIL_LINK = $(TAIL_OBJ) -Wl,-u,_dc_tail_pad

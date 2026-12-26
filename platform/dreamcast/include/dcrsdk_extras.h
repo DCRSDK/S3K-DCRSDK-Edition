@@ -332,6 +332,20 @@ uint32_t dcrsdk_rom_crc32(uint8_t *rom, size_t size);
 #define DCRSDK_FIX_LRZ_BOSS_PLATFORM S3K_TONGARA_EXTRAS
 #endif
 
+/* TONGARA-EXTRAS: BUG FIXES: LRZ FALLING ROCKS, a player on Lava Reef's crumbling rocks falls in a falling
+ * pose as they give way, not in the one he stood in, and Tails stays out of the wall beside them
+ * (src/lrz_bridge.c). Off: no such line on the options screen. */
+#ifndef DCRSDK_FIX_LRZ_ROCKS
+#define DCRSDK_FIX_LRZ_ROCKS S3K_TONGARA_EXTRAS
+#endif
+
+/* TONGARA-EXTRAS: BUG FIXES: SOZ PILLAR AND WALL, a player going up the wall beside a floating pillar in
+ * Sandopolis is not stopped dead by touching the pillar's side at the top (src/soz_pillar.c). Off: no such line
+ * on the options screen. */
+#ifndef DCRSDK_FIX_SOZ_PILLAR
+#define DCRSDK_FIX_SOZ_PILLAR S3K_TONGARA_EXTRAS
+#endif
+
 /* TONGARA-EXTRAS: BUG FIXES: SSZ GHZ BOSS CHAIN, the chain and link that hold the Green Hill boss's
  * ball in Sky Sanctuary take the Egg Mobile's palette line, as Sonic Origins does (src/ssz_ghz_boss.c).
  * Off: no such line on the options screen. */
@@ -593,6 +607,8 @@ typedef enum {
     DCRSDK_FEATURE_TITLE_BACK_LABEL,        /* TONGARA-EXTRAS: 1 (default) PRESS B TO EXIT shows on the title screens; 0 hidden, and B still works */
     DCRSDK_FEATURE_PLAY_AS_METAL,   /* experimental: Metal Sonic on data select, with a homing attack (src/dcrsdk_metal.c) */
     DCRSDK_FEATURE_IDLE_ANIMATIONS, /* TONGARA-EXTRAS: 1 (default) Sonic falls asleep, Amy hand to cheek (src/dcrsdk_idle.c) */
+    DCRSDK_FEATURE_FIX_LRZ_ROCKS,   /* TONGARA-EXTRAS: a falling pose, and no Tails in the wall, on LRZ's crumbling rocks */
+    DCRSDK_FEATURE_FIX_SOZ_PILLAR,  /* TONGARA-EXTRAS: SOZ's floating pillars do not stop a player going up the wall beside them */
     DCRSDK_FEATURE_COUNT
 } DcrsdkFeature;
 
@@ -1010,6 +1026,13 @@ S3kResult dcrsdk_level_select_mark(S3kVdp *vdp, unsigned line, uint16_t palette)
 uint16_t dcrsdk_level_select_ending(const S3kMemory *memory, unsigned line);
 int dcrsdk_credits_only(void);
 int dcrsdk_credits_pending(void);
+int dcrsdk_level_select_started(void);
+#define DCRSDK_KNUCKLES_SCENE_ENDING 1
+#define DCRSDK_KNUCKLES_SCENE_CREDITS 2
+int dcrsdk_knuckles_scene(void);
+S3kResult dcrsdk_knuckles_scene_start(S3kMemory *memory);
+uint32_t dcrsdk_knuckles_scene_island(const S3kMemory *memory);
+int dcrsdk_knuckles_scene_drawing(S3kMemory *memory);
 S3kResult dcrsdk_load_queued_art_now(S3kVdp *vdp);
 uint8_t dcrsdk_credits_music(const S3kMemory *memory, uint8_t song);
 S3kResult dcrsdk_level_select_ending_art(S3kVdp *vdp);
@@ -1063,9 +1086,9 @@ S3kResult dcrsdk_splash_screen(S3kGameHost *host);   /* once, as the game starts
 void dcrsdk_splash_sound(int on);                    /* 1: from its start; 0: faded out */
 void dcrsdk_splash_sound_mix(int16_t *out, unsigned frames, unsigned rate);
 /* The screen for finishing with all 14 Emeralds: due, saved so a power-off does not lose it, and shown once */
-void dcrsdk_completion_ending(const S3kMemory *memory);
+void dcrsdk_completion_ending(const S3kMemory *memory, int chosen);
 S3kResult dcrsdk_completion_screen(S3kGameHost *host);
-void dcrsdk_completion_due(void);
+void dcrsdk_completion_due(int again);
 int dcrsdk_completion_is_due(void);
 void dcrsdk_completion_shown(void);
 /* A song not in the ROM, at its own bank past the end of it (src/dcrsdk_music_assets.c) */

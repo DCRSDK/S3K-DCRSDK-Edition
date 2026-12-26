@@ -140,6 +140,8 @@ static uint8_t option[DCRSDK_FEATURE_COUNT] = {
     [DCRSDK_FEATURE_FIX_AIZ2_CAMERA_LOCK] = 1,       /* TONGARA-EXTRAS */
     [DCRSDK_FEATURE_FIX_SHOES_IN_WATER] = 1,         /* TONGARA-EXTRAS */
     [DCRSDK_FEATURE_FIX_DEMO_END_SOUND] = 1,         /* TONGARA-EXTRAS */
+    [DCRSDK_FEATURE_FIX_LRZ_ROCKS] = 1,              /* TONGARA-EXTRAS */
+    [DCRSDK_FEATURE_FIX_SOZ_PILLAR] = 1,             /* TONGARA-EXTRAS */
     [DCRSDK_FEATURE_LBZ_ENDING] = 1                  /* TONGARA-EXTRAS */
 };
 
@@ -260,6 +262,8 @@ static const struct {
     { "SPIN_DASH_SOUNDS", move_sounds, 2, &option[DCRSDK_FEATURE_CD_MOVE_SOUNDS] },   /* TONGARA-EXTRAS */
     { "CAMERA", move_sounds, 2, &option[DCRSDK_FEATURE_CD_CAMERA] },   /* TONGARA-EXTRAS */
     { "SPIN_DASH", spin_dashes, 3, &option[DCRSDK_FEATURE_SPIN_DASH] },    /* TONGARA-EXTRAS */
+    { "FIX_LRZ_ROCKS", fixes, 2, &option[DCRSDK_FEATURE_FIX_LRZ_ROCKS] },   /* TONGARA-EXTRAS */
+    { "FIX_SOZ_PILLAR", fixes, 2, &option[DCRSDK_FEATURE_FIX_SOZ_PILLAR] },   /* TONGARA-EXTRAS */
 };
 #define SETTING_COUNT (sizeof settings / sizeof settings[0])
 
@@ -488,9 +492,9 @@ void dcrsdk_unlock_cheats(void)
 }
 
 /* The screen for all 14 Emeralds (src/dcrsdk_credits_screen.c): due from the ending on, then seen */
-void dcrsdk_completion_due(void)
+void dcrsdk_completion_due(int again)
 {
-    if (completion == 0) {
+    if (completion == 0 || (again && completion == 2)) {
         completion = 1;
         dcrsdk_options_save();
     }

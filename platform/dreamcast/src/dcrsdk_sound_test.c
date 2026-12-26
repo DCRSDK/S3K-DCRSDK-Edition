@@ -24,7 +24,8 @@
  * credits; on CREDITS it begins the credits on their own, from the fade into
  * the plane scene (src/ending_ea_zone.c). Which ending plays is the game's
  * own choice, from the character picked with C (on these lines too, as on the
- * zones) and the emeralds (the CHAOS EMERALDS cheat).
+ * zones) and the emeralds (the CHAOS EMERALDS cheat). Knuckles has his own in
+ * Sky Sanctuary's second act, from where Mecha Sonic is beaten.
  *
  * HALFWAY POINT, under LAUNCH BASE, plays the Death Egg coming down on Angel Island and goes on to
  * MUSHROOM HILL. It is there only while LAUNCH BASE ENDING is ORIGINS, the ending that has that scene.
@@ -32,6 +33,7 @@
  * Only in the DCRSDK Edition; the Original Edition keeps the original line. */
 #include "dcrsdk_internal.h"
 #include "s3k_ending_eb.h"
+#include "s3k_ending_ed.h"
 #include "dcrsdk_lbz_escape.h"
 #include <string.h>
 
@@ -92,9 +94,14 @@
 
 static uint8_t sound_place;             /* the SOUNDS line's place in its list */
 static int credits_only;                /* CREDITS was chosen: the ending starts at the credits */
+static int knuckles_scene;              /* Knuckles' own ending: KNUCKLES_ENDING or KNUCKLES_CREDITS */
 static int from_level_select;           /* ENDING or CREDITS was chosen: the ending's art is put in first */
 static uint8_t art_buffer[0x10000];      /* art unpacked from the ROM before it goes to VRAM */
 #define ENDING_ZONE_ID 0x0du
+#define KNUCKLES_ZONE 0x0a01u            /* Sky Sanctuary's second act */
+#define KNUCKLES_ZONE_ID 0x0au
+#define KNUCKLES_ENDING DCRSDK_KNUCKLES_SCENE_ENDING
+#define KNUCKLES_CREDITS DCRSDK_KNUCKLES_SCENE_CREDITS
 #define CREDITS_SONG 0xdcu
 #define FIRST_COMMAND 0xe0u
 #define STOP_ALL 0xe2u                    /* cmd_Stop: music and sound effects */
@@ -324,8 +331,14 @@ int dcrsdk_level_select_across(const S3kMemory *memory, unsigned line)
 /* Start on ENDING or CREDITS: the zone to start, the ending's; 0 for another line */
 uint16_t dcrsdk_level_select_ending(const S3kMemory *memory, unsigned line)
 {
+    knuckles_scene = 0;
     if (!dcrsdk_edition_on(memory) || (line != ENDING_LINE && line != CREDITS_LINE))
         return 0;
+    if (s3k_be16(RAM(memory, S3K_RAM_PLAYER_MODE)) == 3u) {
+        knuckles_scene = line == CREDITS_LINE ? KNUCKLES_CREDITS : KNUCKLES_ENDING;
+        credits_only = from_level_select = 0;
+        return KNUCKLES_ZONE;
+    }
     credits_only = line == CREDITS_LINE;
     from_level_select = 1;
     return ENDING_ZONE;
@@ -351,6 +364,12 @@ S3kResult dcrsdk_level_select_ending_art(S3kVdp *vdp)
     return dcrsdk_vram_write_tiles(vdp, S3K_ENDB_ARTTILE_ENDING_MASTEREMERALD, art_buffer, (unsigned)(written / TILE_BYTES));
 }
 
+/* The level select's ENDING or CREDITS has started the ending, and its first screen is not set up yet */
+int dcrsdk_level_select_started(void)
+{
+    return from_level_select;
+}
+
 /* While CREDITS is starting the ending, before its jump to the credits: the level start
  * fades the level select out to black, as for any level, not to the white the ending
  * comes out of after The Doomsday */
@@ -365,7 +384,144 @@ uint8_t dcrsdk_credits_music(const S3kMemory *memory, uint8_t song)
 {
     if (credits_only && *RAM(memory, S3K_RAM_CURRENT_ZONE) == ENDING_ZONE_ID && song != CREDITS_SONG && song < FIRST_COMMAND)
         return STOP_ALL;
+    if (knuckles_scene && *RAM(memory, S3K_RAM_CURRENT_ZONE) == KNUCKLES_ZONE_ID && song != CREDITS_SONG && song < FIRST_COMMAND)
+        return STOP_ALL;
     return song;
+}
+
+/* Knuckles' own ending or credits, from the level select until the scene has started; 0 otherwise */
+int dcrsdk_knuckles_scene(void)
+{
+    return knuckles_scene;
+}
+
+/* Sky Sanctuary's second act as it is when Mecha Sonic has been beaten and the screen is white (his ending),
+ * or as that ending leaves it (his credits). In place of the act's own start, SSZ2_ScreenInit. */
+#define PALETTE_WORD 2u
+#define PALETTE_CYCLE_COUNTERS 0xfffff650u
+#define CAMERA_MIN_Y 0xffffee18u
+#define UNK_EVENTS_CAMERA 0xfffffaa2u    /* the original's _unkFAA2, set as Mecha Sonic goes */
+#define UNK_EMERALDS 0xfffffa88u         /* _unkFA88: 2 Super Emeralds, 0 Chaos Emeralds, -2 neither */
+#define UNK_CLOUDS 0xfffffab9u
+#define UNK_SCROLL 0xfffffac4u
+#define EVENTS_ROUTINE_FG 0xffffeec0u
+#define SCENE_OBJECT 0x5e6c0u
+#define CAMERA_OBJECT 0x59078u
+#define WHITE_FADE_OBJECT 0x85ee6u
+#define CLOUD_OBJECT 0x5f94cu
+#define SCENE_CAMERA_X 0x240u
+#define SCENE_CAMERA_Y 0x400u
+#define CREDITS_CAMERA_Y 0x2a0u
+#define CREDITS_FALL_CAMERA_Y 0x600u
+#define PLANE_COLOUR 0x00eeu
+#define SUPER_COLOURS 0x08c00ce0u
+
+static S3kResult scene_ending(S3kMemory *memory)
+{
+    uint32_t object;
+    uint16_t counter;
+    int found;
+    TRY(s3k_load_palette(memory, S3K_START_PAL_KNUCKLES, 0));
+    TRY(s3k_allocate_object(memory, &object, &counter, &found));
+    if (!found)
+        return S3K_OK;
+    s3k_put32(RAM(memory, object), SCENE_OBJECT);
+    TRY(s3k_create_new_sprite4(memory, &object, &counter, &found));
+    if (!found)
+        return S3K_OK;
+    s3k_put32(RAM(memory, object), CAMERA_OBJECT);
+    s3k_put16(RAM(memory, object + 0x30u), 1);
+    TRY(s3k_create_new_sprite4(memory, &object, &counter, &found));
+    if (found)
+        s3k_put32(RAM(memory, object), WHITE_FADE_OBJECT);
+    return S3K_OK;
+}
+
+static S3kResult scene_credits(S3kMemory *memory)
+{
+    uint32_t object;
+    uint16_t counter, camera_y = CREDITS_CAMERA_Y, scroll = 0x80u;
+    int found;
+    s3k_ending_ed_sub_5fe82(memory);
+    const int emeralds = (int8_t)*RAM(memory, UNK_EMERALDS);
+    s3k_put16(RAM(memory, EVENTS_ROUTINE_FG), 4);
+    *RAM(memory, UNK_CLOUDS) = 0x3f;
+    if (emeralds < 0) {                   /* the island falls after the credits */
+        camera_y = CREDITS_FALL_CAMERA_Y;
+        scroll = (uint16_t)(0u - scroll);
+        TRY(s3k_allocate_object(memory, &object, &counter, &found));
+        if (found) {
+            uint8_t *camera = RAM(memory, object);
+            s3k_put32(camera, CAMERA_OBJECT);
+            camera[5] = 8;
+            s3k_put16(camera + 0x30, 0x2000);
+            camera[0x38] = camera[0x39] = 0xff;
+            s3k_put16(camera + 0x3c, 0x8000u);
+        }
+    }
+    s3k_put16(RAM(memory, UNK_SCROLL), scroll);
+    s3k_put16(RAM(memory, S3K_RAM_CAMERA_Y), camera_y);
+    s3k_put16(RAM(memory, S3K_RAM_CAMERA_Y_COPY), camera_y);
+    TRY(s3k_allocate_object(memory, &object, &counter, &found));
+    if (found)
+        s3k_put32(RAM(memory, object), CLOUD_OBJECT);
+    const uint8_t *colours;
+    TRY(s3k_rom_slice(&memory->rom, S3K_ENDED_PAL_FBZCLOUD, 0x10, &colours));
+    memcpy(RAM(memory, S3K_RAM_TARGET_PALETTE), colours, 0x10);
+    TRY(s3k_rom_slice(&memory->rom, S3K_ENDB_PAL_ENDINGSMALLPLANE, 0x20, &colours));
+    memcpy(RAM(memory, S3K_RAM_TARGET_PALETTE_LINE_2), colours, 0x20);
+    s3k_put16(RAM(memory, S3K_RAM_TARGET_PALETTE_LINE_2 + PALETTE_WORD), PLANE_COLOUR);
+    if (emeralds > 0)
+        s3k_put32(RAM(memory, S3K_RAM_TARGET_PALETTE_LINE_2 + 0x20u + 14u * PALETTE_WORD), SUPER_COLOURS);
+    return S3K_OK;
+}
+
+S3kResult dcrsdk_knuckles_scene_start(S3kMemory *memory)
+{
+    static const uint32_t across[] = {S3K_RAM_CAMERA_X, S3K_RAM_CAMERA_COPY, S3K_RAM_CAMERA_MIN_X, S3K_RAM_CAMERA_MAX_X};
+    static const uint32_t down[] = {S3K_RAM_CAMERA_Y, S3K_RAM_CAMERA_Y_COPY, CAMERA_MIN_Y, S3K_RAM_CAMERA_MAX_Y,
+                                    S3K_RAM_CAMERA_TARGET_MAX_Y_POS};
+    for (unsigned i = 0; i < sizeof across / sizeof across[0]; i++)
+        s3k_put16(RAM(memory, across[i]), SCENE_CAMERA_X);
+    for (unsigned i = 0; i < sizeof down / sizeof down[0]; i++)
+        s3k_put16(RAM(memory, down[i]), SCENE_CAMERA_Y);
+    *RAM(memory, S3K_RAM_SCROLL_LOCK) = 0xff;
+    *RAM(memory, S3K_RAM_EVENTS_FG_4 + 1u) = 0xff;   /* the ground goes */
+    *RAM(memory, UNK_EVENTS_CAMERA) = 0xff;
+    if (knuckles_scene == KNUCKLES_CREDITS)
+        return scene_credits(memory);
+#if DCRSDK_CREDITS_SCREEN
+    dcrsdk_completion_ending(memory, 1);
+#endif
+    return scene_ending(memory);
+}
+
+/* Where the island is as the scene starts (_unkEE9C) */
+uint32_t dcrsdk_knuckles_scene_island(const S3kMemory *memory)
+{
+    if (knuckles_scene != KNUCKLES_CREDITS)
+        return 0;
+    return *RAM(memory, UNK_EMERALDS) & 0x80u ? 0x02180e15u : 0xfeb88e15u;
+}
+
+/* After each frame's screen events: 1 while the credits' planes are still to be drawn, all in one frame and in
+ * black. The scene is no longer the level select's once it has faded in. */
+int dcrsdk_knuckles_scene_drawing(S3kMemory *memory)
+{
+    if (knuckles_scene == KNUCKLES_CREDITS) {
+        *RAM(memory, PALETTE_CYCLE_COUNTERS) = 0xff;   /* no colours change until then */
+        const unsigned routine = s3k_be16(RAM(memory, EVENTS_ROUTINE_FG));
+        if (routine < 0x10u) {
+            if (routine == 8u)
+                *RAM(memory, S3K_RAM_EVENTS_FG_4 + 1u) = 0xff;   /* the island has gone by */
+            return 1;
+        }
+        if (s3k_be16(RAM(memory, S3K_RAM_PALETTE_FADE_TIMER)))
+            return 0;
+        *RAM(memory, PALETTE_CYCLE_COUNTERS) = 0;
+    }
+    knuckles_scene = 0;
+    return 0;
 }
 
 /* For CREDITS: everything in the art queues unpacked at once, as a level's own art is before

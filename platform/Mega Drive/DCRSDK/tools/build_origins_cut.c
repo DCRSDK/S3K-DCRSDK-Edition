@@ -1,9 +1,17 @@
 /* stdin: n frames of 80x80 bytes. Each cut into sprites of up to 4x4 tiles, fewest first. */
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 typedef struct{int x,y,w,h;}R;
-int main(void){static unsigned char a[6400];int f=0;
+int main(void){
+#ifdef _WIN32
+    _setmode(_fileno(stdin),_O_BINARY);
+#endif
+static unsigned char a[6400];int f=0;
  while(fread(a,1,6400,stdin)==6400){int bestc=1<<30,bn=0,bt=0;R best[64];
   for(int oy=0;oy<8;oy++)for(int ox=0;ox<8;ox++){char g[11][11]={{0}};
    for(int y=0;y<80;y++)for(int x=0;x<80;x++)if(a[y*80+x])g[(y+oy)/8][(x+ox)/8]=1;

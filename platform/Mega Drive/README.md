@@ -51,7 +51,7 @@ Saved games and options are kept in the cartridge's SRAM. If they're gone after 
 to save SRAM for this ROM.
 
 At startup, choose the DCRSDK Edition, or the Original Edition for the game without the additions. To choose again, press
-the console's reset button.
+B on the title screen, or the console's reset button.
 
 **PRESS START** shows on the title screen the first time. Start then opens the menu, with **OPTIONS** on it. In OPTIONS, a
 line along the bottom explains each choice.
@@ -68,24 +68,18 @@ line along the bottom explains each choice.
   with its own SEGA screen.
 - **Four sets of demos:** Sonic 3 & Knuckles', Sonic 3's, Sonic & Knuckles', and the prototype 1103's surfboard demo.
 - **The soundtrack**, song by song: Sonic 3's, Sonic & Knuckles' or the prototypes'.
-- **24 bug fixes**, each of which can be put back.
+- **Sonic CD's moves:** its Spin Dash, Super Peel Out, sounds and camera, if you prefer them.
+- **Sonic Origins' ending** for Launch Base, with the Death Egg falling onto Angel Island.
+- **A level select** with every song and sound, the endings, the credits and a HALFWAY POINT.
+- **DCRSDK's own lines in the staff roll**, as on the other versions, with the scrolling timed to each credits song.
+- **27 bug fixes**, each of which can be put back.
+- **The DARE splash screen**, with its sound, a **CREDITS** screen with its own song, and a screen for finishing the game
+  with all 14 Emeralds.
 
 ### How it differs from the other versions
 
-The others are the C version, for PCs and newer consoles. These parts of it aren't in this one:
-
-| In OPTIONS | What it does in the C version | Here |
-|---|---|---|
-| **SPIN DASH** | Sonic CD's Spin Dash, or none | Always this game's own |
-| **PEEL OUT**: SONIC CD | Sonic CD's longer charge | On, which is the same as DCRSDK there, or off |
-| **DASH SOUNDS** | Sonic CD's sounds for the two moves | Always this game's own |
-| **TIME OVER** | Turns off the 10 minute limit | The limit always applies |
-| **IDLE ANIMATIONS** | Sonic falls asleep if left alone | He waits as in the original |
-| **LAUNCH BASE ENDING** | Sonic Origins' version of the ending | Always this game's own |
-| **DEMO END SOUND** | Stops a demo's sounds as it ends | They carry on, as in the original |
-| **PRESS B TO EXIT** | B on the title goes back to choose an edition | Use the reset button |
-
-Some things are different because this is the real hardware:
+The others are the C version, for PCs and newer consoles. This one has everything that is in their version 1.0.1. Some things
+are different because this is the real hardware:
 
 - **Sound:** effects share the sound chip with the music and can cut into it, as in the original. There's no FM MIX or
   EXPANDED SOUND.
@@ -95,7 +89,7 @@ Some things are different because this is the real hardware:
 
 And two smaller things:
 
-- The moves and Tails' options are on the first page of OPTIONS, not on pages of their own.
+- A code for **MY CODES** is typed a digit at a time, not on a keyboard.
 - With **LEVEL ORDER** on JAM EASY, an act 1 picked on the level select stays act 1 after losing a life. The other versions
   go on to act 2.
 
@@ -130,7 +124,7 @@ Copy everything **inside** this folder, not the folder itself, into the skdisasm
 |---|---|
 | `DCRSDK/` | New |
 | `buildDCRSDK.bat`, `buildDCRSDK.lua` | New |
-| `sonic3k.asm`, `sonic3k.constants.asm`, `.gitignore` | Replace skdisasm's |
+| `sonic3k.asm`, `sonic3k.constants.asm`, `.gitignore`, `Lockon S3/LockOn Data.asm` | Replace skdisasm's |
 | `README.md` (this file) | Skip it, to keep skdisasm's own |
 | The `.bps` patch | Not used by the build |
 
@@ -144,7 +138,7 @@ On Windows, run `buildDCRSDK.bat`. On Linux and macOS, in the skdisasm folder:
 lua5.4 buildDCRSDK.lua
 ```
 
-The ROM is `s3kdcrsdk.bin`, in the same folder. For this version it's 4,179,360 bytes, with CRC32 `dccd3206`.
+The ROM is `s3kdcrsdk.bin`, in the same folder. For this version it's 4,048,288 bytes, with CRC32 `1d007e4f`.
 
 If it fails:
 
@@ -164,7 +158,7 @@ to share.
    **All Files**.
 5. Save it as a **BPS Patch File**, not IPS, with a new name.
 
-Flips then warns that the input ROM is larger than the output ROM. That's expected, as the built ROM is just under 4 MB. If
+Flips then warns that the input ROM is larger than the output ROM. That's expected, as the built ROM is under 4 MB. If
 there's no warning, the two files may be the wrong way round.
 
 To do the same from a command prompt:
@@ -194,22 +188,23 @@ Then put the new `.bps` in this folder in place of the old one.
 python3 DCRSDK/tools/build_sk_title_md.py /path/to/S3K-DCRSDK-Edition
 ```
 
-- About 14 KB of the ROM is free.
+- About 142 KB of the ROM is free at its end, and more in the gaps between its banks: see `DCRSDK/README.md`.
 
 ### Where things are
 
 | Path | What it is |
 |---|---|
-| `sonic3k.asm`, `sonic3k.constants.asm` | skdisasm's main files, with the DCRSDK Edition's changes |
+| `sonic3k.asm`, `sonic3k.constants.asm`, `Lockon S3/LockOn Data.asm` | skdisasm's files, with the DCRSDK Edition's changes |
 | `DCRSDK/` | Everything new: code, art and music |
 | `DCRSDK/tools/` | The scripts that make files from the C version |
 | `buildDCRSDK.bat`, `buildDCRSDK.lua` | The build |
-| `S3K DCRSDK Edition MD v1.0.bps` | The patch |
+| `S3K DCRSDK Edition MD v1.0.1.bps` | The patch |
 
 ## Tested
 
-Version 1.0 has been played on a real Mega Drive, from a Mega EverDrive X3. On 24 December 2026, skdisasm with these files
-copied over it built exactly the ROM that the patch makes, on Windows and on Linux.
+Version 1.0 has been played on a real Mega Drive, from a Mega EverDrive X3. What is new since then has been compared with
+the PC version in an emulator, Genesis Plus GX, but not played on the console yet. On 26 December 2026, skdisasm with
+these files copied over it built exactly the ROM that the 1.0.1 patch makes, on Windows.
 
 ## Credits and licences
 

@@ -3,9 +3,11 @@
 # src/metal_assets.c, and their headers: '<name> Data.asm', '<name>.unc' and
 # 'Amy Save Map.asm'. Run in the skdisasm folder: build_amy_md.py <the C version's folder>
 #
-# The C version's sprite frames are stored one after another, and many are the same picture
-# or part of one. Here each is stored once, and a frame's entry points at wherever it is.
+# The C version's sprite frames are stored one after another, and many have tiles in common.
+# Here those are stored once (share_frames.py), and a frame's entry points at wherever they
+# are. If that is more than one place, it points at a list of them.
 import re,sys
+from share_frames import share
 C=sys.argv[1]
 num=lambda x:int(x.replace('$','0x').replace('-0x','-0x'),0)
 
@@ -55,21 +57,24 @@ def convert(name,source,header,base,cards,colours,credit):
             if i<=o<j:return n+o-i
         raise SystemExit(f'{name}: ${o:X} is inside a frame')
     if len(out)&1:out.append(0)
-    # frames, longest first, each at the first place that already holds it
-    place={}
-    for a,w in sorted({(a,w) for _,T in tables for a,w in T if w},key=lambda e:(-e[1],e[0])):
-        d=bytes(b[a:a+2*w]);at=out.find(d)
-        while at>=0 and at&1:at=out.find(d,at+1)
-        if at<0:
-            k=next(k for k in range(len(d),-1,-2) if out[len(out)-k:]==d[:k] or not k);at=len(out)-k;out+=d[k:]
-        place[a,w]=at;assert out[at:at+2*w]==d
+    base=len(out)
+    art,runs=share(bytes(b[a:a+2*w]) for _,T in tables for a,w in T);out+=art
+    run=lambda at,n:f'\t\tdc.l {name}_Data+${base+at:X}\n\t\tdc.w {n//2}\n'
+    lists={}
+    def frame(a,w):
+        if not w:return f'\t\tdc.l {name}_Data\n\t\tdc.w 0\n'
+        r=runs[bytes(b[a:a+2*w])]
+        if len(r)==1:return run(*r[0][1:])
+        label=lists.setdefault(tuple(r),f'{name}_Runs{len(lists)}')
+        return f'\t\tdc.l {label}\n\t\tdc.w $8000+{len(r)-1}\n'
     open(f'DCRSDK/{name}.unc','wb').write(out)
     t='; Made by tools/build_amy_md.py'+credit+'\n\n'
     for k,v in sorted(sym.items(),key=lambda x:x[1]):t+=f'{name}_{k} =\t{name}_Data+${new(v):X}\n'
     for k,v in sorted(size.items()):t+=f'{up}_{k}_SIZE =\t{v}\n'
     for L,T in tables:
-        t+=f'\n{name}_{L}:\t\t; where each frame\'s tiles are, and how many words\n'
-        t+=''.join(f'\t\tdc.l {name}_Data+${place.get((a,w),0):X}\n\t\tdc.w {w}\n' for a,w in T)
+        t+=f'\n{name}_{L}:\t\t; where each frame\'s tiles are, and how many words; or its list, and $8000 + how many more\n'
+        t+=''.join(frame(a,w) for a,w in T)
+    for r,label in lists.items():t+=f'\n{label}:\n'+''.join(run(at,n) for _,at,n in r)
     pal=re.findall(r'0x[0-9A-Fa-f]+',re.search(r's3k_%s_palette\[16\]=\{(.*?)\}'%lo,s)[1])
     t+=f'\n{name}_Colours:\n\t\tdc.w '+', '.join('$'+pal[i][2:] for i in colours)+'\n'
     open(f'DCRSDK/{name} Data.asm','w').write(t)

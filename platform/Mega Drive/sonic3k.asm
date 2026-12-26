@@ -426,7 +426,13 @@ Test_Checksum_Done:
 ; ---------------------------------------------------------------------------
 
 SonicAndKnucklesStartup:
+	if DCRSDK_Edition
+		cmpi.l	#Ref_Checksum_String,(Checksum_string).w
+		sne	-(sp)				; the console was switched on, not reset
+		bsr.w	Test_Checksum
+	else
 		bsr.s	Test_Checksum
+	endif
 		move.w	d1,(SK_alone_flag).w
 		bsr.w	DetectPAL
 		bsr.w	Init_VDP
@@ -435,6 +441,11 @@ SonicAndKnucklesStartup:
 		jsr	(SRAM_Load).l
 	if DCRSDK_Edition
 		jsr	(DCRSDK_LoadOptions).l
+		tst.b	(sp)+
+		beq.s	.nosplash
+		jsr	(DCRSDK_SplashScreen).l
+
+.nosplash:
 		jsr	(DCRSDK_EditionSelect).l
 	endif
 		move.b	#GameMode_SegaScreen,(Game_mode).w
@@ -939,7 +950,11 @@ VInt_1A:
 VInt_1C:
 		bsr.w	Rotate_SSPal
 		bsr.w	Do_ControllerPal
+	if DCRSDK_Edition
+		jsr	(Update_SSMap).l
+	else
 		bsr.w	Update_SSMap
+	endif
 		tst.w	(Demo_timer).w
 		beq.w	+
 		subq.w	#1,(Demo_timer).w
@@ -1463,6 +1478,9 @@ SndDrvInit:
 		move.b	#1,(Z80_RAM+zPalFlag).l
 
 +
+	if DCRSDK_Edition
+		jsr	(DCRSDK_AddCDSounds).l
+	endif
 		move.w	#0,(Z80_reset).l	; reset Z80
 		nop
 		nop
@@ -5112,10 +5130,16 @@ loc_3B7C:
 
 
 Pal_FillBlack:
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_CREDITS,(DCRSDK_select_start).w
+		beq.s	.black
+	endif
 		cmpi.w	#$D01,(Current_zone_and_act).w
 		beq.w	Pal_FillWhite
 		cmpi.w	#$1701,(Current_zone_and_act).w
 		beq.w	Pal_FillWhite				; If one of either Sky Sanctuary Knuckles level or the Super Emerald special stage arena, branch
+
+.black:
 		moveq	#0,d0
 		lea	(Normal_palette).w,a0
 		move.b	(Palette_fade_info).w,d0
@@ -5172,6 +5196,9 @@ loc_3BEE:
 		bsr.s	Pal_ToBlack
 		bsr.w	Process_Nem_Queue_Init
 		dbf	d4,loc_3BEE
+	if DCRSDK_Edition
+		jsr	(DCRSDK_LabelOff).l
+	endif
 		rts
 ; End of function Pal_FadeToBlack
 
@@ -5198,6 +5225,18 @@ loc_3C14:
 loc_3C2A:
 		bsr.s	Pal_DecColor
 		dbf	d0,loc_3C2A
+	if DCRSDK_Edition
+		cmpi.l	#DCRSDK_LabelHInt,(H_int_addr).w
+		bne.s	.nolabel
+		lea	(ExitLabel+label_colours).w,a0	; the title's colours that are not in the palette
+		moveq	#LABEL_GREYS-1,d0
+
+.label:
+		bsr.s	Pal_DecColor
+		dbf	d0,.label
+
+.nolabel:
+	endif
 		rts
 ; End of function Pal_ToBlack
 
@@ -5362,6 +5401,9 @@ loc_3D3A:
 		bsr.s	Pal_ToWhite
 		bsr.w	Process_Nem_Queue_Init
 		dbf	d4,loc_3D3A
+	if DCRSDK_Edition
+		jsr	(DCRSDK_LabelOff).l
+	endif
 		rts
 ; End of function Pal_FadeToWhite
 
@@ -5388,6 +5430,18 @@ loc_3D60:
 loc_3D76:
 		bsr.s	Pal_AddColor2
 		dbf	d0,loc_3D76
+	if DCRSDK_Edition
+		cmpi.l	#DCRSDK_LabelHInt,(H_int_addr).w
+		bne.s	.nolabel
+		lea	(ExitLabel+label_colours).w,a0
+		moveq	#LABEL_GREYS-1,d0
+
+.label:
+		bsr.s	Pal_AddColor2
+		dbf	d0,.label
+
+.nolabel:
+	endif
 		rts
 ; End of function Pal_ToWhite
 
@@ -5509,6 +5563,9 @@ LoadPalette2_Immediate:
 
 Sega_Screen:
 		move.b	#GameMode_TitleScreen,(Game_mode).w	; set to title screen
+	if DCRSDK_Edition
+		jmp	(DCRSDK_AllEmeralds).l
+	endif
 		rts
 ; ---------------------------------------------------------------------------
 
@@ -5651,6 +5708,11 @@ loc_3FF0:
 		move.w	#1,(Title_anim_frame).w		; Set initial variables for Sonic animation page flipping
 		moveq	#1,d0
 		bsr.w	TitleSonic_LoadFrame
+	if DCRSDK_Edition
+		jsr	(DCRSDK_LabelS3K).l
+		jsr	(Process_Sprites).l
+		jsr	(Render_Sprites).l
+	endif
 		move.w	#15*60,(Demo_timer).w		; Set to wait 15 seconds (900 frames in NTSC)
 		btst	#6,(Graphics_flags).w
 		beq.s	loc_4040
@@ -5674,6 +5736,9 @@ Wait_TitleS3K:
 		move.b	(Ctrl_1_pressed).w,d0
 		andi.b	#button_start_mask,d0
 		bne.w	loc_4090			; If start was pressed, skip straight to title
+	if DCRSDK_Edition
+		jsr	(DCRSDK_TitleBack).l
+	endif
 		cmpi.w	#$C,(Title_anim_frame).w
 		blo.s	Wait_TitleS3K		; If last frame was reached, don't repeat
 
@@ -5765,6 +5830,9 @@ loc_4140:
 
 .nocredit:
 	endif
+	if DCRSDK_Edition
+		jsr	(DCRSDK_LabelS3KTitle).l
+	endif
 		move.b	#0,(Title_anim_delay).w
 
 loc_41D4:
@@ -5773,6 +5841,9 @@ loc_41D4:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
 		bsr.w	Process_Nem_Queue_Init
+	if DCRSDK_Edition
+		jsr	(DCRSDK_TitleBack).l
+	endif
 		tst.l	(Reserved_object_3).w
 		beq.s	loc_41D4			; Don't do anything at all until banner has finished moving
 		tst.w	(Demo_timer).w
@@ -6701,6 +6772,9 @@ loc_523A:
 loc_524C:
 		move.l	(a0)+,(a1)+
 		dbf	d0,loc_524C				; Load the Sonic palette and Sega palette
+	if DCRSDK_Edition
+		jsr	(DCRSDK_LabelSK).l
+	endif
 		lea	(ArtKosM_SonicKnuxStand).l,a1
 		move.w	#tiles_to_bytes(ArtTile_SKTitle_SonicKnuxStand),d2
 		jsr	(Queue_Kos_Module).l	; Cue the art Sonic and Knuckles standing
@@ -6729,6 +6803,9 @@ loc_52A6:
 loc_52C4:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
+	if DCRSDK_Edition
+		jsr	(DCRSDK_TitleBack).l
+	endif
 		bsr.w	SKTitle_DeformBG
 		jsr	(Process_Kos_Module_Queue).l
 		move.b	(Ctrl_1_pressed).w,d0
@@ -6787,6 +6864,9 @@ loc_537C:
 loc_539A:
 		jsr	(Process_Sprites).l
 		jsr	(Render_Sprites).l
+	if DCRSDK_Edition
+		jsr	(DCRSDK_TitleBack).l
+	endif
 		bsr.w	SKTitle_DeformBG
 		jsr	(Process_Kos_Module_Queue).l
 		bsr.w	S3_Level_Select_Code	; This routine is dummied out
@@ -7763,6 +7843,11 @@ LevelMusic_Playlist:
 
 Level:
 	if DCRSDK_Edition
+		cmpi.b	#KEEP_MUSIC_DEATH_EGG,(DCRSDK_keep_music).w
+		bne.s	.nodeathegg
+		jsr	(DCRSDK_DeathEggFalls).l
+
+.nodeathegg:
 		jsr	(DCRSDK_LevelStart).l
 		jsr	(DCRSDK_CheatsLevelStart).l
 		bset	#7,(Game_mode).w
@@ -7774,12 +7859,21 @@ Level:
 		bmi.s	loc_5FC4			; If so, branch (Sonic 1 leftover)
 		moveq	#signextendB(cmd_FadeOut),d0		; If a demo
 		bsr.w	Play_SFX
+	if DCRSDK_Edition
+		jsr	(DCRSDK_EndingChosen).l
+		bne.s	loc_5FC4
+		jsr	(DCRSDK_CreditsLoad).l		; from the level select: it fades there
+	endif
 
 loc_5FC4:
 		clr.w	(Ending_running_flag).w
 		clr.w	(Kos_decomp_queue_count).w
 		clearRAM	Kos_decomp_stored_registers,(Kos_decomp_module_end-Kos_decomp_stored_registers)	; Clear the KosM bytes
 		bsr.w	Clear_Nem_Queue				; Clear PLCs
+	if DCRSDK_Edition
+		jsr	(DCRSDK_EndingChosen).l
+		beq.s	loc_6000
+	endif
 		cmpi.w	#$D01,(Current_zone_and_act).w
 		beq.s	loc_5FFC
 		tst.b	(Respawn_table_keep).w
@@ -7817,6 +7911,16 @@ loc_6034:
 		move.w	(Saved2_apparent_zone_and_act).w,(Apparent_zone_and_act).w
 
 loc_6040:
+	if DCRSDK_Edition
+		jsr	(DCRSDK_EndingChosen).l
+		bne.s	.notending
+		jsr	(DCRSDK_CreditsPlace).l
+		bsr.w	LevelLoad_ActiveCharacter
+		bra.w	loc_60DE
+; ---------------------------------------------------------------------------
+
+.notending:
+	endif
 		move.w	(Current_zone_and_act).w,d0
 
 		; Useless code. Player_mode has not been set yet, and level $D00 has the same PLCs as level 0
@@ -7849,6 +7953,9 @@ loc_6068:
 		bsr.w	Load_PLC
 
 loc_6088:
+	if DCRSDK_Edition
+		jsr	(DCRSDK_LevelSelectArt).l
+	endif
 		bsr.w	LevelLoad_ActiveCharacter
 		tst.b	(Last_star_post_hit).w
 		bne.w	loc_60B4
@@ -7991,6 +8098,15 @@ loc_6248:
 	endif
 		move.w	d0,(Current_music).w
 	if DCRSDK_Edition
+		cmpi.b	#SELECT_CREDITS,(DCRSDK_select_start).w
+		beq.s	.silent
+		cmpi.b	#SELECT_KNUX_ENDING,(DCRSDK_select_start).w
+		blo.s	.notcredits
+
+.silent:
+		moveq	#signextendB(cmd_Stop),d0	; the credits' song is the first heard
+
+.notcredits:
 		cmpi.b	#1,(DCRSDK_keep_music).w
 		sf	(DCRSDK_keep_music).w		; keeps the flags
 		beq.s	.playing
@@ -8040,6 +8156,8 @@ loc_62B6:
 		bra.s	loc_62CC			; no title card until his opening ends
 
 .card:
+		jsr	(DCRSDK_EndingChosen).l
+		beq.s	loc_62FE			; nothing left to load
 	endif
 		cmpi.w	#$1701,(Current_zone_and_act).w
 		beq.s	loc_62FE
@@ -8071,8 +8189,24 @@ loc_6310:
 		bsr.w	LoadPalette
 		jsr	(Get_LevelSizeStart).l
 		jsr	(DeformBgLayer).l
+	if DCRSDK_Edition
+		jsr	(DCRSDK_EndingChosen).l
+		beq.s	.loaded
+	endif
 		bsr.w	LoadLevelLoadBlock
+	if DCRSDK_Edition
+
+.loaded:
+	endif
 		jsr	(LoadLevelLoadBlock2).l
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_ENDING,(DCRSDK_select_start).w
+		bne.s	.notending2
+		clr.b	(DCRSDK_select_start).w		; from here on it is as after The Doomsday
+		jsr	(DCRSDK_EndingPicked).l
+
+.notending2:
+	endif
 		move	#$2700,sr
 		jsr	(j_LevelSetup).l
 		move	#$2300,sr
@@ -8157,6 +8291,20 @@ loc_6404:
 		move.b	#1,(Update_HUD_ring_count).w
 		move.b	#1,(Update_HUD_timer).w
 		move.b	#1,(Level_started_flag).w
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_KNUX_CREDITS,(DCRSDK_select_start).w
+		bne.s	.noscene
+		move.b	#$83,(Player_1+object_control).w	; he has gone by
+
+.noscene:
+		cmpi.b	#SELECT_KNUX_ENDING,(DCRSDK_select_start).w
+		blo.s	.hud
+		move.b	#$C,(Object_load_routine).w	; no objects: Eggman and the teleporter would be there again
+		bra.s	loc_6460
+; ---------------------------------------------------------------------------
+
+.hud:
+	endif
 		cmpi.w	#$D01,(Current_zone_and_act).w
 		beq.s	loc_6460
 		cmpi.w	#$1701,(Current_zone_and_act).w
@@ -8195,6 +8343,10 @@ loc_6468:
 		beq.s	loc_64DC
 
 loc_64CE:
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_KNUX_ENDING,(DCRSDK_select_start).w
+		bhs.s	loc_64DC
+	endif
 		cmpi.b	#$E,(Current_zone).w
 		bhs.s	loc_64DC
 		jsr	(PLCLoad_AnimalsAndExplosion).l
@@ -8202,8 +8354,29 @@ loc_64CE:
 loc_64DC:
 		move.w	#$2030-1,(Palette_fade_info).w
 		jsr	(Pal_FillBlack).l
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_KNUX_ENDING,(DCRSDK_select_start).w
+		blo.s	.timer
+		bhi.s	.notwhite
+		bsr.w	Pal_FillWhite			; and an object fades it
+		clr.w	(Palette_fade_timer).w
+		st	(Palette_rotation_disable).w
+		bra.s	.faded
+; ---------------------------------------------------------------------------
+
+.notwhite:
+		move.w	#$16,(Palette_fade_timer).w
+		bra.s	.faded				; there is no title card
+; ---------------------------------------------------------------------------
+
+.timer:
+	endif
 		move.w	#$16,(Palette_fade_timer).w
 		move.w	#$16,(Dynamic_object_RAM+(object_size*5)+objoff_2E).w
+	if DCRSDK_Edition
+
+.faded:
+	endif
 		move.w	#(button_up_mask|button_down_mask|button_left_mask|button_right_mask|button_B_mask|button_C_mask|button_A_mask)<<8,(Ctrl_1).w
 		move.w	#(button_up_mask|button_down_mask|button_left_mask|button_right_mask|button_B_mask|button_C_mask|button_A_mask)<<8,(Ctrl_2).w
 		andi.b	#$7F,(Last_star_post_hit).w
@@ -8211,7 +8384,11 @@ loc_64DC:
 
 LevelLoop:
 	if DCRSDK_Edition
+		btst	#INTRO_FLAG_ON,(Intro_flags).w
+		beq.s	.noopening
 		jsr	(DCRSDK_Opening).l
+
+.noopening:
 	endif
 		bsr.w	Pause_Game
 		move.b	#VInt_ID_8,(V_int_routine).w
@@ -8224,16 +8401,33 @@ LevelLoop:
 		jsr	(Load_Sprites).l
 		jsr	(Process_Sprites).l
 	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_EDITION).w
+		beq.s	.frame				; the Original Edition has nothing for these, and no time to spare
 		jsr	(DCRSDK_CheatsFrame).l
 		jsr	(DCRSDK_FixFrame).l
+		jsr	(DCRSDK_DashSoundFrame).l
 		jsr	(DCRSDK_CreditsFade).l
 		jsr	(DCRSDK_LevelFrame).l
 		jsr	(DCRSDK_CodesFrame).l
+
+.frame:
 	endif
 		tst.w	(Restart_level_flag).w
 		bne.w	Level
 		jsr	(DeformBgLayer).l
+	if DCRSDK_Edition
+
+.drawing:
 		jsr	(ScreenEvents).l
+		tst.b	(DCRSDK_select_start).w
+		beq.s	.drawn
+		jsr	(DCRSDK_CreditsNow).l
+		bne.s	.drawing
+
+.drawn:
+	else
+		jsr	(ScreenEvents).l
+	endif
 		bsr.w	Handle_Onscreen_Water_Height
 		jsr	(Load_Rings).l
 		cmpi.b	#9,(Current_zone).w
@@ -8274,6 +8468,14 @@ DemoMode:
 loc_65D0:
 		cmpi.b	#GameMode_Demo,(Game_mode).w
 		bne.s	loc_65E0
+	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_FIX_DEMO_END_SOUND).w
+		beq.s	.sounds
+		moveq	#signextendB(cmd_StopSFX),d0	; or a sound playing as it ends hangs on
+		jsr	(Play_SFX).l
+
+.sounds:
+	endif
 		move.b	#GameMode_SegaScreen,(Game_mode).w
 		rts
 ; ---------------------------------------------------------------------------
@@ -9915,6 +10117,18 @@ LoadSolids:
 		lsr.w	#5,d0
 		lea	(SolidIndexes).l,a1
 		adda.l	d0,a1
+	if DCRSDK_Edition
+		moveq	#0,d0				; see DCRSDK/tools/build_solids_md.py
+		move.w	2(a1),d0
+		addi.l	#Solid_Data,d0
+		move.l	d0,(Secondary_collision_addr).w
+		moveq	#0,d0
+		move.w	(a1),d0
+		addi.l	#Solid_Data,d0
+		move.l	d0,(Primary_collision_addr).w
+		move.l	d0,(Collision_addr).w
+		rts
+	else
 		move.l	(a1),d0
 		move.l	d0,(Primary_collision_addr).w
 	if Sonic3_Complete=0
@@ -9934,6 +10148,7 @@ LoadSolids_SK_Interleaved_Format:
 		move.l	d0,(Secondary_collision_addr).w
 		move.l	(Primary_collision_addr).w,(Collision_addr).w
 		rts
+	endif
 ; End of function LoadSolids
 
 
@@ -9986,6 +10201,37 @@ loc_774A:
 		move.w	(a1)+,d3
 		moveq	#bytesToLcnt(Osc_Data2_end-Osc_Data2),d1
 
+	if DCRSDK_Edition
+		addq.w	#2,a1				; at the speed: the value is before it
+
+.next:
+		move.w	(a1),d0
+		btst	d1,d3
+		bne.s	.down
+		add.w	(a2)+,d0
+		move.w	d0,(a1)
+		add.w	d0,-(a1)
+		move.w	(a2)+,d4
+		cmp.b	(a1),d4
+		bhi.s	.done
+		bset	d1,d3
+		bra.s	.done
+; ---------------------------------------------------------------------------
+
+.down:
+		sub.w	(a2)+,d0
+		move.w	d0,(a1)
+		add.w	d0,-(a1)
+		move.w	(a2)+,d4
+		cmp.b	(a1),d4
+		bls.s	.done
+		bclr	d1,d3
+
+.done:
+		addq.w	#6,a1
+		dbf	d1,.next
+	else
+
 loc_7758:
 		move.w	(a2)+,d2
 		move.w	(a2)+,d4
@@ -10013,6 +10259,7 @@ loc_7774:
 loc_7786:
 		addq.w	#4,a1
 		dbf	d1,loc_7758
+	endif
 		move.w	d3,(Oscillating_table).w
 
 OscillateNumDo_Return:
@@ -10265,6 +10512,9 @@ Pal_WaterKnux:
 ; ---------------------------------------------------------------------------
 
 LevelSelect_S2Options:
+	if DCRSDK_Edition
+		jsr	(DCRSDK_LevelSelectOpen).l
+	endif
 		clr.w	(Current_zone_and_act).w
 		bsr.w	Pal_FadeToBlack
 		move	#$2700,sr
@@ -10404,6 +10654,9 @@ loc_7BE4:
 		move.l	(a1),(a2)+
 		clr.l	(a1)+
 		dbf	d1,loc_7BE4
+	if DCRSDK_Edition
+		jsr	(DCRSDK_LevelSelectWords).l
+	endif
 		moveq	#signextendB(mus_DataSelect),d0
 		jsr	(Play_Music).l
 		move.w	#(30*60)-1,(Demo_timer).w
@@ -10439,7 +10692,29 @@ loc_7BE4:
 
 LevelSelect_Main:	; routine running during level select
 		move.b	#VInt_ID_16,(V_int_routine).w
+	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_EDITION).w
+		beq.s	.wait
+		jsr	(DCRSDK_CreditsWait).l
+		bra.s	.waited
+; ---------------------------------------------------------------------------
+
+.wait:
+	endif
 		bsr.w	Wait_VSync
+	if DCRSDK_Edition
+
+.waited:
+		tst.b	(DCRSDK_options+OPT_EDITION).w
+		beq.s	.original
+		move	#$2700,sr
+		jsr	(DCRSDK_LevelSelectFrame).l
+		beq.s	LevelSelect_Drawn
+		rts					; back to the title
+; ---------------------------------------------------------------------------
+
+.original:
+	endif
 		move	#$2700,sr
 		moveq	#palette_line_0,d3
 		bsr.w	LevelSelect_MarkFields
@@ -10448,6 +10723,8 @@ LevelSelect_Main:	; routine running during level select
 		bsr.w	LevelSelect_MarkFields
 		; In S3, there was a branch to some zone icon code here
 		;bsr.w	LevelSelect_DrawIcon
+
+LevelSelect_Drawn:
 		move	#$2300,sr
 		lea	(AniPLC_SONICMILES).l,a2
 		jsr	(AnimateTiles_DoAniPLC).l
@@ -10471,6 +10748,18 @@ loc_7CA0:
 		jsr	(DCRSDK_LevelSelectStart).l
 	endif
 		move.w	(Player_option).w,(Player_mode).w
+	if DCRSDK_Edition
+		jsr	(DCRSDK_LevelSelectZone).l
+		tst.w	d0
+		beq.s	.original
+		bmi.w	LevelSelect_DenySelection
+		cmpi.w	#SELECT_LEAVE,d0
+		beq.w	LevelSelect_Return
+		bra.w	LevelSelect_StartZone
+; ---------------------------------------------------------------------------
+
+.original:
+	endif
 		lea	LS_Level_Order(pc),a1
 		move.w	(Level_select_option).w,d0
 		add.w	d0,d0
@@ -18214,6 +18503,10 @@ loc_DB68:
 		addq.w	#2,d4
 
 loc_DB7A:
+	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_NO_TIME_OVER).w
+		bne.s	loc_DB84			; it does not flash red
+	endif
 		cmpi.b	#9,(Timer_minute).w
 		bne.s	loc_DB84
 		addq.w	#4,d4
@@ -18229,9 +18522,22 @@ loc_DB92:
 		addi.w	#$8F,d0
 		move.w	#$108,d1
 		move.w	#make_art_tile(ArtTile_Ring+$E,0,1),d5
+	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_NO_TIME_OVER).w
+		beq.s	.usualhud
+		jsr	(DCRSDK_HUDFrame).l
+		bra.s	.hud
+; ---------------------------------------------------------------------------
+
+.usualhud:
+	endif
 		lea	Map_HUD(pc),a1
 		adda.w	(a1,d4.w),a1
 		move.w	(a1)+,d4
+	if DCRSDK_Edition
+
+.hud:
+	endif
 		subq.w	#1,d4
 		bmi.s	locret_DBB2
 		jmp	(sub_1AF6C).l
@@ -18318,12 +18624,34 @@ loc_DD56:
 ; ---------------------------------------------------------------------------
 
 loc_DD64:
+	if DCRSDK_Edition
+		beq.w	loc_DDBE
+	else
 		beq.s	loc_DDBE
+	endif
 		tst.w	(Game_paused).w
+	if DCRSDK_Edition
+		bne.w	loc_DDBE
+		lea	(Timer+4).w,a1
+		tst.b	(DCRSDK_options+OPT_NO_TIME_OVER).w
+		beq.s	.timeover
+		cmpi.b	#99,(Timer_minute).w		; the clock stops at 99:59
+		blo.s	.tick
+		cmpi.b	#59,(Timer_second).w
+		bhs.w	loc_DDBE
+		bra.s	.tick
+; ---------------------------------------------------------------------------
+
+.timeover:
+		subq.w	#4,a1
+	else
 		bne.s	loc_DDBE
 		lea	(Timer).w,a1
+	endif
 		cmpi.l	#(9<<16)|(59<<8)|59,(a1)+
 		beq.w	UpdateHUD_TimeOver
+
+.tick:
 		addq.b	#1,-(a1)
 	if DCRSDK_Edition
 		jsr	(DCRSDK_TimerSecond).l
@@ -18337,15 +18665,41 @@ loc_DD64:
 		blo.s	loc_DD9E
 		move.b	#0,(a1)
 		addq.b	#1,-(a1)
+	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_NO_TIME_OVER).w
+		bne.s	loc_DD9E
+	endif
 		cmpi.b	#9,(a1)
 		blo.s	loc_DD9E
 		move.b	#9,(a1)
 
 loc_DD9E:
+	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_NO_TIME_OVER).w
+		beq.s	.onedigit
+		moveq	#0,d1				; the tens of minutes in SCORE's E
+		move.b	(Timer_minute).w,d1
+		divu.w	#10,d1
+		move.l	d1,-(sp)
+		andi.l	#$FFFF,d1
+		move.l	#vdpComm(tiles_to_bytes(ArtTile_Ring+$26),VRAM,WRITE),d0
+		bsr.w	DrawSingleDigitNumber
+		move.l	(sp)+,d1
+		clr.w	d1
+		swap	d1
+		move.l	#vdpComm(tiles_to_bytes(ArtTile_Ring+$36),VRAM,WRITE),d0
+		bsr.w	DrawSingleDigitNumber
+		bra.s	.seconds
+; ---------------------------------------------------------------------------
+
+.onedigit:
+	endif
 		move.l	#vdpComm(tiles_to_bytes(ArtTile_Ring+$36),VRAM,WRITE),d0
 		moveq	#0,d1
 		move.b	(Timer_minute).w,d1
 		bsr.w	DrawSingleDigitNumber
+
+.seconds:
 		move.l	#vdpComm(tiles_to_bytes(ArtTile_Ring+$3A),VRAM,WRITE),d0
 		moveq	#0,d1
 		move.b	(Timer_second).w,d1
@@ -22958,6 +23312,9 @@ Sonic_OutWater:
 		move.w	#$600,Max_speed-Max_speed(a4)
 		move.w	#$C,Acceleration-Max_speed(a4)
 		move.w	#$80,Deceleration-Max_speed(a4)
+	if DCRSDK_Edition
+		jsr	(DCRSDK_ShoesOutOfWater).l
+	endif
 		tst.b	(Super_Sonic_Knux_flag).w
 		beq.s	loc_10EE0	; if Super/Hyper, set different values
 		move.w	#$A00,Max_speed-Max_speed(a4)
@@ -23002,7 +23359,11 @@ Sonic_MdNormal:
 		bsr.w	SonicKnux_Roll
 		bsr.w	Player_LevelBound
 	if DCRSDK_Edition
-		jsr	(DCRSDK_MoveOnGround).l
+		codeon	CODE_RUN_ON_THE_SPOT
+		bne.s	.onthespot
+		jsr	(MoveSprite_TestGravity2).l
+
+.onthespot:
 	else
 		jsr	(MoveSprite_TestGravity2).l
 	endif
@@ -23073,6 +23434,16 @@ loc_10FD6:
 ; Called if Sonic is in a ball, but not airborne (thus, probably rolling)
 
 Sonic_MdRoll:
+	if DCRSDK_Edition
+		tst.b	spin_dash_flag(a0)
+		beq.s	.notcharging
+		jsr	(DCRSDK_CDSpinCharging).l	; Sonic CD's, as a ball on the spot
+		beq.s	.notcharging
+		bsr.w	SonicKnux_Spindash
+		rts
+
+.notcharging:
+	endif
 		tst.b	spin_dash_flag(a0)
 		bne.s	loc_10FEA
 		bsr.w	Sonic_Jump
@@ -23082,7 +23453,11 @@ loc_10FEA:
 		bsr.w	Sonic_RollSpeed
 		bsr.w	Player_LevelBound
 	if DCRSDK_Edition
-		jsr	(DCRSDK_MoveOnGround).l
+		codeon	CODE_RUN_ON_THE_SPOT
+		bne.s	.onthespot
+		jsr	(MoveSprite_TestGravity2).l
+
+.onthespot:
 	else
 		jsr	(MoveSprite_TestGravity2).l
 	endif
@@ -24101,9 +24476,13 @@ Sonic_RollJump:
 
 Sonic_JumpHeight:
 	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_EDITION).w
+		beq.s	.nomoves
 		jsr	(DCRSDK_MetalChase).l
 		bne.w	locret_118E8
 		jsr	(DCRSDK_SonicInAir).l
+
+.nomoves:
 	endif
 		tst.b	jumping(a0)	; is Sonic jumping?
 		beq.s	Sonic_UpVelCap	; if not, branch
@@ -24484,8 +24863,26 @@ SonicKnux_SuperHyper:
 
 SonicKnux_Spindash:
 	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_EDITION).w
+		beq.s	.own
 		jsr	(DCRSDK_PeelOut).l
 		bne.w	loc_11D5E			; held in place, as when charging a spin dash
+	endif
+	if DCRSDK_Edition
+		move.w	(Ctrl_1_logical).w,d1
+		jsr	(DCRSDK_SpinDash).l
+		beq.s	.own
+		subq.b	#SPINDASH_STARTED,d0
+		bhi.w	loc_11D5E			; charging Sonic CD's
+		beq.s	.started
+		rts					; OFF, or Sonic CD's is not starting
+
+.started:
+		addq.l	#4,sp
+		bra.w	loc_11D6C
+; ---------------------------------------------------------------------------
+
+.own:
 	endif
 		tst.b	spin_dash_flag(a0)
 		bne.s	loc_11C5E
@@ -24495,8 +24892,12 @@ SonicKnux_Spindash:
 		andi.b	#button_A_mask|button_B_mask|button_C_mask,d0
 		beq.w	locret_11C5C
 		move.b	#9,anim(a0)
+	if DCRSDK_Edition
+		jsr	(DCRSDK_PlayCharge).l
+	else
 		move.w	#signextendB(sfx_Spindash),d0
 		jsr	(Play_SFX).l
+	endif
 		addq.l	#4,sp
 		move.b	#1,spin_dash_flag(a0)
 		move.w	#0,spin_dash_counter(a0)
@@ -24574,8 +24975,12 @@ loc_11CCE:
 loc_11CDC:
 		bset	#Status_Roll,status(a0)
 		move.b	#0,anim(a6)
+	if DCRSDK_Edition
+		jsr	(DCRSDK_PlayLaunch).l
+	else
 		moveq	#signextendB(sfx_Dash),d0
 		jsr	(Play_SFX).l
+	endif
 		bra.s	loc_11D5E
 ; ---------------------------------------------------------------------------
 word_11CF2:
@@ -24614,8 +25019,12 @@ loc_11D2E:
 		andi.b	#button_A_mask|button_B_mask|button_C_mask,d0
 		beq.w	loc_11D5E
 		move.w	#9<<8,anim(a0)	; and prev_anim
+	if DCRSDK_Edition
+		jsr	(DCRSDK_PlayCharge).l
+	else
 		move.w	#signextendB(sfx_Spindash),d0
 		jsr	(Play_SFX).l
+	endif
 		addi.w	#$200,spin_dash_counter(a0)
 		cmpi.w	#$800,spin_dash_counter(a0)
 		blo.s	loc_11D5E
@@ -25607,6 +26016,15 @@ loc_125F8:
 
 
 Animate_Sonic:
+	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_EDITION).w
+		beq.s	Animate_Sonic_Original
+		bsr.s	Animate_Sonic_Original
+		jmp	(DCRSDK_Idle).l
+; ---------------------------------------------------------------------------
+
+Animate_Sonic_Original:
+	endif
 		lea	(AniSonic).l,a1
 		tst.b	(Super_Sonic_Knux_flag).w
 		beq.s	loc_12612
@@ -25621,6 +26039,11 @@ loc_12612:
 		move.b	#0,anim_frame(a0)
 		move.b	#0,anim_frame_timer(a0)
 		bclr	#Status_Push,status(a0)
+	if DCRSDK_Edition
+		cmpa.w	#Player_1,a0
+		bne.s	loc_12634
+		clr.l	(DCRSDK_idle_clock).w		; and DCRSDK_idle_lead
+	endif
 
 loc_12634:
 		add.w	d0,d0
@@ -26060,7 +26483,20 @@ loc_12A2A:
 		or.b	d1,render_flags(a0)
 		subq.b	#1,anim_frame_timer(a0)
 		bpl.w	locret_12672
+	if DCRSDK_Edition
+		tst.b	spin_dash_flag(a0)
+		beq.s	.notdashing
+		jsr	(DCRSDK_RollSpeed).l
+		bra.s	.rollspeed
+; ---------------------------------------------------------------------------
+
+.notdashing:
 		move.w	ground_vel(a0),d2
+
+.rollspeed:
+	else
+		move.w	ground_vel(a0),d2
+	endif
 		bpl.s	loc_12A4C
 		neg.w	d2
 
@@ -26117,6 +26553,8 @@ Sonic_Load_PLC:
 		moveq	#0,d0
 		move.b	mapping_frame(a0),d0
 	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_EDITION).w
+		beq.s	Sonic_Load_PLC2
 		movea.l	a0,a2
 		moveq	#1,d1
 
@@ -26133,6 +26571,15 @@ Sonic_Load_PLC2:
 		tst.b	(Super_Sonic_Knux_flag).w
 		beq.s	loc_12CD6
 		lea	(PLC_SuperSonic).l,a2
+
+	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_SUPER_SPRITES).w
+		beq.s	loc_12CD6
+		cmpi.b	#$BC,d0				; his third standing picture: the game's list for it is $BA's
+		bne.s	loc_12CD6
+		lea	(DPLC_SuperSonicBC).l,a2
+		moveq	#0,d0
+	endif
 
 loc_12CD6:
 		add.w	d0,d0
@@ -26176,7 +26623,7 @@ Perform_Player_DPLC:
 		bne.s	.notsonic
 		movea.l	a1,a2
 		moveq	#0,d1
-		bra.s	Sonic_Load_PLC3
+		bra.w	Sonic_Load_PLC3
 
 .notsonic:
 	else
@@ -28411,6 +28858,9 @@ loc_146BA:
 		move.w	#$600,Max_speed-Max_speed(a4)
 		move.w	#$C,Acceleration-Max_speed(a4)
 		move.w	#$80,Deceleration-Max_speed(a4)
+	if DCRSDK_Edition
+		jsr	(DCRSDK_ShoesOutOfWater).l
+	endif
 		tst.b	(Super_Tails_flag).w
 		beq.s	loc_146F4
 		move.w	#$800,Max_speed-Max_speed(a4)
@@ -28464,7 +28914,11 @@ loc_14760:
 		bsr.w	Tails_Roll
 		bsr.w	Tails_Check_Screen_Boundaries
 	if DCRSDK_Edition
-		jsr	(DCRSDK_MoveOnGround).l
+		codeon	CODE_RUN_ON_THE_SPOT
+		bne.s	.onthespot
+		jsr	(MoveSprite_TestGravity2).l
+
+.onthespot:
 	else
 		jsr	(MoveSprite_TestGravity2).l
 	endif
@@ -28576,6 +29030,10 @@ loc_14860:
 		beq.s	loc_1488C
 		btst	#Status_Underwater,status(a0)
 		beq.s	loc_14886
+	if DCRSDK_Edition
+		tst.b	(DCRSDK_assist_state).w
+		bne.s	loc_14886			; TAILS ASSIST: up through the water with Sonic
+	endif
 		tst.b	(Flying_carrying_Sonic_flag).w
 		bne.s	loc_1488C
 
@@ -28679,6 +29137,16 @@ Tails_Spin_Path:
 		clr.w	(Flying_carrying_Sonic_flag).w
 
 loc_1494C:
+	if DCRSDK_Edition
+		tst.b	spin_dash_flag(a0)
+		beq.s	.notcharging
+		jsr	(DCRSDK_CDSpinCharging).l	; Sonic CD's, as a ball on the spot
+		beq.s	.notcharging
+		bsr.w	Tails_Spindash
+		rts
+
+.notcharging:
+	endif
 		tst.b	spin_dash_flag(a0)
 		bne.s	loc_14956
 		bsr.w	Tails_Jump
@@ -28688,7 +29156,11 @@ loc_14956:
 		bsr.w	Tails_RollSpeed
 		bsr.w	Tails_Check_Screen_Boundaries
 	if DCRSDK_Edition
-		jsr	(DCRSDK_MoveOnGround).l
+		codeon	CODE_RUN_ON_THE_SPOT
+		bne.s	.onthespot
+		jsr	(MoveSprite_TestGravity2).l
+
+.onthespot:
 	else
 		jsr	(MoveSprite_TestGravity2).l
 	endif
@@ -29669,6 +30141,24 @@ Tails_Transform:
 
 
 Tails_Spindash:
+	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_EDITION).w
+		beq.s	.own
+		move.w	(Ctrl_2_logical).w,d1
+		jsr	(DCRSDK_SpinDash).l
+		beq.s	.own
+		subq.b	#SPINDASH_STARTED,d0
+		bhi.w	loc_1537A			; charging Sonic CD's
+		beq.s	.started
+		rts					; OFF, or Sonic CD's is not starting
+
+.started:
+		addq.l	#4,sp
+		bra.w	loc_15388
+; ---------------------------------------------------------------------------
+
+.own:
+	endif
 		tst.b	spin_dash_flag(a0)
 		bne.s	loc_1527C
 		cmpi.b	#8,anim(a0)
@@ -29677,8 +30167,12 @@ Tails_Spindash:
 		andi.b	#button_A_mask|button_B_mask|button_C_mask,d0
 		beq.w	locret_1527A
 		move.b	#9,anim(a0)
+	if DCRSDK_Edition
+		jsr	(DCRSDK_PlayCharge).l
+	else
 		move.w	#signextendB(sfx_Spindash),d0
 		jsr	(Play_SFX).l
+	endif
 		addq.l	#4,sp
 		move.b	#1,spin_dash_flag(a0)
 		move.w	#0,spin_dash_counter(a0)
@@ -29756,8 +30250,12 @@ loc_152EA:
 loc_152F8:
 		bset	#Status_Roll,status(a0)
 		move.b	#0,anim(a6)
+	if DCRSDK_Edition
+		jsr	(DCRSDK_PlayLaunch).l
+	else
 		moveq	#signextendB(sfx_Dash),d0
 		jsr	(Play_SFX).l
+	endif
 		bra.s	loc_1537A
 ; ---------------------------------------------------------------------------
 word_1530E:
@@ -29796,8 +30294,12 @@ loc_1534A:
 		andi.b	#button_A_mask|button_B_mask|button_C_mask,d0
 		beq.w	loc_1537A
 		move.w	#9<<8,anim(a0)	; and prev_anim
+	if DCRSDK_Edition
+		jsr	(DCRSDK_PlayCharge).l
+	else
 		move.w	#signextendB(sfx_Spindash),d0
 		jsr	(Play_SFX).l
+	endif
 		addi.w	#$200,spin_dash_counter(a0)
 		cmpi.w	#$800,spin_dash_counter(a0)
 		blo.s	loc_1537A
@@ -30495,7 +30997,20 @@ loc_159C8:
 		or.b	d1,render_flags(a0)
 		subq.b	#1,anim_frame_timer(a0)
 		bpl.w	locret_158C8
+	if DCRSDK_Edition
+		tst.b	spin_dash_flag(a0)
+		beq.s	.notdashing
+		jsr	(DCRSDK_RollSpeed).l
+		bra.s	.rollspeed
+; ---------------------------------------------------------------------------
+
+.notdashing:
 		move.w	ground_vel(a0),d2
+
+.rollspeed:
+	else
+		move.w	ground_vel(a0),d2
+	endif
 		bpl.s	loc_159EE
 		neg.w	d2
 
@@ -30539,7 +31054,11 @@ loc_15A2C:
 loc_15A3C:
 		subq.b	#1,anim_frame_timer(a0)
 		bpl.w	locret_158C8
+	if DCRSDK_Edition
+		jsr	(DCRSDK_TrailSpeed).l
+	else
 		move.w	x_vel(a2),d1
+	endif
 		move.w	y_vel(a2),d2
 		jsr	(GetArcTan).l
 		cmpi.b	#$15,(Current_zone).w
@@ -31584,6 +32103,9 @@ loc_1676E:
 		move.w	#$600,Max_speed-Max_speed(a4)
 		move.w	#$C,Acceleration-Max_speed(a4)
 		move.w	#$80,Deceleration-Max_speed(a4)
+	if DCRSDK_Edition
+		jsr	(DCRSDK_ShoesOutOfWater).l
+	endif
 		tst.b	(Super_Sonic_Knux_flag).w
 		beq.s	loc_167A8
 		move.w	#$800,Max_speed-Max_speed(a4)
@@ -31625,7 +32147,11 @@ Knux_Stand_Path:
 		bsr.w	SonicKnux_Roll
 		bsr.w	Player_LevelBound
 	if DCRSDK_Edition
-		jsr	(DCRSDK_MoveOnGround).l
+		codeon	CODE_RUN_ON_THE_SPOT
+		bne.s	.onthespot
+		jsr	(MoveSprite_TestGravity2).l
+
+.onthespot:
 	else
 		jsr	(MoveSprite_TestGravity2).l
 	endif
@@ -32720,6 +33246,16 @@ Knuckles_Move_Glide:
 ; ---------------------------------------------------------------------------
 
 Knux_Spin_Path:
+	if DCRSDK_Edition
+		tst.b	spin_dash_flag(a0)
+		beq.s	.notcharging
+		jsr	(DCRSDK_CDSpinCharging).l	; Sonic CD's, as a ball on the spot
+		beq.s	.notcharging
+		bsr.w	SonicKnux_Spindash
+		rts
+
+.notcharging:
+	endif
 		tst.b	spin_dash_flag(a0)
 		bne.s	loc_170CC
 		bsr.w	Knux_Jump
@@ -33007,7 +33543,11 @@ loc_173B0:
 		move.b	angle(a0),d0
 		add.b	d1,d0
 		move.w	d0,-(sp)
+	if DCRSDK_Edition
+		jsr	(sub_F61C).l			; too far for bsr
+	else
 		bsr.w	sub_F61C
+	endif
 		move.w	(sp)+,d0
 		tst.w	d1
 		bpl.s	locret_17426
@@ -34216,7 +34756,20 @@ loc_17E84:
 		or.b	d1,render_flags(a0)
 		subq.b	#1,anim_frame_timer(a0)
 		bpl.w	locret_17D96
+	if DCRSDK_Edition
+		tst.b	spin_dash_flag(a0)
+		beq.s	.notdashing
+		jsr	(DCRSDK_RollSpeed).l
+		bra.s	.rollspeed
+; ---------------------------------------------------------------------------
+
+.notdashing:
 		move.w	ground_vel(a0),d2
+
+.rollspeed:
+	else
+		move.w	ground_vel(a0),d2
+	endif
 		bpl.s	loc_17EA6
 		neg.w	d2
 
@@ -37080,13 +37633,32 @@ loc_1AAFA:
 
 sub_1AAFC:
 		move.l	(a0),d0
+	if DCRSDK_Edition
+		beq.s	Process_Sprites_Empty
+
+Process_Sprites_Run:
+	else
 		beq.s	loc_1AB04
+	endif
 		movea.l	d0,a1
 		jsr	(a1)
 
 loc_1AB04:
 		lea	next_object(a0),a0
 		dbf	d7,sub_1AAFC
+	if DCRSDK_Edition
+		rts
+; ---------------------------------------------------------------------------
+; Goes over empty slots faster, which makes up for the time the options' checks take.
+; It can look at the longword after the last slot, but doesn't run it.
+
+Process_Sprites_Empty:
+		lea	next_object(a0),a0
+		move.l	(a0),d0
+		dbne	d7,Process_Sprites_Empty
+		subq.w	#1,d7
+		bpl.s	Process_Sprites_Run
+	endif
 
 locret_1AB0C:
 		rts
@@ -37133,15 +37705,9 @@ MoveSprite:
 		add.l	d0,x_pos(a0)	; add x speed to x position	; note this affects the subpixel position x_sub(a0) = 2+x_pos(a0)
 		move.w	y_vel(a0),d0	; load y speed
 	if DCRSDK_Edition
-		codeon	CODE_LESS_GRAVITY
-		bne.s	.less
-		codeon	CODE_MUCH_LESS_GRAVITY
-		bne.s	.less
+		tst.b	(DCRSDK_code_bits+(CODE_LESS_GRAVITY>>3)).w	; both codes for less of it are in here
+		bne.s	.codes
 		addi.w	#$38,y_vel(a0)	; increase vertical speed (apply gravity)
-		bra.s	.falling
-
-.less:
-		jsr	(DCRSDK_LessGravity).l
 
 .falling:
 	else
@@ -37151,6 +37717,13 @@ MoveSprite:
 		lsl.l	#8,d0		; shift velocity to line up with the middle 16 bits of the 32-bit position
 		add.l	d0,y_pos(a0)	; add old y speed to y position	; note this affects the subpixel position y_sub(a0) = 2+y_pos(a0)
 		rts
+	if DCRSDK_Edition
+; ---------------------------------------------------------------------------
+
+.codes:
+		jsr	(DCRSDK_LessGravity).l
+		bra.s	.falling
+	endif
 ; End of function MoveSprite
 
 ; ---------------------------------------------------------------------------
@@ -38518,6 +39091,11 @@ Load_Sprites_Index:
 ; ---------------------------------------------------------------------------
 		rts
 ; ---------------------------------------------------------------------------
+    if DCRSDK_Edition
+		nop
+		jmp	(DCRSDK_JamObjects).l		; $10: one of Sonic Jam's layouts
+; ---------------------------------------------------------------------------
+    endif
 
 loc_1B6A8:
 		move.l	#Sprite_ListingK,d0
@@ -38555,6 +39133,12 @@ loc_1B6E8:
 		movea.l	a0,a1
 		moveq	#0,d1
 		jsr	(DCRSDK_LevelLayout).l
+		move.l	a1,d0
+		bpl.s	.whole
+		jmp	(DCRSDK_JamStart).l		; it is a list of parts
+; ---------------------------------------------------------------------------
+
+.whole:
 		movea.l	a1,a0
 	endif
 		cmpi.w	#$1701,(Current_zone_and_act).w
@@ -39096,6 +39680,14 @@ locret_1BBBC:
 ; that Load_Sprites will correctly load the objects again.
 
 Seek_Object_Manager:
+    if DCRSDK_Edition
+		cmpi.b	#DCRSDK_JAM_ROUTINE,(Object_load_routine).w
+		bne.s	.whole
+		jmp	(DCRSDK_JamSeek).l
+; ---------------------------------------------------------------------------
+
+.whole:
+    endif
 		move.w	(Camera_X_pos).w,d6
 		addi.w	#$400,d6
 		andi.w	#$FF80,d6
@@ -39179,7 +39771,9 @@ locret_1BC5E:
 
 Get_LevelSizeStart:
 		clr.b	(Deform_lock).w
+	if DCRSDK_Edition=0
 		clr.b	(_unkEE08).w
+	endif
 		clr.b	(Scroll_lock).w
 		clr.b	(Scroll_lock_P2).w
 		clr.b	(Fast_V_scroll_flag).w
@@ -39520,6 +40114,13 @@ loc_1C0D2:
 
 loc_1C0D6:
 		sub.w	(a1),d0
+	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_CAMERA).w
+		beq.s	.usualcamera
+		jsr	(DCRSDK_CDCamera).l
+
+.usualcamera:
+	endif
 		subi.w	#$90,d0
 		blt.s	loc_1C0E8
 		subi.w	#$10,d0
@@ -39826,6 +40427,10 @@ loc_1C2C8:
 		lea	(LevelLoadBlock).l,a2
 		lea	(a2,d0.w),a2
 		move.l	a2,-(sp)
+	if DCRSDK_Edition
+		jsr	(DCRSDK_EndingChosen).l
+		beq.s	loc_1C33A			; unpacked already
+	endif
 		addq.w	#8,a2
 		move.l	(a2)+,d0
 		andi.l	#$FFFFFF,d0
@@ -78717,6 +79322,9 @@ loc_39CCC:
 		move.b	y_radius(a0),d3
 		move.w	x_pos(a0),d4
 		jsr	(SolidObjectTop).l
+	if DCRSDK_Edition
+		jsr	(DCRSDK_RocksKeepOutOfWall).l
+	endif
 		jmp	(Sprite_OnScreen_Test).l
 ; ---------------------------------------------------------------------------
 
@@ -78727,6 +79335,9 @@ loc_39CE8:
 		move.b	y_radius(a0),d3
 		move.w	x_pos(a0),d4
 		jsr	(SolidObjectTop).l
+	if DCRSDK_Edition
+		jsr	(DCRSDK_RocksKeepOutOfWall).l
+	endif
 		subq.b	#1,$30(a0)
 		bne.s	locret_39D3C
 		lea	(Player_1).w,a1
@@ -78748,6 +79359,13 @@ sub_39D1A:
 		bclr	#Status_Push,status(a1)
 		bset	#Status_InAir,status(a1)
 		move.b	#1,prev_anim(a1)
+	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_FIX_LRZ_ROCKS).w
+		beq.s	locret_39D3C
+		btst	#Status_Roll,status(a1)
+		bne.s	locret_39D3C
+		clr.b	anim(a1)			; the pose of walking off a ledge
+	endif
 
 locret_39D3C:
 		rts
@@ -87543,7 +88161,11 @@ loc_411D8:
 		move.b	height_pixels(a0),d2
 		move.w	d2,d3
 		addq.w	#1,d3
+	if DCRSDK_Edition
+		jsr	(DCRSDK_PillarSolid).l
+	else
 		jsr	(SolidObjectFull).l
+	endif
 		swap	d6
 		and.b	$34(a0),d6
 		bne.s	loc_4121E
@@ -119079,6 +119701,15 @@ byte_58A3E:
 
 SSZ2_ScreenInit:
 		st	(Palette_cycle_counters+$00).w
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_KNUX_ENDING,(DCRSDK_select_start).w
+		blo.s	.original
+		jsr	(DCRSDK_KnucklesEnding).l
+		bra.s	loc_58A92
+; ---------------------------------------------------------------------------
+
+.original:
+	endif
 		jsr	(AllocateObject).l
 		bne.s	loc_58A92
 		move.l	#Obj_57C1E,(a1)
@@ -119333,7 +119964,11 @@ SSZ2_BGDeformArray:
 ; ---------------------------------------------------------------------------
 
 SSZ2_BackgroundInit:
+	if DCRSDK_Edition
+		jsr	(DCRSDK_KnucklesIsland).l
+	else
 		clr.l	(_unkEE9C).w
+	endif
 		jsr	sub_58D3E(pc)
 		jsr	(Reset_TileOffsetPositionEff).l
 		moveq	#0,d1
@@ -122216,6 +122851,9 @@ HPZS_BackgroundEvent:
 ; ---------------------------------------------------------------------------
 
 Ending_ScreenInit:
+	if DCRSDK_Edition
+		jsr	(DCRSDK_EndingStarts).l
+	endif
 		jsr	(AllocateObject).l
 		bne.s	loc_5AAB0
 		move.l	#Obj_5D86A,(a1)
@@ -122234,10 +122872,23 @@ loc_5AAB0:
 		move.w	#$2B4,(Events_bg+$02).w
 		jsr	sub_5B11C(pc)
 		jsr	(Reset_TileOffsetPositionActual).l
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_CREDITS,(DCRSDK_select_start).w
+		beq.s	.notdrawn			; not seen: another scene is drawn next
 		jmp	(Refresh_PlaneFull).l
 ; ---------------------------------------------------------------------------
 
+.notdrawn:
+		rts
+	else
+		jmp	(Refresh_PlaneFull).l
+	endif
+; ---------------------------------------------------------------------------
+
 Ending_ScreenEvent:
+	if DCRSDK_Edition
+		jsr	(DCRSDK_CreditsOnly).l
+	endif
 		move.w	(Events_routine_fg).w,d0
 		jmp	Ending_ScreenEvent_Index(pc,d0.w)
 ; ---------------------------------------------------------------------------
@@ -122348,6 +122999,10 @@ loc_5AC04:
 		move.l	#Obj_5DFEE,(a1)
 
 loc_5AC12:
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_CREDITS_BLACK,(DCRSDK_select_start).w
+		beq.s	.loaded
+	endif
 		movem.l	d7-a0/a2-a3,-(sp)
 		lea	(AIZ1_128x128_Kos).l,a1
 		lea	(RAM_start).l,a2
@@ -122365,6 +123020,10 @@ loc_5AC12:
 		move.w	#tiles_to_bytes($0BE),d2
 		jsr	(Queue_Kos_Module).l
 		movem.l	(sp)+,d7-a0/a2-a3
+	if DCRSDK_Edition
+
+.loaded:
+	endif
 		addq.w	#4,(Events_routine_fg).w
 
 loc_5AC70:
@@ -122463,6 +123122,10 @@ loc_5ADC0:
 		move.l	#Obj_Ending,(a1)
 
 loc_5ADCE:
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_CREDITS_BLACK,(DCRSDK_select_start).w
+		beq.s	.loaded
+	endif
 		movem.l	d7-a0/a2-a3,-(sp)
 		lea	(SSZ2_128x128_Kos).l,a1
 		lea	(RAM_start).l,a2
@@ -122474,6 +123137,10 @@ loc_5ADCE:
 		moveq	#tiles_to_bytes($000),d2
 		jsr	(Queue_Kos_Module).l
 		movem.l	(sp)+,d7-a0/a2-a3
+	if DCRSDK_Edition
+
+.loaded:
+	endif
 		addq.w	#4,(Events_routine_fg).w
 
 loc_5AE0A:
@@ -122563,8 +123230,16 @@ sub_5AEEA:
 Ending_BackgroundInit:
 		jsr	sub_5B092(pc)
 		jsr	(Reset_TileOffsetPositionEff).l
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_CREDITS,(DCRSDK_select_start).w
+		beq.s	.notdrawn
+	endif
 		move.w	#$200,d1
 		jsr	(Refresh_PlaneFull).l
+	if DCRSDK_Edition
+
+.notdrawn:
+	endif
 		lea	Ending_BGDeformArray1(pc),a4
 		lea	(HScroll_table+$004).w,a5
 		jmp	(ApplyDeformation).l
@@ -122856,9 +123531,29 @@ loc_5B1A2:
 		bne.s	loc_5B1D2
 		move.l	#Obj_Song_Fade_Transition,(a1)
 		move.b	#mus_CreditsK,subtype(a1)
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_KNUX_CREDITS,(DCRSDK_select_start).w
+		bne.s	loc_5B1D2
+		move.l	#loc_85B44,(a1)			; no song to fade out first: past that wait, it starts at once
+	endif
 
 loc_5B1D2:
+	if DCRSDK_Edition
+		jsr	(DCRSDK_CreditsDigits).l
+	endif
 		bsr.w	sub_5B514
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_KNUX_CREDITS,(DCRSDK_select_start).w
+		bne.s	.timed
+		subi.w	#90,(_unkF660).w		; and the text comes as much sooner, in time with it
+
+.timed:
+		cmpi.w	#3,(Player_mode).w
+		bne.s	.notknuckles
+		jsr	(DCRSDK_EndingStarts).l
+
+.notknuckles:
+	endif
 		move.w	#$EEE,(Normal_palette+$2).w
 		move.w	#$EE,(Normal_palette_line_2+$2).w
 		lea	PLC_SKCredits(pc),a1
@@ -122902,6 +123597,9 @@ loc_5B204:
 loc_5B238:
 		add.w	(_unkFAAE).w,d2
 		movea.l	off_5B284(pc,d2.w),a1
+	if DCRSDK_Edition
+		jsr	(DCRSDK_CreditsText).l
+	endif
 		move.w	(_unkFA84).w,d2
 		move.w	(a1,d2.w),d2
 		lea	(a1,d2.w),a1
@@ -123056,6 +123754,12 @@ loc_5B37A:
 		moveq	#0,d1
 		move.b	(a1)+,d1
 		beq.s	locret_5B316
+	if DCRSDK_Edition
+		cmpi.b	#"8",d1				; the digits are only in the DCRSDK Edition's lines
+		beq.w	CreditsText_Eight
+		cmpi.b	#"4",d1
+		beq.w	CreditsText_Four
+	endif
 		cmpi.b	#" ",d1
 		beq.w	loc_5B420
 		cmpi.b	#"?",d1
@@ -123105,7 +123809,11 @@ loc_5B3E2:
 		move.w	(a4)+,d5
 		add.w	d6,d5
 		move.w	d5,(a3)+
+	if DCRSDK_Edition
+		bra.w	loc_5B37A
+	else
 		bra.s	loc_5B37A
+	endif
 ; ---------------------------------------------------------------------------
 
 loc_5B3F0:
@@ -123149,6 +123857,20 @@ loc_5B420:
 		clr.w	(a2)+
 		clr.w	(a3)+
 		bra.w	loc_5B37A
+	if DCRSDK_Edition
+; ---------------------------------------------------------------------------
+
+CreditsText_Eight:
+		addq.w	#2,d0
+		lea	CreditsText_PlaneMap.Eight(pc),a4
+		bra.w	loc_5B3C2
+; ---------------------------------------------------------------------------
+
+CreditsText_Four:
+		addq.w	#2,d0
+		lea	CreditsText_PlaneMap.Four(pc),a4
+		bra.w	loc_5B3C2
+	endif
 ; End of function sub_5B36C
 
 
@@ -123334,6 +124056,10 @@ CreditsText_PlaneMap:
 .Ampersand:	dc.w    $39,   $3A,   $3B,   $3C	; &
 .Exclamation:	dc.w   $812,   $3D			; !
 .QuestionMark:	dc.w  $180A,   $3E,   $3F,   $40	; ?
+	if DCRSDK_Edition
+.Eight:		dc.w    $41,   $42,   $43,   $44	; 8
+.Four:		dc.w    $45,   $46,   $47,   $48	; 4
+	endif
 CreditsText_ScrollDelay:
 		; S&K NTSC     None  Chaos Emeralds  Super Emeralds
 		dc.w      13*60  +0,      11*60 +30,      13*60  +0	; Sonic
@@ -124185,6 +124911,112 @@ byte_5C2D8:	dc.b $D7
 		even
 byte_5C2DE:	dc.b $FF
 		dc.b $F4
+	if DCRSDK_Edition
+
+; The DCRSDK Edition's: its own lines before PRESENTED BY, which with the two after it is $2B
+; rows further down. A line has its row, twice its column and 1 for yellow, and its text
+CreditsText_Part2_DCRSDK:
+		dc.w byte_5BFAE-CreditsText_Part2_DCRSDK
+		dc.w byte_5BFC0-CreditsText_Part2_DCRSDK
+		dc.w byte_5BFCE-CreditsText_Part2_DCRSDK
+		dc.w byte_5BFDE-CreditsText_Part2_DCRSDK
+		dc.w byte_5BFEC-CreditsText_Part2_DCRSDK
+		dc.w byte_5BFFA-CreditsText_Part2_DCRSDK
+		dc.w byte_5C00E-CreditsText_Part2_DCRSDK
+		dc.w byte_5C01A-CreditsText_Part2_DCRSDK
+		dc.w byte_5C02C-CreditsText_Part2_DCRSDK
+		dc.w byte_5C03E-CreditsText_Part2_DCRSDK
+		dc.w byte_5C044-CreditsText_Part2_DCRSDK
+		dc.w byte_5C054-CreditsText_Part2_DCRSDK
+		dc.w byte_5C05C-CreditsText_Part2_DCRSDK
+		dc.w byte_5C070-CreditsText_Part2_DCRSDK
+		dc.w byte_5C082-CreditsText_Part2_DCRSDK
+		dc.w byte_5C094-CreditsText_Part2_DCRSDK
+		dc.w byte_5C0A6-CreditsText_Part2_DCRSDK
+		dc.w byte_5C0B4-CreditsText_Part2_DCRSDK
+		dc.w byte_5C0C8-CreditsText_Part2_DCRSDK
+		dc.w byte_5C0D8-CreditsText_Part2_DCRSDK
+		dc.w byte_5C0F0-CreditsText_Part2_DCRSDK
+		dc.w byte_5C108-CreditsText_Part2_DCRSDK
+		dc.w byte_5C118-CreditsText_Part2_DCRSDK
+		dc.w byte_5C126-CreditsText_Part2_DCRSDK
+		dc.w byte_5C138-CreditsText_Part2_DCRSDK
+		dc.w byte_5C148-CreditsText_Part2_DCRSDK
+		dc.w byte_5C160-CreditsText_Part2_DCRSDK
+		dc.w byte_5C172-CreditsText_Part2_DCRSDK
+		dc.w byte_5C182-CreditsText_Part2_DCRSDK
+		dc.w byte_5C198-CreditsText_Part2_DCRSDK
+		dc.w byte_5C1A8-CreditsText_Part2_DCRSDK
+		dc.w byte_5C1BE-CreditsText_Part2_DCRSDK
+		dc.w byte_5C1C8-CreditsText_Part2_DCRSDK
+		dc.w byte_5C1D4-CreditsText_Part2_DCRSDK
+		dc.w byte_5C1E2-CreditsText_Part2_DCRSDK
+		dc.w byte_5C1F2-CreditsText_Part2_DCRSDK
+		dc.w byte_5C20A-CreditsText_Part2_DCRSDK
+		dc.w byte_5C222-CreditsText_Part2_DCRSDK
+		dc.w byte_5C22A-CreditsText_Part2_DCRSDK
+		dc.w byte_5C238-CreditsText_Part2_DCRSDK
+		dc.w byte_5C246-CreditsText_Part2_DCRSDK
+		dc.w byte_5C25A-CreditsText_Part2_DCRSDK
+		dc.w byte_5C26A-CreditsText_Part2_DCRSDK
+		dc.w byte_5C27C-CreditsText_Part2_DCRSDK
+		dc.w byte_5C28E-CreditsText_Part2_DCRSDK
+		dc.w byte_5C29E-CreditsText_Part2_DCRSDK
+		dc.w byte_5C2B2-CreditsText_Part2_DCRSDK
+		dc.w DCRSDKText_1-CreditsText_Part2_DCRSDK
+		dc.w DCRSDKText_2-CreditsText_Part2_DCRSDK
+		dc.w DCRSDKText_3-CreditsText_Part2_DCRSDK
+		dc.w DCRSDKText_4-CreditsText_Part2_DCRSDK
+		dc.w DCRSDKText_5-CreditsText_Part2_DCRSDK
+		dc.w DCRSDKText_6-CreditsText_Part2_DCRSDK
+		dc.w DCRSDKText_7-CreditsText_Part2_DCRSDK
+		dc.w DCRSDKText_8-CreditsText_Part2_DCRSDK
+		dc.w DCRSDKText_9-CreditsText_Part2_DCRSDK
+		dc.w DCRSDKText_10-CreditsText_Part2_DCRSDK
+		dc.w DCRSDKText_PresentedBy-CreditsText_Part2_DCRSDK
+		dc.w DCRSDKText_SEGA-CreditsText_Part2_DCRSDK
+		dc.w DCRSDKText_Blank-CreditsText_Part2_DCRSDK
+		dc.w byte_5C2DE-CreditsText_Part2_DCRSDK
+DCRSDKText_1:
+		dc.b $C5, $D, "C TRANSLATION BY",0
+		even
+DCRSDKText_2:
+		dc.b $C7, $1C, "DCRSDK",0
+		even
+DCRSDKText_3:
+		dc.b $D7, $11, "C TRANSLATION",0
+		even
+DCRSDKText_4:
+		dc.b $D8, $F, "SPECIAL THANKS",0
+		even
+DCRSDKText_5:
+		dc.b $DA, $1A, "AEROSOL",0
+		even
+DCRSDKText_6:
+		dc.b $DB, $10, "GOLD LIGHTNING",0
+		even
+DCRSDKText_7:
+		dc.b $DC, $18, "ICLOUDIUS",0
+		even
+DCRSDKText_8:
+		dc.b $DD, $16, "JNMARTIN84",0
+		even
+DCRSDKText_9:
+		dc.b $DE, $1A, "TONGARA",0
+		even
+DCRSDKText_10:
+		dc.b $E0, $18, "...AND YOU!",0
+		even
+DCRSDKText_PresentedBy:
+		dc.b $F0, $13, "PRESENTED BY",0
+		even
+DCRSDKText_SEGA:
+		dc.b $F2, $20, "SEGA",0
+		even
+DCRSDKText_Blank:
+		dc.b $2, $20, "  ",0
+		even
+	endif
 ; ---------------------------------------------------------------------------
 
 ContinueScreen:
@@ -125078,6 +125910,10 @@ loc_5D96A:
 loc_5D9B8:
 		move.l	(a1)+,(a2)+
 		dbf	d6,loc_5D9B8
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_CREDITS,(DCRSDK_select_start).w
+		beq.s	.credits			; the fall is not seen
+	endif
 		lea	(ArtKosM_EndingMasterEmerald).l,a1
 		move.w	#tiles_to_bytes(ArtTile_Ending_MasterEmerald),d2
 		jsr	(Queue_Kos_Module).l
@@ -125087,6 +125923,11 @@ loc_5D9B8:
 		lea	(ArtKosM_SonicPlaneEnding).l,a1
 		move.w	#tiles_to_bytes(ArtTile_Ending_PlaneExtra),d2
 		jmp	(Queue_Kos_Module).l
+	if DCRSDK_Edition
+
+.credits:
+		rts
+	endif
 ; ---------------------------------------------------------------------------
 
 loc_5D9EE:
@@ -125638,9 +126479,19 @@ Obj_5DFEE:
 		st	subtype(a1)
 
 loc_5E07A:
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_CREDITS_DRAW,(DCRSDK_select_start).w
+		beq.s	.loaded
+	endif
 		lea	(ArtKosM_SonicPlaneEnding).l,a1
 		move.w	#tiles_to_bytes(ArtTile_Ending_PlaneExtra),d2
 		jmp	(Queue_Kos_Module).l
+; ---------------------------------------------------------------------------
+	if DCRSDK_Edition
+
+.loaded:
+		rts
+	endif
 ; ---------------------------------------------------------------------------
 
 loc_5E08A:
@@ -125792,6 +126643,10 @@ loc_5E23E:
 		jsr	(CreateChild6_Simple).l
 
 loc_5E258:
+	if DCRSDK_Edition
+		cmpi.b	#SELECT_CREDITS_DRAW,(DCRSDK_select_start).w
+		beq.s	.loaded
+	endif
 		lea	(ArtKosM_SonicPlane).l,a1
 		move.w	#tiles_to_bytes(ArtTile_Ending_Plane),d2
 		jsr	(Queue_Kos_Module).l
@@ -125801,6 +126656,12 @@ loc_5E258:
 		lea	(ArtKosM_EndingAnimals).l,a1
 		move.w	#tiles_to_bytes(ArtTile_Ending_Animals),d2
 		jmp	(Queue_Kos_Module).l
+; ---------------------------------------------------------------------------
+	if DCRSDK_Edition
+
+.loaded:
+		rts
+	endif
 ; ---------------------------------------------------------------------------
 
 loc_5E288:
@@ -153592,6 +154453,14 @@ loc_72B46:
 		bne.s	locret_72B94
 		cmpi.b	#6,routine(a1)
 		bhs.s	locret_72B94
+	if DCRSDK_Edition
+		jsr	(DCRSDK_IsLBZOrigins).l
+		beq.s	.usual
+		jmp	(DCRSDK_LBZNoTallyYet).l
+; ---------------------------------------------------------------------------
+
+.usual:
+	endif
 		move.l	#loc_72B96,(a0)
 		jsr	(Set_PlayerEndingPose).l
 		clr.b	(End_of_level_flag).w
@@ -153683,6 +154552,14 @@ loc_72C3C:
 loc_72C68:
 		btst	#0,(_unkFA88).w
 		beq.s	locret_72C9C
+	if DCRSDK_Edition
+		jsr	(DCRSDK_IsLBZOrigins).l
+		beq.s	loc_72C68_Look
+		jmp	(DCRSDK_LBZTally).l
+; ---------------------------------------------------------------------------
+
+loc_72C68_Look:
+	endif
 		move.l	#loc_72C9E,(a0)
 		move.l	#loc_72CBE,$34(a0)
 		lea	(Player_1).w,a1
@@ -153745,6 +154622,13 @@ loc_72CDA:
 		addi.w	#$120,d0
 		cmp.w	(Player_1+y_pos).w,d0
 		bhi.w	locret_72B02
+	if DCRSDK_Edition
+		jsr	(DCRSDK_IsLBZOrigins).l
+		beq.s	.nodeathegg
+		move.b	#KEEP_MUSIC_DEATH_EGG,(DCRSDK_keep_music).w
+
+.nodeathegg:
+	endif
 		move.w	#$700,d0
 		jsr	(StartNewLevel).l
 		jmp	(Delete_Current_Sprite).l
@@ -153866,6 +154750,9 @@ loc_72E36:
 		bset	#0,(_unkFA88).w
 		clr.b	$39(a0)
 		clr.w	$2E(a0)
+	if DCRSDK_Edition
+		jsr	(DCRSDK_LBZLaunchPlace).l
+	endif
 		lea	ChildObjDat_7380C(pc),a2
 		jsr	(CreateChild1_Normal).l
 		jmp	(Go_Delete_Sprite).l
@@ -153905,6 +154792,9 @@ loc_72E9E:
 
 loc_72EBC:
 		move.w	word_72EE8(pc,d0.w),y_vel(a0)
+	if DCRSDK_Edition
+		jsr	(DCRSDK_LBZRiseSpeed).l
+	endif
 		lea	byte_72EDA(pc,d0.w),a1
 		move.b	(a1)+,mapping_frame(a0)
 		move.b	(a1)+,d0
@@ -153951,6 +154841,10 @@ loc_72F2C:
 		addi.w	#$80,d0
 		cmp.w	y_pos(a0),d0
 		bhs.s	loc_72F40
+	if DCRSDK_Edition
+		jsr	(DCRSDK_IsLBZOrigins).l
+		bne.s	loc_72F40			; Robotnik's going ends it
+	endif
 		bset	#1,(_unkFA88).w
 
 loc_72F40:
@@ -180589,7 +181483,11 @@ Perform_DPLC:
 		move.w	(a2)+,d3		; Art source offset
 		move.l	d3,d1
 		andi.w	#$FFF0,d1		; Isolate all but lower 4 bits
+    if DCRSDK_Edition
+		add.l	d1,d1			; the cutscenes' Knuckles has art more than 64 KB on
+    else
 		add.w	d1,d1
+    endif
 		add.l	a3,d1			; Get final source address of art
 		move.w	d4,d2			; Destination VRAM address
 		andi.w	#$F,d3
@@ -202047,6 +202945,13 @@ Noninterleaved_Solid_Flag EQU 0
 Noninterleaved_Solid_Flag EQU (1<<31)
 	endif
 
+    if DCRSDK_Edition
+SolidIndexes:
+		include "DCRSDK/Solids.asm"
+Solid_Data:
+		binclude "DCRSDK/Solids.bin"
+		even
+    else
 SolidIndexes:
 		dc.l Solid_AIZ1+1+Noninterleaved_Solid_Flag
 		dc.l Solid_AIZ2+1+Noninterleaved_Solid_Flag
@@ -202141,6 +203046,7 @@ Solid_LRZBoss:
 Solid_HPZ:
 		binclude "Levels/HPZ/Collision/1.bin"
 		even
+    endif
 	if DCRSDK_Edition
 DCRSDK_PACKED =	$80000000		; see DCRSDK_UnpackLayout in DCRSDK/Levels.asm
 	else
@@ -203191,6 +204097,9 @@ Sound_D8:	include "Sound/SFX/D8 - Unknown Saw.asm"
 Sound_D9:	include "Sound/SFX/D9 - Magnetic Spike.asm"
 Sound_DA:	include "Sound/SFX/DA - Leaf Blower.asm"
 Sound_DB:	include "Sound/SFX/DB - Water Skid.asm"
+	if DCRSDK_Edition
+		include "DCRSDK/Sonic CD Sounds.asm"
+	endif
 
 	finishBank
 
@@ -203199,15 +204108,22 @@ Sound_DB:	include "Sound/SFX/DB - Water Skid.asm"
 ArtUnc_Sonic:
 		binclude "General/Sprites/Sonic/Art/Sonic.unc"
 		even
+    if DCRSDK_Edition
+ArtUnc_CutsceneKnux:						; its lists count on ArtUnc_Knux being next
+		binclude "DCRSDK/Cutscene Knuckles.unc"
+		even
+    endif
 ArtUnc_Knux:
 		binclude "General/Sprites/Knuckles/Art/Knuckles.unc"
 		even
 ArtUnc_Sonic_Extra:
 		binclude "General/Sprites/Sonic/Art/Sonic Extra.unc"
 		even
+    if DCRSDK_Edition=0						; in Tails.unc: see DCRSDK/tools/build_shared_art_md.py
 ArtUnc_Tails_Extra:
 		binclude "General/Sprites/Tails/Art/Tails Extra.unc"
 		even
+    endif
 ; [FixBugs]: These two files contain some bugs. Read their contents for details.
 Map_Sonic:
 		include "General/Sprites/Sonic/Map - Sonic.asm"
@@ -203220,7 +204136,11 @@ PLC_Sonic:
 Map_Tails:
 		include "General/Sprites/Tails/Map - Tails.asm"
 PLC_Tails:
+    if DCRSDK_Edition
+		include "DCRSDK/DPLC Tails.asm"
+    else
 		include "General/Sprites/Tails/DPLC - Tails.asm"
+    endif
 Map_Knuckles:
 		include "General/Sprites/Knuckles/Map - Knuckles.asm"
 PLC_Knuckles:
@@ -205539,6 +206459,7 @@ SSLayoutData2_Kos:
 		include "DCRSDK/Title 1103.asm"
 		include "DCRSDK/Title Menu.asm"
 		include "DCRSDK/Sonic Moves.asm"
+		include "DCRSDK/Sonic CD Moves.asm"
 		include "DCRSDK/Tails Assist.asm"
 		include "DCRSDK/Hyper Tails.asm"
 		include "DCRSDK/Levels.asm"
@@ -205548,6 +206469,9 @@ SSLayoutData2_Kos:
 		include "DCRSDK/Surf Intro.asm"
 		include "DCRSDK/Big Arms.asm"
 		include "DCRSDK/Origins Sprites.asm"
+		include "DCRSDK/Idle.asm"
+		include "DCRSDK/Launch Base Ending.asm"
+		include "DCRSDK/Time Over.asm"
 		include "DCRSDK/Soundtrack.asm"
 		include "DCRSDK/Bug Fixes.asm"
 		include "DCRSDK/Cheats.asm"

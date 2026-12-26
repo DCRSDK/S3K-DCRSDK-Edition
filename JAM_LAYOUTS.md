@@ -20,7 +20,7 @@ The DCRSDK Edition's options screen has a **LEVELS** page, opened from its line 
 
 INI settings: `LEVEL_LAYOUTS=ORIGINAL`, `JAM_NORMAL` or `JAM_EASY`, and
 `LEVEL_ORDER=ORIGINAL` or `JAM_EASY`. The Original Edition always uses the ROM's
-layouts and every act. A change applies from the next level load.
+layouts and every act.
 
 Built with `DCRSDK_LEVEL_ORDER=0`, there is no LEVELS page: LEVEL LAYOUTS is on
 GAMEPLAY, and its JAM EASY leaves the acts out too.

@@ -9,7 +9,7 @@
  *   The 4 MB image is read into main RAM once; the disc is not touched afterwards. The Gekko is big-endian like
  *   the 68000, so ROM words need no swapping.
  * Sonic Jam LEVEL LAYOUTS: normal.lay / easy.lay at the disc root (`make disc` takes them from jam/), else
- *   /s3k-c/jam/ on SD. Made by the player from their own Sonic Jam (tools/pack_jam_layouts.py); optional.
+ *   /s3k-c/jam/ on SD. They come with the repo, in build/jam.
  * Saves (SRAM + DCRSDK options): SD /s3k-c/ (s3k-save.bin, s3k-options.ini) when a card is present, else the memory
  *   card in slot A (or B without a Gecko), file "S3K-C DCRSDK", one block; written on a background thread.
  *   s3k-unmapped.txt goes to SD only.

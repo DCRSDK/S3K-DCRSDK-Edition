@@ -1,5 +1,6 @@
 ; Map_SuperSonic with the pieces that are out of line moved, for the SUPER SONIC SPRITES
 ; option: balancing (2 pixels left), standing (1 right) and transforming (2 right).
+; Standing has a third picture, $BC, with its own list of tiles after the frames.
 Map_SuperSonicFixed:
 		dc.w word_146A0C-Map_SuperSonicFixed
 		dc.w word_147C80-Map_SuperSonicFixed
@@ -189,7 +190,7 @@ Map_SuperSonicFixed:
 		dc.w word_1480D4-Map_SuperSonicFixed
 		dc.w .frameBA-Map_SuperSonicFixed
 		dc.w .frameBB-Map_SuperSonicFixed
-		dc.w word_14811C-Map_SuperSonicFixed
+		dc.w .frameBC-Map_SuperSonicFixed
 		dc.w word_1480E8-Map_SuperSonicFixed
 		dc.w word_148102-Map_SuperSonicFixed
 		dc.w word_14811C-Map_SuperSonicFixed
@@ -264,14 +265,18 @@ Map_SuperSonicFixed:
 		dc.b $F5, $09, $00, $10, $FF, $EA
 .frameBA:	dc.w 4
 		dc.b $FC, $0A, $00, $00, $FF, $F8
-		dc.b $E4, $0D, $00, $09, $FF, $E8
+		dc.b $E4, $0D, $00, $09, $FF, $E9
 		dc.b $F4, $08, $00, $11, $FF, $F1
 		dc.b $FC, $00, $00, $14, $FF, $F0
 .frameBB:	dc.w 4
 		dc.b $FC, $0A, $00, $00, $FF, $F8
-		dc.b $E4, $0D, $00, $09, $FF, $E8
+		dc.b $E4, $0D, $00, $09, $FF, $E9
 		dc.b $F4, $08, $00, $11, $FF, $F1
 		dc.b $FC, $00, $00, $14, $FF, $F0
+.frameBC:	dc.w 3
+		dc.b $FC, $0A, $00, $00, $FF, $F8
+		dc.b $E4, $0E, $00, $09, $FF, $E9
+		dc.b $FC, $00, $00, $15, $FF, $F0
 .frameD5:	dc.w 3
 		dc.b $E8, $0A, $00, $00, $FF, $F2
 		dc.b $00, $0C, $00, $09, $FF, $F0
@@ -280,3 +285,8 @@ Map_SuperSonicFixed:
 		dc.b $E8, $0A, $00, $00, $FF, $F2
 		dc.b $00, $0C, $00, $09, $FF, $F0
 		dc.b $08, $09, $00, $0D, $FF, $F0
+
+DPLC_SuperSonicBC:
+		dc.w 2					; to the list
+		dc.w 3
+		dc.w $8E01, $BFEC, $0FF8

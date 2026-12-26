@@ -464,11 +464,17 @@ DCRSDK_MoveOnGround:
 DCRSDK_LessGravity:
 		codeon	CODE_MUCH_LESS_GRAVITY
 		bne.s	.much
+		codeon	CODE_LESS_GRAVITY
+		beq.s	.usual
 		addi.w	#$16,y_vel(a0)
 		rts
 
 .much:
 		addi.w	#$A,y_vel(a0)
+		rts
+
+.usual:
+		addi.w	#$38,y_vel(a0)
 		rts
 
 ; =============== S U B R O U T I N E =======================================
@@ -711,7 +717,6 @@ OM_MyCodeText:
 
 .numbered:
 		move.b	d3,(a2)+
-		move.b	d3,(a2)+
 		move.w	d0,d1
 		lsl.w	#2,d1
 		lea	(OM_codes+CB_mycodes).l,a1
@@ -819,7 +824,6 @@ OM_EditMyCode:
 		bsr.w	OM_DrawFooter
 
 .redraw:
-		move	#$2700,sr
 		move.w	(OM_selected).l,d0
 		bsr.w	OM_DrawLine
 		move.w	(OM_cursor).l,d0		; the digit, in white
@@ -828,13 +832,13 @@ OM_EditMyCode:
 		addq.w	#1,d0				; past the colon
 
 .inaddress:
-		addq.w	#6,d0
+		addq.w	#5,d0				; and the FF
 		lea	(OM_text).l,a0
 		adda.w	d0,a0
 		move.b	(a0),d1
 		move.b	d1,(OM_text).l
 		st	(OM_text+1).l
-		addq.w	#OM_LABEL_COLUMN,d0
+		addq.w	#OM_NUMBER_COLUMN,d0
 		movea.l	(OM_edit_line).l,a1
 		moveq	#0,d1
 		move.b	OM_RECORD_ROW(a1),d1
@@ -843,14 +847,9 @@ OM_EditMyCode:
 		moveq	#0,d3
 		lea	(OM_text).l,a0
 		bsr.w	OM_DrawText
-		move	#$2300,sr
 
 .loop:
-		move.b	#VInt_ID_16,(V_int_routine).w
-		jsr	(Wait_VSync).l
-		lea	(AniPLC_SONICMILES).l,a2
-		jsr	(AnimateTiles_DoAniPLC).l
-		bsr.w	OM_MoveTicker
+		bsr.w	OM_NextFrame
 		bsr.w	OM_GetMyCode
 		move.b	(Ctrl_1_pressed).w,d0
 		or.b	(Ctrl_2_pressed).w,d0
@@ -939,12 +938,10 @@ OM_EditMyCode:
 		move.w	d1,(OM_codes+CB_on).l
 		moveq	#signextendB(sfx_Switch),d0
 		jsr	(Play_SFX).l
-		move	#$2700,sr
 		move.w	(OM_selected).l,d0
 		bsr.w	OM_DrawLine
 		lea	(OM_MyControlsText).l,a0
 		bsr.w	OM_DrawFooter
-		move	#$2300,sr
 		bra.w	OM_MainLoop
 
 ; d5 = the slot, a4 = its code. Trashes d1.
@@ -962,8 +959,6 @@ OM_GetMyCode:
 ; The footer at a0, centred
 
 OM_DrawFooter:
-		move	sr,-(sp)
-		move	#$2700,sr
 		movem.l	d0-d6/a0-a1/a4,-(sp)
 		movea.l	a0,a1
 		moveq	#OM_SCREEN_COLUMNS,d0
@@ -973,7 +968,13 @@ OM_DrawFooter:
 		tst.b	(a1)+
 		bpl.s	.length
 		addq.w	#1,d0
+		moveq	#4,d1
 		lsr.w	#1,d0
+		bcs.s	.half				; half a letter further
+		moveq	#0,d1
+
+.half:
+		move.w	d1,(H_scroll_buffer+(OM_FOOTER_ROW*8*4)).w
 		move.l	a0,-(sp)
 		move.w	d0,-(sp)
 		lea	(OM_NoText).l,a0		; clear the row first
@@ -989,7 +990,6 @@ OM_DrawFooter:
 		moveq	#0,d3
 		bsr.w	OM_DrawText
 		movem.l	(sp)+,d0-d6/a0-a1/a4
-		move	(sp)+,sr
 		rts
 ; End of function OM_DrawFooter
 

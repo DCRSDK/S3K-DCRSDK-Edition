@@ -13,7 +13,9 @@
  *   - he gives up past $100 away, or (TIRES) with under 30 frames of flight left;
  *   - carrying, pad 1 flies him by STYLE (SONIC 3: Up flaps; HYBRID: Up or jump flaps, Down and
  *     jump lets go; MANIA: jump flaps, Down and jump lets go). No hovering: with nothing held he
- *     glides down, as a player's Tails does.
+ *     glides down, as a player's Tails does;
+ *   - under water he swims over and carries the same way. The game lets a player's Tails only sink
+ *     with Sonic there; here he can swim up too (s3k_tails_move_fly_swim, src/terrain.c).
  * The pick-up, carry and letting go are the game's own Tails_Carry_Sonic (s3k_tails_carry_player).
  * The state lives outside emulated RAM (S3kMemory.tails_assist). */
 #include "s3k_tails_assist.h"
@@ -42,7 +44,6 @@ enum { ASSIST_OFF, ASSIST_TAKEOFF, ASSIST_APPROACH, ASSIST_CARRY };
 #define ST_AIR 2u
 #define ST_ROLL 4u
 #define ST_ROLLJUMP 16u
-#define ST_WATER 64u
 #define PAD_UP 1u
 #define PAD_DOWN 2u
 #define PAD_SIDES 12u
@@ -80,10 +81,10 @@ int dcrsdk_tails_assist_call(S3kMemory *m,uint32_t object,S3kZ80Bus bus,void *us
     if (*RAM(m,S3K_RAM_CTRL_1_LOCKED) || *RAM(m,S3K_RAM_CTRL_2_LOCKED) || *RAM(m,S3K_RAM_FLYING_CARRYING_SONIC)) return 0;
     if (*RAM(m,S3K_RAM_SUPER_FLAG)&128u) return 0;                            /* Hyper Sonic's Up dash */
     uint8_t *s=RAM(m,S3K_RAM_PLAYER_1),*t=RAM(m,S3K_RAM_PLAYER_2);
-    if (s[OB_ROUTINE]!=2u || s[OB_CONTROL] || (s[OB_STATUS]&ST_WATER)) return 0;
+    if (s[OB_ROUTINE]!=2u || s[OB_CONTROL]) return 0;
     /* Tails: following (routine $06), nobody on pad 2, free, near. */
     if (s3k_be16(RAM(m,S3K_RAM_TAILS_CPU_ROUTINE))!=6u || s3k_be16(RAM(m,S3K_RAM_TAILS_CPU_IDLE))) return 0;
-    if (t[OB_ROUTINE]!=2u || t[OB_CONTROL] || (t[OB_STATUS]&ST_WATER)) return 0;
+    if (t[OB_ROUTINE]!=2u || t[OB_CONTROL]) return 0;
     int16_t dx=(int16_t)(be16(t+OB_X)-be16(s+OB_X)),dy=(int16_t)(be16(t+OB_Y)-be16(s+OB_Y));
     if (sabs(dx)>=0xc0 || sabs(dy)>=0x80) return 0;
     if (t[OB_DOUBLE_JUMP]) m->tails_assist=ASSIST_APPROACH;                   /* flying already */
@@ -130,7 +131,7 @@ S3kResult dcrsdk_tails_assist_cpu(S3kMemory *m,uint32_t object,int *handled,S3kZ
         m->tails_assist=ASSIST_APPROACH;m->tails_assist_timer=0;
         return S3K_OK;
     }
-    if (!t[OB_DOUBLE_JUMP] || t[OB_CONTROL] || (t[OB_STATUS]&ST_WATER)) {assist_end(m);return S3K_OK;}
+    if (!t[OB_DOUBLE_JUMP] || t[OB_CONTROL]) {assist_end(m);return S3K_OK;}
     if (endless(m)) t[OB_FLIGHT_TIME]=240;
     uint8_t held=*RAM(m,S3K_RAM_CTRL_1),pressed=RAM(m,S3K_RAM_CTRL_1)[1];
     uint8_t in=0;
