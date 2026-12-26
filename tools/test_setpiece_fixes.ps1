@@ -10,7 +10,11 @@ $objects=Join-Path $project 'build/setpiece-test-objects'
 New-Item -ItemType Directory -Force $objects | Out-Null
 Push-Location $objects
 try {
-    & $Compiler -std=c11 -O0 -Wall -Wextra -Werror -I (Join-Path $project 'include') -c @($sources.FullName)
+    # The source list no longer fits in a Windows command line (32767 characters),
+    # so GCC reads it from a response file.
+    $sourceList = Join-Path $project 'build/setpiece-test.rsp'
+    $sources.FullName | ForEach-Object { '"{0}"' -f ($_ -replace '\\', '/') } | Set-Content -LiteralPath $sourceList -Encoding Default
+    & $Compiler -std=c11 -O0 -Wall -Wextra -Werror -I (Join-Path $project 'include') -c "@$sourceList"
     if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}
     $library=Join-Path $objects 's3k-test.a'
     & $Archiver rcs $library @($sources | ForEach-Object {$_.BaseName+'.o'})

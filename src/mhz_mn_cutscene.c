@@ -1168,7 +1168,7 @@ static S3kResult scene(Host *h,S3kMemory *m,uint32_t a0,uint32_t code){
         if(gw(m,a1+X)<0x15a8u)return S3K_OK;
         cpu_time(20,16,20);                                                         /* TONGARA-EXTRAS: 68000 time: move.l, st, jsr AllocateObject */
         pl(m,a0,MN_loc_64D1A);pb(m,MN_Scroll_lock,0xff);
-        uint32_t c;int made;TRY(allocate(m,MN_Obj_Song_Fade_Transition,&c,&made));
+        uint32_t c=0;int made;TRY(allocate(m,MN_Obj_Song_Fade_Transition,&c,&made));
         cpu_time(made?8:10);                                                        /* TONGARA-EXTRAS: 68000 time: bne.s */
         if(made)cpu_time(20,16);                                                    /* TONGARA-EXTRAS: 68000 time: move.l, move.b */
         cpu_time(8,16,16,16,16,gb(m,a1+CHR)==1u?8:10);                              /* TONGARA-EXTRAS: 68000 time: loc_64CE2: lea, clr.b, move.b, move.b, cmpi.b, bne.s */
