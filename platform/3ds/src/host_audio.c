@@ -1,6 +1,7 @@
 /* 3DS FORK of ../../src/host_audio.c (replaces it in this build only; the shared file is untouched).
- * One change, in s3k_host_audio_frame: the DCRSDK effects engine is never started (see the comment there).
- * Re-synced with the shared file 2026-11-19 (FM MIX block, compiled out on 3DS). */
+ * Two changes, in s3k_host_audio_frame: the DCRSDK effects engine is never started (see the comment there), and
+ * the splash screen's sound is mixed in at the end, as the shared file does after FM MIX (compiled out on 3DS).
+ * Re-synced with the shared file 2026-12-26. */
 /* Host audio glue: driver + chips -> PCM. See include/s3k_host_audio.h. */
 #include "s3k_host_audio.h"
 #include "s3k_rom_symbols.h"
@@ -105,6 +106,9 @@ S3kResult s3k_host_audio_frame(S3kHostAudio *a,int16_t *out,unsigned *frames) {
         }
     }
     *frames=n;a->cycle_carry=acc;
+#if S3K_TONGARA_EXTRAS && DCRSDK_SPLASH_SCREEN
+    dcrsdk_splash_sound_mix(out,n,a->rate);                             /* the splash screen's sound, over the driver's */
+#endif
     int resume=expanded && (a->driver.z80[S3K_Z80_PAUSE_FLAG]&0x80u);
     if(expanded) route_effects(a);
     S3kResult e=s3k_smps_vint(&a->driver);if(e!=S3K_OK)return e;

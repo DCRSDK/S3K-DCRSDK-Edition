@@ -83,7 +83,6 @@ A few things differ from the Windows version:
 - Sound effects share the music's sound chip, as on a Mega Drive, to keep the speed up. There are no FM MIX or SPEED
   options, and **EXPANDED SOUND** changes nothing here.
 - The Mega Drive's slowdown isn't reproduced, in either edition.
-- The picture shown at start-up is silent.
 - There's no SCREEN TYPE option, and no second player.
 
 ### If something goes wrong
