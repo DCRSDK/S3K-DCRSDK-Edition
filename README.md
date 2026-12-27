@@ -108,6 +108,15 @@ the Mega Drive patch needs the 4 MB ROM. ROM hacks and `.smd` files won't work.
 - **CREDITS on the first menu** starts its song straight away, with the warp sound playing on over it.
 - **At the Mega Drive's speed** (the Original Edition, or **SPEED** set to HARDWARE), a song now fades for as long as it does
   on the console before the next one starts, and on the Dreamcast the data select's warp sound plays once.
+- **Knuckles' story at the Mega Drive's speed** starts cleanly: nothing left over from the data select, or of the level,
+  shows before his opening, and the opening no longer pauses as he jumps and glides.
+
+On the **Dreamcast**:
+
+- **A level's music** could sometimes fail to start. It now always looks for the song again.
+- **The big ring's sound** no longer stutters as the screen goes white, and sounds carry on from one level to the next.
+- **Sound effects** play after you go from the Original Edition to the DCRSDK Edition.
+- **The speed shoes' music** stays fast when you're hit.
 
 The **Mega Drive version** now has everything the others have, where the console can do it. New there are all the changes
 above that suit it, and:
