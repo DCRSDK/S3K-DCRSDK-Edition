@@ -33,6 +33,7 @@ static void stop_mask(unsigned mask) {
 extern int s3k_sfx_drain(void);
 static int requested_zone=-1;
 static unsigned initialized;
+static unsigned no_banks;   /* TONGARA-EXTRAS: this disc has none: every effect is made live */
 static unsigned spin_variants,spin_duration,spin_rise,spin_left,spin_delay,reset_spin;
 #include "sfx_store.inc"
 static void unload_samples(void) {
@@ -117,11 +118,14 @@ int s3k_sfx_bank_init(void) {
     initialized=1;requested_zone=-1;
     if(store_open()){store_select(0,0);return 1;}
     char path[48];snprintf(path,sizeof path,"%s/sfx/oneshots.s3f",s3k_asset_root);
-    return load_bank(path,0);
+    no_banks=!load_bank(path,0);return !no_banks;
 }
 void s3k_sfx_bank_select(unsigned mode,unsigned zone) {
     /* Preserve the current bank through menus/results. Bonus and special-stage
        zones are selected while their level-mode initialization is active. */
+    /* TONGARA-EXTRAS: each zone's file was looked for on the disc in the middle of play, and the game stood still until the
+       drive answered: a frame lost as the big ring's white flash began. */
+    if(no_banks)return;
     mode&=127u;
     if(mode==0x34u)zone=24u;
     if(!initialized||(mode!=8u&&mode!=12u&&mode!=0x34u)||zone>=25u||(int)zone==requested_zone)return;

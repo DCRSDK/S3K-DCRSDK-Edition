@@ -297,9 +297,8 @@ S3kResult dcrsdk_ship_scene_glide(S3kMemory *memory, uint16_t knuckles_x)
     return scene.ship ? make_object(memory, DCRSDK_OBJECT_EGGROBO_AHEAD, 0, &robo) : S3K_OK;
 }
 
-/* Copies in the art (from dcrsdk_frame.c, once a frame). Each set is unpacked
- * here and only the tiles its frames use are written. */
-S3kResult dcrsdk_ship_scene_art_upload(S3kVdp *vdp)
+/* Each set is unpacked here and only the tiles its frames use are written. */
+static S3kResult copy_in_art(S3kVdp *vdp)
 {
     static const struct {
         uint32_t art;
@@ -313,9 +312,6 @@ S3kResult dcrsdk_ship_scene_art_upload(S3kVdp *vdp)
     };
     static uint8_t tiles[0x1000];
     const S3kRom *rom = &vdp->memory->rom;
-    if (!scene.art_wanted)
-        return S3K_OK;
-    scene.art_wanted = 0;
     for (unsigned i = 0; i < sizeof sets / sizeof sets[0]; i++) {
         const uint8_t *art;
         size_t size = rom->size - sets[i].art, used, written;
@@ -327,6 +323,20 @@ S3kResult dcrsdk_ship_scene_art_upload(S3kVdp *vdp)
         TRY(dcrsdk_vram_write_tiles(vdp, sets[i].tile, tiles + sets[i].first * TILE_BYTES, sets[i].count));
     }
     return S3K_OK;
+}
+
+/* Copies in the art (from dcrsdk_frame.c, once a frame). Its unpacking is not counted as
+ * the console's time: the Mega Drive version does it a little each frame, and counted
+ * here all at once it stopped the picture for 13 frames as he jumped (SPEED: HARDWARE). */
+S3kResult dcrsdk_ship_scene_art_upload(S3kVdp *vdp)
+{
+    if (!scene.art_wanted)
+        return S3K_OK;
+    scene.art_wanted = 0;
+    dcrsdk_cpu_uncounted(1);
+    S3kResult result = copy_in_art(vdp);
+    dcrsdk_cpu_uncounted(0);
+    return result;
 }
 
 #else

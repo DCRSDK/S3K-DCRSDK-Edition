@@ -138,7 +138,7 @@ On Windows, run `buildDCRSDK.bat`. On Linux and macOS, in the skdisasm folder:
 lua5.4 buildDCRSDK.lua
 ```
 
-The ROM is `s3kdcrsdk.bin`, in the same folder. For this version it's 4,048,288 bytes, with CRC32 `d27a615f`.
+The ROM is `s3kdcrsdk.bin`, in the same folder. For this version it's 4,048,288 bytes, with CRC32 `cf8f9818`.
 
 If it fails:
 

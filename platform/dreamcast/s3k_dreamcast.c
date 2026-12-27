@@ -1157,9 +1157,20 @@ static unsigned fx_runs,fx_us;   /* TEST ONLY: effects frames run, and their tim
    effects in hand: the warp went quiet in it and came back, heard as two. The screen's fade before it has time to spare,
    so there the effects engine runs up to ten frames ahead, one a frame, and the warp plays on through the load. The
    first menu to CREDITS is the same (dcrsdk_warp_under_load). */
+/* A level to a special stage (the big ring's sound broke off as the screen went white), and one level to another, are
+   the same: load_ahead counts the frames of the fade before their load. */
+static unsigned load_ahead;
+static void load_ahead_frame(unsigned mode) {
+    static unsigned last;
+    const int stage=(mode&127u)==S3K_MODE_SPECIAL_STAGE&&(last&127u)!=S3K_MODE_SPECIAL_STAGE;
+    const int level=(mode&127u)==S3K_MODE_LEVEL&&(mode&128u)&&!(last&128u);
+    if(stage||level) load_ahead=DC_SFX_AHEAD+2u;
+    else if(load_ahead) load_ahead--;
+    last=mode;
+}
 static S3kResult sfx_make_ahead(int software) {
     static unsigned made;
-    if((!transition_io.held&&dcrsdk_warp_under_load!=1)||software) {made=0;return S3K_OK;}
+    if((!transition_io.held&&dcrsdk_warp_under_load!=1&&!load_ahead)||software) {made=0;return S3K_OK;}
     if(made>=DC_SFX_AHEAD) return S3K_OK;
     made++;
     int16_t pcm[2*800];uint8_t mail[3],tempo=io.z80[0x1c08];unsigned m=0;
@@ -1566,6 +1577,9 @@ static S3kResult present(void *user,S3kVdp *v) {
     uint64_t late_entry=timer_us_gettime64();   /* TEST ONLY: the game's part of the frame ends here */
 #endif
     s3k_transition_observe(&transition_io,memory.ram[S3K_RAM_GAME_MODE&65535u]);
+#ifndef S3K_NO_AUDIO
+    load_ahead_frame(memory.ram[S3K_RAM_GAME_MODE&65535u]);   /* TONGARA-EXTRAS */
+#endif
 #ifdef S3K_PROFILE
     uint64_t t0,t;
     if (!prof_last) prof_last=timer_us_gettime64();
@@ -2042,7 +2056,7 @@ int main(int argc,char **argv) {
     s3k_chaotix_end();
 #else
 #ifdef S3K_MUSIC_STREAM
-    s3k_music_stream_stop();
+    s3k_music_stream_stop();s3k_music_stream_pause(0);   /* TONGARA-EXTRAS: (which waits until it has stopped) */
 #endif
     snd_stream_destroy(stream);
 #ifdef S3K_SFX_BANK

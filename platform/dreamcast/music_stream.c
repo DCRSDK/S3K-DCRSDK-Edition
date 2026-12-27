@@ -15,6 +15,7 @@
 #include <kos.h>
 #include <string.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include "music_stream.h"
 #include "music_adpcm.h"
 #ifdef _arch_dreamcast
@@ -400,7 +401,7 @@ static void *read_ahead(void *unused) {
         switched=0;
         /* A block's worth between feeds, in runs as long as every part has ready in its
            block and the ring has in one piece. */
-        unsigned made=0,playing=1;
+        unsigned made=0,playing=1,reread=0;
 #if DC_MUSIC_WAITS
         /* TONGARA-EXTRAS: with a second or more decoded in hand, no more while the effects' thread has a frame waiting: the
            sound chip is still topped up (feed, above), and the decoding is done in the next quiet moment */
@@ -416,14 +417,18 @@ static void *read_ahead(void *unused) {
                 if(p->source>=m->loop_end) {if(!m->loop) continue;p->source=m->loop_start;}
                 unsigned run=locate(&song.part[k],p->source,&p->segment,&p->offset,&p->gain);
                 for(unsigned ch=0;ch<2;ch++) p->factor[ch]=(unsigned)(((uint64_t)p->gain*song.part[k].level[ch]+32768u)>>16);
-                if(!part_block(p,&song.part[k],p->segment,p->offset/S3K_MUSIC_BLOCK)) {io_error=1;break;}
+                if(!part_block(p,&song.part[k],p->segment,p->offset/S3K_MUSIC_BLOCK)) {
+                    /* TONGARA-EXTRAS: a read that fails while the song plays is asked for again, not the song's end */
+                    if(running) {p->cache_first=p->decoded_block=p->seed_first=~0u;reread=1;} else io_error=1;
+                    break;
+                }
                 READER_GIVE_WAY();   /* TONGARA-EXTRAS */
                 unsigned left=S3K_MUSIC_BLOCK-p->offset%S3K_MUSIC_BLOCK;
                 if(left>run) left=run;
                 if(n>left) n=left;
                 playing|=1u<<k;
             }
-            if(io_error||!playing) break;
+            if(io_error||reread||!playing) break;
             int16_t *to=(int16_t *)(ring+at);
             if(playing==1u&&part[0].factor[0]==65536u&&part[0].factor[1]==65536u) memcpy(to,part[0].decoded+(part[0].offset%S3K_MUSIC_BLOCK)*2u,n*4u);
             else for(unsigned i=0;i<n*2u;i++) {
@@ -439,6 +444,7 @@ static void *read_ahead(void *unused) {
             for(unsigned k=0;k<song.parts;k++) if(playing&(1u<<k)) part[k].source+=n;
         }
         if(io_error) break;
+        if(reread) {feed();READER_NAP(20);continue;}   /* TONGARA-EXTRAS */
         if(!made) READER_NAP(2);              /* the ring is full, or the song has ended */   /* TONGARA-EXTRAS: was thd_sleep */
 #if DC_MUSIC_PRIO
         /* TONGARA-EXTRAS: ahead of the game's thread, the rest of the ring is filled a block a millisecond once half a
@@ -520,6 +526,7 @@ static size_t callback_direct(snd_stream_hnd_t stream,uintptr_t left,uintptr_t r
 #endif
 #if DC_MUSIC_PRIO
 static volatile int music_up;   /* the song is behind: its threads go ahead of the game's */
+static kthread_t *set_thread;static int set_up;   /* the thread music_need last set, and how: none once a new song is asked for (a new thread can have an old one's address) */
 #endif
 #if DC_MUSIC_PRIO||defined(DC_MUSIC_LOG)
 static uint64_t opened_at;      /* when the game asked for the song being opened */
@@ -531,8 +538,11 @@ static volatile int opening;
 static struct {char path[160];S3kMusicPlace place;int has_place;uint32_t sample;Song old;int has_old;} asked;
 static uint32_t asked_sample(unsigned k) {return asked.has_place?asked.place.sample[k]:asked.sample;}
 static void wait_open(void);
+/* TONGARA-EXTRAS: the open failed: the song is still owed, counted as opening, and asked for again (open_again) */
+static volatile int lost;static int lost_paused;static uint32_t lost_ms;
+static volatile int stopping;   /* TONGARA-EXTRAS: a song being stopped (stop_later): 1, and 2 once it is */
 #else
-static const int opening=0;
+static const int opening=0,lost=0,stopping=0;
 static uint32_t asked_sample(unsigned k) {(void)k;return 0;}
 static void wait_open(void);
 #endif
@@ -543,7 +553,7 @@ uint32_t s3k_music_stream_position(void) {
 void s3k_music_stream_place(S3kMusicPlace *place) {if(opening) {for(unsigned k=0;k<PARTS;k++) place->sample[k]=asked_sample(k);return;}   /* TONGARA-EXTRAS */
     mutex_lock(&stream_lock);place_held(place);mutex_unlock(&stream_lock);}
 unsigned s3k_music_stream_underruns(void) {return total_underruns;}
-int s3k_music_stream_playing(void) {return opening||hnd!=SND_STREAM_INVALID;}   /* TONGARA-EXTRAS: opening: playing */
+int s3k_music_stream_playing(void) {return opening||(!stopping&&hnd!=SND_STREAM_INVALID);}   /* TONGARA-EXTRAS: opening: playing */
 int s3k_music_stream_finished(void) {if(opening) return 0;   /* TONGARA-EXTRAS */
     mutex_lock(&stream_lock);int finished=finished_held();mutex_unlock(&stream_lock);return finished;}
 #if S3K_MUSIC_ONE_UP_LEAD
@@ -593,13 +603,16 @@ static void stop_stream(void) {
 }
 /* A new song, or no song: any fade is over. A resume or another rate's file
  * keeps it (open_music on its own). */
+static int stop_later(void);
 #if S3K_MUSIC_FADE_IN
-void s3k_music_stream_stop(void) {wait_open();stop_stream();fading=0;fading_in=0;}   /* TONGARA-EXTRAS: and the fade in */
+void s3k_music_stream_stop(void) {wait_open();if(stop_later()) return;stop_stream();fading=0;fading_in=0;}   /* TONGARA-EXTRAS: and the fade in */
 void s3k_music_stream_fade_in(int on) {fade_in_next=on!=0;}   /* TONGARA-EXTRAS */
 #else
-void s3k_music_stream_stop(void) {wait_open();stop_stream();fading=0;}
+void s3k_music_stream_stop(void) {wait_open();if(stop_later()) return;stop_stream();fading=0;}
 #endif
 void s3k_music_stream_fade(void) {
+    if(stopping) return;    /* TONGARA-EXTRAS */
+    if(lost) wait_open();   /* TONGARA-EXTRAS: a song still owed is let go */
     mutex_lock(&stream_lock);fade_ahead=0;
 #if DC_FADE_AS_HEARD   /* TONGARA-EXTRAS */
     if(!opening&&hnd!=SND_STREAM_INVALID&&!paused) {
@@ -612,6 +625,7 @@ void s3k_music_stream_fade(void) {
 }
 int s3k_music_stream_faded(void) {
     if(opening) return 0;   /* TONGARA-EXTRAS */
+    if(fading&&hnd==SND_STREAM_INVALID) return 1;   /* TONGARA-EXTRAS: nothing plays: nothing left to fade */
     mutex_lock(&stream_lock);int faded=fading&&fade_played>=FADE_STEPS*(song.part[0].info.rate/10u)+fade_ahead;mutex_unlock(&stream_lock);return faded;
 }
 /* A song from each part's place, or from one sample of the song for every part
@@ -694,13 +708,91 @@ static void *open_thread(void *unused) {
 #if DC_MUSIC_PRIO
     /* TONGARA-EXTRAS: a failed open (a disc read that came back short) is tried once more before the song is lost */
     for(unsigned tries=0;tries<2u;tries++)
-        if(open_music(asked.path,asked.has_place?&asked.place:NULL,asked.sample,asked.has_old?&asked.old:NULL)) break;
+        if(open_music(asked.path,asked.has_place?&asked.place:NULL,asked.sample,asked.has_old?&asked.old:NULL)) {__asm__ volatile("":::"memory");opening=0;return NULL;}
 #else
-    open_music(asked.path,asked.has_place?&asked.place:NULL,asked.sample,asked.has_old?&asked.old:NULL);
+    if(open_music(asked.path,asked.has_place?&asked.place:NULL,asked.sample,asked.has_old?&asked.old:NULL)) {__asm__ volatile("":::"memory");opening=0;return NULL;}
 #endif
-    __asm__ volatile("":::"memory");opening=0;return NULL;
+    lost_ms=(uint32_t)timer_ms_gettime64();__asm__ volatile("":::"memory");lost=1;return NULL;
 }
-static void wait_open(void) {if(opener) {thd_join(opener,NULL);opener=NULL;}}
+static void join_opener(void) {if(opener) {thd_join(opener,NULL);opener=NULL;}}
+static void wait_open(void) {join_opener();if(lost) lost=lost_paused=opening=0;stopping=0;}
+/* TONGARA-EXTRAS: stopping a song waits for its reader, which may be in the middle of a read off the disc: on the game's
+   thread that held a frame up, seen as the big ring's white flash began. Another thread waits instead; the sound stops
+   as soon as it did, and every call that needs it over waits for it (wait_open). */
+static void *stop_thread(void *unused) {
+    (void)unused;stop_stream();fading=0;
+#if S3K_MUSIC_FADE_IN
+    fading_in=0;
+#endif
+    __asm__ volatile("":::"memory");stopping=2;return NULL;
+}
+static int stop_later(void) {   /* 0: nothing plays, or no thread: stopped here */
+    if(hnd==SND_STREAM_INVALID||!worker) return 0;
+    stopping=1;opener=thd_create(false,stop_thread,NULL);
+    if(!opener) {stopping=0;return 0;}
+#if DC_MUSIC_PRIO
+    thd_set_prio(opener,MUSIC_PRIO(1));thd_set_prio(worker,MUSIC_PRIO(1));   /* (what the reader has left to do comes first, as before) */
+#endif
+    return 1;
+}
+static int start_opener(void) {
+#if DC_MUSIC_PRIO
+    opened_at=timer_us_gettime64();music_up=0;set_thread=NULL;
+#elif defined(DC_MUSIC_LOG)
+    opened_at=timer_us_gettime64();
+#endif
+    opening=1;opener=thd_create(false,open_thread,NULL);
+    if(!opener) return 0;
+#ifdef DC_LATE_LOG
+    thd_set_label(opener,"mopn");   /* TEST ONLY */
+#endif
+#if DC_MUSIC_PRIO
+    thd_set_prio(opener,MUSIC_PRIO(0));   /* TONGARA-EXTRAS */
+#endif
+    return 1;
+}
+/* TONGARA-EXTRAS: once a frame: a song whose open failed is opened again, five times a second, until it plays or
+   another is asked for. It was left silent, with nothing to start it, until the next song. */
+static void open_again(void) {
+    if(!lost||lost_paused||(uint32_t)timer_ms_gettime64()-lost_ms<200u) return;
+    if(fading) {wait_open();return;}   /* faded out before it was ever heard */
+    join_opener();lost=0;
+    dbgio_printf("S3K-C music: %s did not open; asked for again\n",asked.path);
+    if(!start_opener()) {lost_ms=(uint32_t)timer_ms_gettime64();lost=1;}
+}
+/* TONGARA-EXTRAS: the disc's songs, listed once. A look on the disc for each song asked for held the game up while the
+   drive was busy with a read, and a look that failed left the song out. A number stands for each name; one not in the
+   list is still looked for on the disc. */
+#define SONG_FILES 512u
+static uint32_t name_number(const char *name) {
+    uint32_t n=2166136261u;
+    for(;*name;name++) n=(n^(uint32_t)(*name>='A'&&*name<='Z'?*name+32:*name))*16777619u;
+    return n;
+}
+static int opens(const char *path) {
+    file_t f=FILEHND_INVALID;for(unsigned tries=0;tries<3u&&f==FILEHND_INVALID;tries++) f=fs_open(path,O_RDONLY);
+    if(f==FILEHND_INVALID) return 0;
+    fs_close(f);return 1;
+}
+int s3k_music_stream_there(const char *path) {
+#if !S3K_DCLOAD
+    static uint32_t *files;static unsigned count,listed;
+    const char *name=strrchr(path,'/');
+    if(!listed&&name) {
+        char folder[160];snprintf(folder,sizeof folder,"%.*s",(int)(name-path),path);
+        file_t d=fs_open(folder,O_RDONLY|O_DIR);
+        if(d!=FILEHND_INVALID) {
+            files=malloc(SONG_FILES*sizeof *files);
+            for(dirent_t *e;files&&count<SONG_FILES&&(e=fs_readdir(d))!=NULL;) files[count++]=name_number(e->name);
+            fs_close(d);
+        }
+        listed=1;
+        dbgio_printf("S3K-C music: %u names in %s\n",count,folder);
+    }
+    if(name) for(unsigned i=0;i<count;i++) if(files[i]==name_number(name+1)) return 1;
+#endif
+    return opens(path);
+}
 static int open_later(const char *path,const S3kMusicPlace *place,uint32_t sample,const Song *old) {
 #ifdef DC_LATE_LOG
     uint64_t t0=timer_us_gettime64();   /* TEST ONLY */
@@ -709,25 +801,13 @@ static int open_later(const char *path,const S3kMusicPlace *place,uint32_t sampl
 #ifdef DC_LATE_LOG
     uint64_t t1=timer_us_gettime64();   /* TEST ONLY */
 #endif
-    file_t f=fs_open(path,O_RDONLY);if(f==FILEHND_INVALID) return 0;fs_close(f);   /* (a missing file is still told at once) */
+    if(!s3k_music_stream_there(path)) return 0;   /* (a missing file is still told at once) */
 #ifdef DC_LATE_LOG
     {unsigned a=(unsigned)(t1-t0),c=(unsigned)(timer_us_gettime64()-t1);if(a>s3k_lt_max[2])s3k_lt_max[2]=a;if(c>s3k_lt_max[3])s3k_lt_max[3]=c;s3k_lt_maxnew=1;}   /* TEST ONLY */
 #endif
     snprintf(asked.path,sizeof asked.path,"%s",path);asked.has_place=place!=NULL;if(place) asked.place=*place;
     asked.sample=sample;asked.has_old=old!=NULL;if(old) asked.old=*old;
-#if DC_MUSIC_PRIO
-    opened_at=timer_us_gettime64();music_up=0;
-#elif defined(DC_MUSIC_LOG)
-    opened_at=timer_us_gettime64();
-#endif
-    opening=1;opener=thd_create(false,open_thread,NULL);
-#ifdef DC_LATE_LOG
-    if(opener) thd_set_label(opener,"mopn");   /* TEST ONLY */
-#endif
-    if(!opener) {opening=0;return open_music(path,place,sample,old);}
-#if DC_MUSIC_PRIO
-    thd_set_prio(opener,MUSIC_PRIO(0));   /* TONGARA-EXTRAS */
-#endif
+    if(!start_opener()) {opening=0;return open_music(path,place,sample,old);}
     return 1;
 }
 #ifdef DC_PC_SAMPLER
@@ -737,6 +817,7 @@ kthread_t *s3k_music_threads(int which) {return which?opener:worker;}   /* TEST 
 #else
 #define OPEN_MUSIC open_music
 static void wait_open(void) {}
+static int stop_later(void) {return 0;}
 #endif
 #if S3K_MUSIC_FADE_IN   /* TONGARA-EXTRAS: a new song starts its fade in, or ends one going */
 int s3k_music_stream_open_at(const char *path,uint32_t sample) {fading=0;fade_in_played=0;fading_in=fade_in_next;return OPEN_MUSIC(path,0,sample,NULL);}
@@ -752,12 +833,20 @@ static int reopen(const char *path) {
 }
 /* Playing: the worker switches without a break. Paused or stopped: reopened. */
 int s3k_music_stream_switch(const char *path) {
+#if DC_MUSIC_OPEN_ASYNC
+    join_opener();
+    if(lost) {snprintf(asked.path,sizeof asked.path,"%s",path);return 1;}   /* TONGARA-EXTRAS: still owed: this file, then */
+#endif
     wait_open();
     if(hnd==SND_STREAM_INVALID||paused||!running) return reopen(path);
     mutex_lock(&stream_lock);snprintf(switch_path,sizeof switch_path,"%s",path);switch_wanted=1;mutex_unlock(&stream_lock);
     return 1;
 }
 void s3k_music_stream_pause(int pause) {
+#if DC_MUSIC_OPEN_ASYNC
+    join_opener();
+    if(lost) {lost_paused=pause;return;}   /* TONGARA-EXTRAS: still owed after the pause */
+#endif
     wait_open();
     if(hnd==SND_STREAM_INVALID||paused==(unsigned)!!pause) return;
     if(pause) {
@@ -772,7 +861,7 @@ void s3k_music_stream_pause(int pause) {
         char path[160];snprintf(path,sizeof path,"%s",current_path);OPEN_MUSIC(path,&place,0,NULL);
     }
 }
-void s3k_music_stream_volume(unsigned v) {volume=v>255?255:v;if(hnd!=SND_STREAM_INVALID){mutex_lock(&stream_lock);snd_stream_volume(hnd,volume);mutex_unlock(&stream_lock);}}
+void s3k_music_stream_volume(unsigned v) {volume=v>255?255:v;if(!stopping&&hnd!=SND_STREAM_INVALID){mutex_lock(&stream_lock);snd_stream_volume(hnd,volume);mutex_unlock(&stream_lock);}}
 /* Playback is serviced by the worker, independently of game frame rate. A
  * switch to a file at another rate needs the stream restarted, from here. */
 #if DC_MUSIC_PRIO
@@ -780,7 +869,7 @@ void s3k_music_stream_volume(unsigned v) {volume=v>255?255:v;if(hnd!=SND_STREAM_
    is gone while it sets them): the song's threads ahead of the game's while it is behind (DC_MUSIC_PRIO). The opener
    takes the reader it makes ahead with it. */
 static void music_need(void) {
-    static kthread_t *set_thread;static int set_up;
+    if(lost||stopping) return;   /* its thread is over, or not this one's to set */
     unsigned lead=write_pos-read_pos;int up=music_up;
 #if DC_MUSIC_OPEN_ASYNC
     if(opening) up=timer_us_gettime64()-opened_at>250000u;
@@ -802,6 +891,11 @@ static void music_need(void) {
 }
 #endif
 void s3k_music_stream_poll(void) {
+#if DC_MUSIC_OPEN_ASYNC
+    if(stopping) {if(stopping==2) wait_open();return;}   /* TONGARA-EXTRAS */
+    open_again();   /* TONGARA-EXTRAS */
+    if(!opening&&running&&io_error) {char path[160];snprintf(path,sizeof path,"%s",current_path);reopen(path);}   /* (a read that failed just as the song started) */
+#endif
     if(reopen_wanted) {char path[160];snprintf(path,sizeof path,"%s",switch_path);reopen_wanted=0;reopen(path);}
 #ifdef DC_MUSIC_LOG
     {static int started;if(!started){started=1;kthread_t *w=thd_create(true,mlog_writer,NULL);if(w)thd_set_prio(w,PRIO_DEFAULT+5);}

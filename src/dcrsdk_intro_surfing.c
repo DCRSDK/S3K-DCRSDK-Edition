@@ -254,7 +254,10 @@ static S3kResult decode_splash(const S3kMemory *memory)
     const uint8_t *art;
     size_t used, written;
     TRY(s3k_rom_slice(&memory->rom, SPLASH_ART, SPLASH_ART_BYTES, &art));
-    TRY(s3k_nemesis(art, SPLASH_ART_BYTES, splash_tiles, sizeof splash_tiles, &used, &written));
+    dcrsdk_cpu_uncounted(1);             /* all at once, which the console never does: not counted as its time */
+    S3kResult result = s3k_nemesis(art, SPLASH_ART_BYTES, splash_tiles, sizeof splash_tiles, &used, &written);
+    dcrsdk_cpu_uncounted(0);
+    TRY(result);
     splash_decoded = 1;
     return S3K_OK;
 }

@@ -33,7 +33,10 @@ static S3kResult load_egg_robo_head(const S3kMemory *memory)
     size_t available = memory->rom.size - S3K_ROM_ARTKOSM_EGGROBOHEAD, used, written;
     const uint8_t *packed;
     TRY(s3k_rom_slice(&memory->rom, S3K_ROM_ARTKOSM_EGGROBOHEAD, available, &packed));
-    TRY(s3k_kosinski_moduled(packed, available, egg_robo_head, sizeof egg_robo_head, &used, &written));
+    dcrsdk_cpu_uncounted(1);             /* all at once, which the console never does: not counted as its time */
+    S3kResult result = s3k_kosinski_moduled(packed, available, egg_robo_head, sizeof egg_robo_head, &used, &written);
+    dcrsdk_cpu_uncounted(0);
+    TRY(result);
     egg_robo_head_loaded = written == sizeof egg_robo_head;
     return egg_robo_head_loaded ? S3K_OK : S3K_BAD_STREAM;
 }

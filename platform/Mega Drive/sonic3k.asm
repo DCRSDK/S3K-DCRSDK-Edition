@@ -8121,9 +8121,7 @@ loc_6268:
 loc_62B6:
 	if DCRSDK_Edition
 		jsr	(DCRSDK_KnucklesWanted).l
-		bne.s	.card
-		jsr	(DCRSDK_KnucklesArt).l
-		bra.s	loc_62CC			; no title card until his opening ends
+		beq.s	loc_62CC			; no title card until his opening ends
 
 .card:
 		jsr	(DCRSDK_EndingChosen).l
@@ -8149,6 +8147,13 @@ loc_62CC:
 		bne.s	loc_62CC
 
 loc_62FE:
+	if DCRSDK_Edition
+		jsr	(DCRSDK_KnucklesWanted).l
+		bne.s	.notknuckles
+		jsr	(DCRSDK_KnucklesArt).l		; now the screen before has gone, its sprites too
+
+.notknuckles:
+	endif
 		clr.b	(Act3_flag).w
 		move	#$2700,sr
 		jsr	(HUD_DrawInitial).l
@@ -8160,6 +8165,12 @@ loc_6310:
 		jsr	(Get_LevelSizeStart).l
 		jsr	(DeformBgLayer).l
 	if DCRSDK_Edition
+		jsr	(DCRSDK_KnucklesWanted).l
+		bne.s	.dark
+		move.w	#$202F,(Palette_fade_info).w	; his view is past where act 1's events put the
+		jsr	(Pal_FillBlack).l		; level's colours on: dark until its fade in
+
+.dark:
 		jsr	(DCRSDK_EndingChosen).l
 		beq.s	.loaded
 	endif

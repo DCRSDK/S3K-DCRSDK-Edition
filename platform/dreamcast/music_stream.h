@@ -3,6 +3,7 @@
 #define S3K_MUSIC_STREAM_H
 #include "music_format.h"
 int s3k_music_stream_open(const char *path);
+int s3k_music_stream_there(const char *path);   /* TONGARA-EXTRAS: whether the disc has that song */
 int s3k_music_stream_open_at(const char *path,uint32_t sample);   /* every part from this sample of the song */
 int s3k_music_stream_open_place(const char *path,const S3kMusicPlace *place);   /* each part from its own place */
 int s3k_music_stream_switch(const char *path);

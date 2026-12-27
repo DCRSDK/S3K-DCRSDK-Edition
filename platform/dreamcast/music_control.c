@@ -9,6 +9,9 @@ static unsigned requested_id,current_id,current_tempo,saved_id,saved_tempo,reset
 static S3kMusicPlace saved_place;   /* every part's place in the song the 1-up stopped */
 static unsigned fade,paused,volume=255;
 static uint8_t *mailbox;
+/* TONGARA-EXTRAS: a song whose file could not be found on the disc this time: looked for again until it is, or another
+   song or a stop is asked for */
+static unsigned owed_id,owed_tempo,owed_placed,owed_frames;static S3kMusicPlace owed_place;
 /* DCRSDK Edition SOUNDTRACK (src/dcrsdk_soundtrack.c): each chosen version of a song is
    read from one table, dcrsdk_soundtrack_place(), by its bank. Sonic 3's versions (banks
    $58-$5B) have their own assets, <id>-s3-<tempo>.s3p; song $26's slot also carries the three
@@ -49,7 +52,9 @@ static int begin(unsigned id,unsigned tempo,const S3kMusicPlace *place,int map) 
     char path[96];asset_path(path,id,tempo);
     int ok=map?s3k_music_stream_switch(path):s3k_music_stream_open_place(path,place);
     if(!ok&&tempo) {asset_path(path,id,0);ok=s3k_music_stream_open_place(path,place);tempo=0;}
-    if(!ok) {dbgio_printf("S3K-C music: asset missing/invalid %02x/%02x; software fallback\n",id,tempo);software=1;reset_driver=1;current_id=0;return 0;}
+    if(!ok) {dbgio_printf("S3K-C music: asset missing/invalid %02x/%02x; software fallback\n",id,tempo);software=1;reset_driver=1;current_id=0;
+        owed_id=id;owed_tempo=tempo;owed_placed=place!=NULL;if(place&&place!=&owed_place) owed_place=*place;owed_frames=15;return 0;}
+    owed_id=0;
     if(software) reset_driver=1;
     software=0;current_id=id;current_tempo=tempo;volume=255;
     if(!map)fade=0;   /* a tempo switch keeps a fade going */
@@ -57,6 +62,7 @@ static int begin(unsigned id,unsigned tempo,const S3kMusicPlace *place,int map) 
 }
 static int request(unsigned id) {
     if(id==0xe1) {
+        owed_id=0;
         /* The stream fades as the game's driver does, and keeps time while the
            game is busy, so the menu song also fades through the save's wait. */
         /* Asked for again in a fade (a demo's end, then the title screen), it goes on from where it is. */
@@ -65,7 +71,7 @@ static int request(unsigned id) {
     }
     if(id==0xe0||id==0xe2||(id>=0xe6&&id!=0xff)) {
         s3k_fall_sound_stop();   /* TONGARA-EXTRAS */
-        s3k_music_stream_stop();current_id=saved_id=0;fade=0;software=0;mailbox[0x1c08]=0;mailbox[0x1c2f]=0;return 0; /* also stop live effects */
+        owed_id=0;s3k_music_stream_stop();current_id=saved_id=0;fade=0;software=0;mailbox[0x1c08]=0;mailbox[0x1c2f]=0;return 0; /* also stop live effects */
     }
     if(!((id>0&&id<0x33)||id==0xdc||id==0xff)) return 0;
     s3k_fall_sound_stop();   /* TONGARA-EXTRAS */
@@ -122,7 +128,7 @@ int s3k_platform_fall_sound(int on) {
 void s3k_music_control_reset(void) {
     s3k_fall_sound_stop();   /* TONGARA-EXTRAS */
     s3k_music_stream_pause(0);s3k_music_stream_stop();
-    requested_id=current_id=current_tempo=saved_id=saved_tempo=reset_driver=software=0;
+    requested_id=current_id=current_tempo=saved_id=saved_tempo=reset_driver=software=owed_id=0;
     fade=paused=0;volume=255;variant=saved_variant=0;asset_id=saved_asset_id=0;
 }
 int s3k_music_control_take_reset(void) {unsigned r=reset_driver;reset_driver=0;return (int)r;}
@@ -135,12 +141,12 @@ int s3k_music_control_frame(uint8_t *z80) {
     for(unsigned i=0;i<3;i++) {
         unsigned id=z80[0x1c0a+i];if(id&&request(id)) z80[0x1c0a+i]=0;
     }
+    if(owed_id&&!paused&&!--owed_frames) begin(owed_id,owed_tempo,owed_placed?&owed_place:NULL,0);   /* TONGARA-EXTRAS */
     unsigned tempo=z80[0x1c08];
     if(!software&&current_id&&current_id!=0x2a&&current_id!=0xff&&tempo!=current_tempo) {
         char path[96];asset_path(path,current_id,tempo);
         /* Only switch if a matching generated tempo variant exists. */
-        file_t test=fs_open(path,O_RDONLY);
-        if(test!=FILEHND_INVALID) {fs_close(test);begin(current_id,tempo,NULL,1);}
+        if(s3k_music_stream_there(path)) begin(current_id,tempo,NULL,1);   /* TONGARA-EXTRAS: (was an open and a close) */
         else {dbgio_printf("S3K-C music: tempo variant %02x/%02x unavailable\n",current_id,tempo);current_tempo=tempo;}
     }
     if(fade&&current_id&&s3k_music_stream_faded()) {s3k_music_stream_stop();current_id=0;fade=0;}

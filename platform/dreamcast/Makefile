@@ -207,6 +207,9 @@ OBJS += $(PVRPRESENT)
 endif
 ifneq ($(MUSIC),0)
 OBJS += $(OBJ_DIR)/music_stream.o $(OBJ_DIR)/music_control.o $(OBJ_DIR)/fall_sound.o
+# TONGARA-EXTRAS: every search of the disc, one at a time (disc_open.c)
+OBJS += $(OBJ_DIR)/disc_open.o
+OBJEXTRA += -Wl,--wrap=fs_open
 endif
 
 # -fno-builtin-sincos: several src/*.c files define a static "sincos"; without this GCC warns about a
@@ -271,8 +274,8 @@ rm-elf:
 	-rm -f s3k-dc*.elf
 
 # TONGARA-EXTRAS: room before KallistiOS's code: see tail_pad.s (0: none, the link as it was)
-TAIL_PAD ?= 15944
-DATA_PAD ?= 600
+TAIL_PAD ?= 9548
+DATA_PAD ?= 252
 ifneq ($(TAIL_PAD),0)
 TAIL_OBJ = $(OBJ_DIR)/tail_pad.o
 TAIL_LINK = $(TAIL_OBJ) -Wl,-u,_dc_tail_pad

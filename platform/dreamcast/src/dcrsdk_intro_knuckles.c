@@ -280,7 +280,8 @@ static S3kResult lend_palette_line(S3kMemory *memory)
 {
     const uint8_t *bomb;
     TRY(s3k_rom_slice(&memory->rom, MO_Pal_SKIntroBomb, PALETTE_LINE_BYTES, &bomb));
-    memcpy(scene.saved_palette, RAM(memory, BOMB_PALETTE), PALETTE_LINE_BYTES);
+    /* the colours the level will fade in to: the ones on show are still dark here (src/level_run.c) */
+    memcpy(scene.saved_palette, RAM(memory, TARGET_BOMB_PALETTE), PALETTE_LINE_BYTES);
     memcpy(RAM(memory, TARGET_BOMB_PALETTE), bomb, PALETTE_LINE_BYTES);
     memcpy(RAM(memory, BOMB_PALETTE), bomb, PALETTE_LINE_BYTES);
     return S3K_OK;

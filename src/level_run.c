@@ -590,11 +590,7 @@ level:
         if (dcrsdk_knuckles_scene()) card=0;                                       /* TONGARA-EXTRAS: nor has Knuckles' ending one */
 #endif
 #if S3K_TONGARA_EXTRAS
-        if (!zone && dcrsdk_knuckles_intro_wanted(m)) {                           /* TONGARA-EXTRAS: Knuckles intro */
-            TRY(nem_to_vram(v,(uint16_t)S3K_LEVEL_ART_TILE_ANIMALS1,S3K_ROM_ART_NEM_SQUIRREL));
-            TRY(nem_to_vram(v,(uint16_t)S3K_LEVEL_ART_TILE_ANIMALS2,S3K_ROM_ART_NEM_CHICKEN));
-            card=0;
-        }
+        if (!zone && dcrsdk_knuckles_intro_wanted(m)) card=0;                     /* TONGARA-EXTRAS: Knuckles intro */
 #endif
         if (card) {                                                                 /* TONGARA-EXTRAS: 68000 time */
             cpu_time(16,zone==0x1701u?10:8);                                        /* TONGARA-EXTRAS: 68000 time: cmpi.w, beq.s */
@@ -632,6 +628,12 @@ level:
                 TRY(process_sprites(h));TRY(s3k_render_sprite_queue(m));
                 TRY(s3k_nem_queue_init(m));TRY(s3k_kos_module_queue_process(m));
             }
+            if (!dcrsdk_knuckles_scene()) {
+                /* The animals' art last: at the console's speed it takes 3 frames, and before the first of the
+                 * frames above they still showed the sprites of the screen before (the data select's box). */
+                TRY(nem_to_vram(v,(uint16_t)S3K_LEVEL_ART_TILE_ANIMALS1,S3K_ROM_ART_NEM_SQUIRREL));
+                TRY(nem_to_vram(v,(uint16_t)S3K_LEVEL_ART_TILE_ANIMALS2,S3K_ROM_ART_NEM_CHICKEN));
+            }
         }
 #endif
         cpu_time(16,16);                                                            /* TONGARA-EXTRAS: 68000 time: clr.b, move #$2700,sr */
@@ -648,6 +650,11 @@ level:
     TRY(s3k_get_level_size_start(m));
     cpu_time(20);                                                                   /* TONGARA-EXTRAS: 68000 time: jsr DeformBgLayer */
     TRY(s3k_deform_bg_layer(m));
+#if S3K_TONGARA_EXTRAS
+    if (dcrsdk_knuckles_intro_wanted(m)) {                                          /* TONGARA-EXTRAS: Knuckles intro: its view is past where Act 1's */
+        s3k_put16(RAM(m,S3K_RAM_FADE_INFO),0x2030u-1u);TRY(s3k_pal_fill_black(m)); /* events put the level's colours on: dark until its fade in */
+    }
+#endif
     cpu_time(18);                                                                   /* TONGARA-EXTRAS: 68000 time: bsr.w LoadLevelLoadBlock */
     TRY(s3k_load_level_load_block(h));
     cpu_time(20);                                                                   /* TONGARA-EXTRAS: 68000 time: jsr LoadLevelLoadBlock2 */
