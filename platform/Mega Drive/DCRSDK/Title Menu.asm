@@ -93,7 +93,7 @@ Obj_DCRSDKTitleSelection_Main:
 		bne.s	.menu
 		cmpi.l	#Obj_TitleBanner_Main,(Player_1).w	; not until the banner is still
 		beq.s	.hidden
-		bsr.s	DCRSDK_PressStartFlash
+		bsr.s	DCRSDK_PressStartFlash		; (the prototype's: as soon as Sonic is there)
 		bne.s	.hidden
 		moveq	#5,d2
 		bra.s	.frame
@@ -359,7 +359,7 @@ DEMO_SONIC3 =	1				; OPT_DEMOS values
 DEMO_SK =	2
 DEMO_S3_1103 =	3
 DEMO_FIRST_SK =	3
-DEMO_1103_FRAMES = 320+540			; the prototype's is 540, and starts on the surfboard
+DEMO_1103_FRAMES = 320+4500			; the prototype's 4500, and the Tornado, which only ours has first
 
 DCRSDK_FirstDemo:
 		move.w	(Next_demo_number).w,d0
@@ -416,8 +416,8 @@ DCRSDK_NextDemo:
 ; End of function DCRSDK_NextDemo
 
 ; =============== S U B R O U T I N E =======================================
-; As a demo starts: Demo_mode_flag is 2, not 1, for the Sonic 3 prototype 1103's. It is
-; Angel Island's surfboard opening, and is over before there are any buttons to play back.
+; As a demo starts: Demo_mode_flag is 2, not 1, for the Sonic 3 prototype 1103's: Angel
+; Island from the surfboard on, until Sonic is lost at the spikes.
 
 DCRSDK_DemoStart:
 		move.w	#1,(Demo_mode_flag).w
@@ -428,3 +428,7 @@ DCRSDK_DemoStart:
 .done:
 		rts
 ; End of function DCRSDK_DemoStart
+
+; Its buttons: frames less one, and the buttons held for them (src/dcrsdk_demo_1103.inc)
+DemoDat_1103:	binclude "DCRSDK/Demo 1103.bin"
+		even

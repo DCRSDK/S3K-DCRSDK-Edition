@@ -50,7 +50,7 @@ static const uint16_t text_palette[16] = { 0, 0xeee, 0x444, 0x0ee, 0x046, 0xea6,
 typedef struct { uint8_t y, colour; const char *text; } CreditLine;
 static const CreditLine credit_lines[] = {
     { 8, WHITE, "SONIC THE HEDGEHOG 3 & KNUCKLES" },
-    { 16, WHITE, "DCRSDK EDITION V1.0.1 (2026.12.26)" },
+    { 16, WHITE, "DCRSDK EDITION V1.0.1 (2026.12.27)" },
     { 36, BLUE, PORT_NAME " PORT CREDITS" },
     { 56, YELLOW, "PROJECT LEAD" },
     { 64, WHITE, "DCRSDK" },

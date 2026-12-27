@@ -1237,9 +1237,13 @@ void dcrsdk_cpu_mask(int on)
     split_unmask();
 }
 
+static void late_mail_hide(void);
+
 unsigned dcrsdk_cpu_masked_frames(void)
 {
     unsigned frames = masked.frames;
+    if (frames && lag.seen && !lag.routine)
+        late_mail_hide();                          /* a request made after them is not theirs to take */
     masked.frames = 0;
     return frames;
 }
@@ -1962,9 +1966,12 @@ static int late_mail_ends(void)
     return 1;
 }
 
-/* The lag V-int starts: the mailbox goes back to what it was before them. */
+/* The lag V-int starts, or the frames that went by before it with interrupts masked are
+ * shown: the mailbox goes back to what it was before them. */
 static void late_mail_hide(void)
 {
+    if (late_mail.hidden)                          /* still kept back from the lag V-int before (below) */
+        return;
     if (!late_mail.count || late_mail.lag_at != lag.at || !mailbox.audio) {
         late_mail.count = 0;
         return;
@@ -1975,7 +1982,9 @@ static void late_mail_hide(void)
 }
 
 /* After the lag frame is made: each written again at its own time, as the main loop's
- * writes always are (shown to a call still using the mailbox then, else left for the next). */
+ * writes always are (shown to a call still using the mailbox then, else left for the next).
+ * A long load runs past many V-ints, and its song is asked for near its end: those made
+ * after the next lag V-int too stay back for that one's frame. */
 void dcrsdk_cpu_lag_mail(void)
 {
     if (!late_mail.hidden || !mailbox.audio) {
@@ -1983,7 +1992,10 @@ void dcrsdk_cpu_lag_mail(void)
         return;
     }
     late_mail.hidden = 0;
-    for (unsigned k = 0; k < late_mail.count; k++) {
+    unsigned given = 0;
+    for (unsigned k = 0; k < late_mail.count; k++, given++) {
+        if (lag.seen && !lag.routine && late_mail.at[k] > lag.at)
+            break;                                 /* (in time order: so are the rest) */
         hold.start = late_mail.at[k];
         mailbox_show();
         for (unsigned i = 0; i < MAILBOX_BYTES; i++)
@@ -1991,7 +2003,14 @@ void dcrsdk_cpu_lag_mail(void)
                 mailbox.audio->driver.z80[mailbox_byte[i]] = late_mail.after[k][i];
         mailbox_take();
     }
-    late_mail.count = 0;
+    late_mail.count -= given;
+    if (!late_mail.count)
+        return;
+    memmove(late_mail.at, late_mail.at + given, late_mail.count * sizeof late_mail.at[0]);
+    memmove(late_mail.before, late_mail.before + given, late_mail.count * sizeof late_mail.before[0]);
+    memmove(late_mail.after, late_mail.after + given, late_mail.count * sizeof late_mail.after[0]);
+    late_mail.lag_at = lag.at;
+    late_mail.hidden = 1;
 }
 
 /* An interrupt taken at 'taken' (the frames' time): where its exception and the jmp at its
@@ -3470,6 +3489,10 @@ static void route_request(uint8_t value, uint8_t *music, uint8_t *effects)
     *music = value;
     if ((value < 0x33u && value != 0x2au) || value == 0xdcu || (value >= 0xe0u && value != 0xe1u && value != 0xe5u))
         *effects = (value == 0xe3u || value == 0xe4u) ? value : 0xe2u;
+#if DCRSDK_CREDITS_SCREEN
+    if (value < 0x33u && dcrsdk_song_over_effects)
+        *effects = 0;
+#endif
 }
 
 /* The song tables as the console's driver has them, into a copy's RAM, so a song's entry

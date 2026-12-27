@@ -255,7 +255,7 @@ static S3kResult sega_screen(S3kGameHost *host)
 
 /* ---- The title ------------------------------------------------------------------------------------------ */
 #define BANNER_ART 0x8000u
-#define TEXT_ART 0xd000u                 /* the menu's words, once the banner is still: its plane is there until then */
+#define TEXT_ART DCRSDK_TITLE_1103_TEXT  /* the credit's letters and the menu's words, clear of the pictures */
 
 /* The banner's rise (TitleBanner_Raise): it falls towards its place faster and faster, and at each turn at half the speed */
 typedef struct { int32_t place; int16_t speed; int side; } Banner;
@@ -298,8 +298,7 @@ static S3kResult menu_draw(void *user, S3kObject *object) { return draw(&((Menu 
 static S3kResult menu_sound(void *user, uint8_t value) { return sound(((Menu *)user)->host, value); }
 
 /* (C) 1994 SEGA and 2026 DCRSDK, where the game's own title has them. The prototype has neither. */
-#define CREDIT_VRAM 0x4000u              /* letters of its own, clear of the pictures: it is there from the first frame */
-#define CREDIT_ART (0xa000u | CREDIT_VRAM / 32u)   /* in front, palette line 1: the game's title's line 3 */
+#define CREDIT_ART (0xa000u | TEXT_ART / 32u)   /* in front, palette line 1: the game's title's line 3 */
 #define CREDIT_X 0x158u
 #define CREDIT_Y 0x14cu
 static S3kResult no_draw(void *user, S3kObject *object) { (void)user;(void)object;return S3K_OK; }
@@ -321,8 +320,8 @@ static S3kResult credit_begin(S3kVdp *vdp)
     const uint8_t *data;
     TRY(s3k_rom_slice(&vdp->memory->rom, S3K_ROM_TITLE_FINAL_PAL + 64u, 64, &data));
     palette(vdp->memory, 0, data, 2);
-    TRY(letters_to_vram(vdp, CREDIT_VRAM));
-    return dcrsdk_title_credit_load(vdp, CREDIT_VRAM);
+    TRY(letters_to_vram(vdp, TEXT_ART));
+    return dcrsdk_title_credit_load(vdp, TEXT_ART);
 }
 
 static S3kResult credit_step(S3kMemory *memory)
@@ -333,18 +332,6 @@ static S3kResult credit_step(S3kMemory *memory)
     TRY(s3k_title_label_init(memory, &object, 2, no_draw, NULL));
     s3k_put16(object.bytes + 10, CREDIT_ART);
     return draw(&drawn, &object);
-}
-
-/* The menu's words in video memory */
-static S3kResult menu_begin(S3kGameHost *host)
-{
-    S3kVdp *vdp = host->vdp;
-    S3kMemory *memory = vdp->memory;
-    TRY(letters_to_vram(vdp, TEXT_ART));
-    TRY(dcrsdk_title_screen_setup(vdp));
-    dcrsdk_title_menu_line(0);
-    s3k_put32(RAM(memory, S3K_RAM_RESERVED_3), 1);     /* the banner is still (dcrsdk_title_menu_draw) */
-    return S3K_OK;
 }
 
 static S3kResult menu_step(S3kGameHost *host, int first)
@@ -370,7 +357,7 @@ S3kResult dcrsdk_title_1103_screen(S3kGameHost *host)
     S3kMemory *memory = vdp->memory;
     Banner banner = { -96 * 65536, 0x400, 0 };
     size_t used, bytes;
-    int still = 0;
+    int still = 0, first = 1;
     TRY(sega_screen(host));
     TRY(s3k_pal_fade_out(memory, S3K_FADE_TO_BLACK, s3k_game_wait_vsync, host));
     TRY(begin(host, setup, sizeof setup / sizeof *setup));
@@ -387,6 +374,9 @@ S3kResult dcrsdk_title_1103_screen(S3kGameHost *host)
     palette(memory, 2, sonic_palette, 1);
     palette(memory, 3, banner_palette, 1);
     TRY(credit_begin(vdp));
+    TRY(dcrsdk_title_screen_setup(vdp));
+    dcrsdk_title_menu_line(0);
+    s3k_put32(RAM(memory, S3K_RAM_RESERVED_3), 1);     /* PRESS START shows as soon as Sonic does (dcrsdk_title_menu_draw) */
     s3k_put16(RAM(memory, S3K_RAM_TITLE_FRAME), 12);   /* past the game's own title's pictures: the planes stay as set above */
     s3k_put16(RAM(memory, S3K_RAM_V_SCROLL_VALUE), (uint16_t)-96);
 #if DCRSDK_TITLE_BACK
@@ -408,12 +398,9 @@ S3kResult dcrsdk_title_1103_screen(S3kGameHost *host)
         if (!still) {
             still = banner_step(&banner);
             s3k_put16(RAM(memory, S3K_RAM_V_SCROLL_VALUE), (uint16_t)(banner.place >> 16));
-            if (still) {
-                TRY(menu_begin(host));
-                TRY(menu_step(host, 1));
-            }
-        } else
-            TRY(menu_step(host, 0));
+        }
+        TRY(menu_step(host, first));                   /* from the start, as on the game's own title */
+        first = 0;
         TRY(credit_step(memory));
         TRY(s3k_render_sprite_queue(memory));
         TRY(dcrsdk_title_credit_draw(memory, CREDIT_ART, CREDIT_X, CREDIT_Y));
@@ -422,9 +409,9 @@ S3kResult dcrsdk_title_1103_screen(S3kGameHost *host)
         if (s3k_title_back_pressed(memory))
             return s3k_title_back_chosen(host);
 #endif
+        TRY(dcrsdk_title_menu_draw(memory));
         if (!still)
             continue;
-        TRY(dcrsdk_title_menu_draw(memory));           /* not before: back from the options, its words are not loaded yet */
 #if DCRSDK_TITLE_WAITS_FOR_MUSIC
         TRY(dcrsdk_title_wait_for_music(host));
 #endif

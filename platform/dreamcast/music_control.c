@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include "music_stream.h"
 #include "music_control.h"
+#include "fall_sound.h"   /* TONGARA-EXTRAS */
 static unsigned requested_id,current_id,current_tempo,saved_id,saved_tempo,reset_driver,software;
 static S3kMusicPlace saved_place;   /* every part's place in the song the 1-up stopped */
 static unsigned fade,paused,volume=255;
@@ -58,13 +59,16 @@ static int request(unsigned id) {
     if(id==0xe1) {
         /* The stream fades as the game's driver does, and keeps time while the
            game is busy, so the menu song also fades through the save's wait. */
-        if(!software&&current_id) {fade=1;s3k_music_stream_fade();}
+        /* Asked for again in a fade (a demo's end, then the title screen), it goes on from where it is. */
+        if(!software&&current_id&&!fade) {fade=1;s3k_music_stream_fade();}
         return !software;
     }
     if(id==0xe0||id==0xe2||(id>=0xe6&&id!=0xff)) {
+        s3k_fall_sound_stop();   /* TONGARA-EXTRAS */
         s3k_music_stream_stop();current_id=saved_id=0;fade=0;software=0;mailbox[0x1c08]=0;mailbox[0x1c2f]=0;return 0; /* also stop live effects */
     }
     if(!((id>0&&id<0x33)||id==0xdc||id==0xff)) return 0;
+    s3k_fall_sound_stop();   /* TONGARA-EXTRAS */
     if(id==0x2a&&current_id&&current_id!=0x2a) {
         saved_id=current_id;saved_variant=variant;saved_asset_id=asset_id;saved_tempo=current_tempo;mailbox[0x1c2e]=(uint8_t)saved_tempo;s3k_music_stream_place(&saved_place);
     } else if(id!=0x2a) saved_id=0;
@@ -77,6 +81,9 @@ static int request(unsigned id) {
     /* Native zPlayMusic calls zStopAllSound before an ordinary song. The
        sampled path consumes that request, so explicitly reset the live SFX
        sequencer/chips too. The interrupting 1-up preserves its saved context. */
+#if DCRSDK_CREDITS_SCREEN
+    if(ok&&dcrsdk_song_over_effects)return ok;   /* TONGARA-EXTRAS: CREDITS: the first menu's warp plays on */
+#endif
     if(ok&&id!=0x2a)reset_driver=1;
     return ok;
 }
@@ -100,8 +107,20 @@ void s3k_platform_splash_sound(int on) {
     snprintf(path,sizeof path,"%s/music/splash.s3p",s3k_asset_root);
     if(s3k_music_stream_open(path)) s3k_music_stream_volume(255);
 }
+/* TONGARA-EXTRAS: the Death Egg's fall and landing (src/sk_title.c), in place of the level's song */
+int s3k_platform_fall_sound(int on) {
+    char path[96];
+    if(!on) {if(!s3k_fall_sound_fade()&&s3k_music_stream_playing()) s3k_music_stream_fade();return 1;}
+    snprintf(path,sizeof path,"%s/music/fall.s3p",s3k_asset_root);
+    if(on==2) return s3k_fall_sound_prepare(path);   /* the level's song is about to fade: that goes on under it */
+    if(s3k_fall_sound_start()) return 1;
+    s3k_music_stream_stop();current_id=saved_id=0;fade=0;
+    if(!s3k_music_stream_open(path)) return 0;
+    s3k_music_stream_volume(255);return 1;
+}
 #endif
 void s3k_music_control_reset(void) {
+    s3k_fall_sound_stop();   /* TONGARA-EXTRAS */
     s3k_music_stream_pause(0);s3k_music_stream_stop();
     requested_id=current_id=current_tempo=saved_id=saved_tempo=reset_driver=software=0;
     fade=paused=0;volume=255;variant=saved_variant=0;asset_id=saved_asset_id=0;
@@ -137,5 +156,6 @@ int s3k_music_control_frame(uint8_t *z80) {
         if(saved_id) {unsigned id=saved_id;saved_id=0;variant=saved_variant;asset_id=saved_asset_id;requested_id=id;z80[0x1c08]=(uint8_t)saved_tempo;begin(id,saved_tempo,&saved_place,0);}
 #endif
     }
+    s3k_fall_sound_frame();   /* TONGARA-EXTRAS */
     s3k_music_stream_poll();return (int)software;
 }

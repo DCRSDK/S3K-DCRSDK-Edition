@@ -102,6 +102,12 @@ the Mega Drive patch needs the 4 MB ROM. ROM hacks and `.smd` files won't work.
 - **Launch Base act 1** no longer plays the jingle meant for the end of act 2.
 - **Changing an option** makes a click, the same one on every version.
 - **LEVEL LAYOUTS and LEVEL ORDER** have shorter, clearer help in OPTIONS.
+- **The Death Egg falling on Angel Island** has Sonic Origins' own sounds, on the way down and as it lands.
+- **The prototype's title screen** has its menu as soon as Sonic is there, as the Sonic 3 & Knuckles title does, and its
+  demo now plays all the way through, as the prototype's does.
+- **CREDITS on the first menu** starts its song straight away, with the warp sound playing on over it.
+- **At the Mega Drive's speed** (the Original Edition, or **SPEED** set to HARDWARE), a song now fades for as long as it does
+  on the console before the next one starts, and on the Dreamcast the data select's warp sound plays once.
 
 The **Mega Drive version** now has everything the others have, where the console can do it. New there are all the changes
 above that suit it, and:
@@ -115,7 +121,9 @@ above that suit it, and:
 - **The DARE splash screen** with its sound, the **CREDITS** screen with its song, and the CONGRATULATIONS screen.
 - **The staff roll** has DCRSDK's own lines, and keeps time with the song you choose.
 - **The Original Edition** runs at the original's speed.
-- **The first menu** keeps its colours after a reset in the emerald room or an ending.
+- **The first menu** keeps its colours after a reset in the emerald room or an ending, and the title comes up sooner after it.
+- **On a real console**, the title screens have no stray dots, the shaded band in OPTIONS is steady from edge to edge, and
+  the splash screen's sound is louder and clearer.
 
 ### In v1.0
 

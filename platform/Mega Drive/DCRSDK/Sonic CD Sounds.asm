@@ -85,9 +85,10 @@ Sound_DeathEggNote:
 	smpsHeaderStartSong 3
 	smpsHeaderVoice     Sound_DeathEggNote_Voice
 	smpsHeaderTempoSFX  $01
-	smpsHeaderChanSFX   $02
+	smpsHeaderChanSFX   $03
 	smpsHeaderSFXChannel cFM5, Sound_DeathEggNote_FM5, $00, $05
 	smpsHeaderSFXChannel cFM4, Sound_DeathEggNote_FM4, $00, $05
+	smpsHeaderSFXChannel cPSG3, Sound_DeathEggNote_PSG3, $00, $08
 
 Sound_DeathEggNote_FM5:
 	dc.b	$E0, $80			; left
@@ -97,6 +98,11 @@ Sound_DeathEggNote_FM5:
 Sound_DeathEggNote_FM4:
 	dc.b	$E0, $40, $E1, $FC		; right, a little lower
 	dc.b	$EF, $00, $F0, $01, $01, $06, $00, $AC, $60, smpsNoAttack, $AC
+	smpsStop
+
+Sound_DeathEggNote_PSG3:				; the wind
+	smpsPSGform $E4
+	dc.b	nMaxPSG, $60, smpsNoAttack, nMaxPSG
 	smpsStop
 
 Sound_DeathEggNote_Voice:

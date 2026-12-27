@@ -503,6 +503,14 @@ void dcrsdk_cpu_uncounted(int on)
 
 static void refresh_goes_on(void);
 static void early_note(void);
+#if DC_CPU_CLOCK
+/* TONGARA-EXTRAS: Dreamcast: the time being caught up on was all before the game wrote V_int_routine (it is written just
+ * before the wait): a V-int in it had the routine from before. */
+static int routine_waits;
+#define ROUTINE_NOW (routine_waits ? routine_log.last : *vint_routine)
+#else
+#define ROUTINE_NOW (*vint_routine)
+#endif
 
 /* A V-int's own code is being counted (from its jmp to its rte): the 68000 masks the V-int
  * meanwhile, so one that asks then is taken at the rte. */
@@ -557,7 +565,7 @@ void dcrsdk_cpu_time(const unsigned *cycles, unsigned count)
             kos.keeping = 1;
             kos.steps = 0;
         }
-        if (vint_routine && *vint_routine != routine_log.last && routine_log.count < ROUTINE_CHANGES) {
+        if (vint_routine && ROUTINE_NOW != routine_log.last && routine_log.count < ROUTINE_CHANGES) {
             routine_log.last = *vint_routine;
             routine_log.at[routine_log.count] = cpu.now;
             routine_log.value[routine_log.count++] = routine_log.last;
@@ -567,7 +575,7 @@ void dcrsdk_cpu_time(const unsigned *cycles, unsigned count)
             lag.seen = 1;
             lag.at = cpu.now;
             lag.refresh = cpu.refresh_due;
-            lag.routine = *vint_routine;
+            lag.routine = ROUTINE_NOW;
             lag.back = 0;
         }
         pred_note();
@@ -588,12 +596,26 @@ void dcrsdk_cpu_time(const unsigned *cycles, unsigned count)
 #if DC_CLOCK_QUIET
 static uint32_t clock_quiet_until(void);
 #endif
+static void clock_run(unsigned left);
+
 void dcrsdk_clock_catch_up(void)
 {
-    unsigned left = dcrsdk_clock_sum;
+    const unsigned left = dcrsdk_clock_sum;
     dcrsdk_clock_sum = 0;
-    if (!dcrsdk_clock_on || uncounted)
+    if (!left || !dcrsdk_clock_on || uncounted)
         return;
+    routine_waits = 1;
+    clock_run(left);
+    routine_waits = 0;
+    if (vint_routine && *vint_routine != routine_log.last && routine_log.count < ROUTINE_CHANGES) {
+        routine_log.last = *vint_routine;
+        routine_log.at[routine_log.count] = cpu.now;
+        routine_log.value[routine_log.count++] = routine_log.last;
+    }
+}
+
+static void clock_run(unsigned left)
+{
     while (left) {
 #if DC_CLOCK_QUIET
         /* Up to the next time anything can come, only the refresh and the clock: the rest of dcrsdk_cpu_time
@@ -1339,10 +1361,14 @@ void dcrsdk_cpu_mask(int on)
     split_unmask();
 }
 
+static void late_mail_hide(void);
+
 unsigned dcrsdk_cpu_masked_frames(void)
 {
     CLOCK_CATCH_UP();
     unsigned frames = masked.frames;
+    if (frames && lag.seen && !lag.routine)
+        late_mail_hide();                          /* a request made after them is not theirs to take */
     masked.frames = 0;
     return frames;
 }
@@ -1660,7 +1686,7 @@ static uint32_t clock_quiet_until(void)
     uint32_t until = VINT_ASKS_MC;
     if (line_updates_running || line_carry.on || line_time.counting || lag.running || masked.on || !vint_routine)
         return 0;
-    if (*vint_routine != routine_log.last && routine_log.count < ROUTINE_CHANGES)
+    if (ROUTINE_NOW != routine_log.last && routine_log.count < ROUTINE_CHANGES)
         return 0;
     if (!lag.seen) {
         if (pred.count != pred.first)
@@ -2019,6 +2045,12 @@ static void mailbox_show(void)
     mailbox.showing = 1;
     for (unsigned i = 0; i < MAILBOX_BYTES; i++) {
         unsigned byte = mailbox_byte[i];
+#if DC_LIVE_ONLY
+        if (byte == S3K_Z80_TEMPO_SPEEDUP) {       /* TONGARA-EXTRAS: the speed up is music_control.c's: always as the game left it */
+            mailbox.left[i] = mailbox.shown[i] = ram[byte];
+            continue;
+        }
+#endif
         uint8_t value = mailbox.z80[byte];
         for (unsigned k = 0; k < t->sends && t->sent[k].at <= mailbox.at; k++)
             if (t->sent[k].address == byte)
@@ -2071,10 +2103,13 @@ static void mailbox_take(void)
     unsigned first = mailbox.posts;
 #if DC_LIVE_ONLY
     uint8_t for_music[3] = { 0, 0, 0 };            /* TONGARA-EXTRAS: written now, or still in the queue from before */
+    const uint8_t speed_up = d->z80[S3K_Z80_TEMPO_SPEEDUP];   /* the game's, kept through the call run again (its copy has none) */
 #endif
     for (unsigned i = 0; i < MAILBOX_BYTES; i++) {
         unsigned byte = mailbox_byte[i];
 #if DC_LIVE_ONLY
+        if (byte == S3K_Z80_TEMPO_SPEEDUP)
+            continue;
         if (music_request(byte, mailbox.left[i]))
             for_music[byte - QUEUE] = mailbox.left[i];     /* TONGARA-EXTRAS */
         if (d->z80[byte] != mailbox.shown[i] && music_request(byte, d->z80[byte]))
@@ -2096,6 +2131,7 @@ static void mailbox_take(void)
     call_again(d, &mailbox.driver, mailbox.z80);
 #if DC_LIVE_ONLY
     leave_for_music(d->z80, for_music);                       /* TONGARA-EXTRAS */
+    d->z80[S3K_Z80_TEMPO_SPEEDUP] = speed_up;
 #endif
 #if DCRSDK_SAMPLE_FILL
     fill_rerun(a, mailbox.timer, mailbox.timer == d ? &mailbox.driver : &mailbox.timing, &mailbox.driver);
@@ -2165,9 +2201,12 @@ static int late_mail_ends(void)
     return 1;
 }
 
-/* The lag V-int starts: the mailbox goes back to what it was before them. */
+/* The lag V-int starts, or the frames that went by before it with interrupts masked are
+ * shown: the mailbox goes back to what it was before them. */
 static void late_mail_hide(void)
 {
+    if (late_mail.hidden)                          /* still kept back from the lag V-int before (below) */
+        return;
     if (!late_mail.count || late_mail.lag_at != lag.at || !mailbox.audio) {
         late_mail.count = 0;
         return;
@@ -2178,7 +2217,9 @@ static void late_mail_hide(void)
 }
 
 /* After the lag frame is made: each written again at its own time, as the main loop's
- * writes always are (shown to a call still using the mailbox then, else left for the next). */
+ * writes always are (shown to a call still using the mailbox then, else left for the next).
+ * A long load runs past many V-ints, and its song is asked for near its end: those made
+ * after the next lag V-int too stay back for that one's frame. */
 void dcrsdk_cpu_lag_mail(void)
 {
     CLOCK_CATCH_UP();
@@ -2187,7 +2228,10 @@ void dcrsdk_cpu_lag_mail(void)
         return;
     }
     late_mail.hidden = 0;
-    for (unsigned k = 0; k < late_mail.count; k++) {
+    unsigned given = 0;
+    for (unsigned k = 0; k < late_mail.count; k++, given++) {
+        if (lag.seen && !lag.routine && late_mail.at[k] > lag.at)
+            break;                                 /* (in time order: so are the rest) */
         hold.start = late_mail.at[k];
         mailbox_show();
         for (unsigned i = 0; i < MAILBOX_BYTES; i++)
@@ -2195,7 +2239,14 @@ void dcrsdk_cpu_lag_mail(void)
                 mailbox.audio->driver.z80[mailbox_byte[i]] = late_mail.after[k][i];
         mailbox_take();
     }
-    late_mail.count = 0;
+    late_mail.count -= given;
+    if (!late_mail.count)
+        return;
+    memmove(late_mail.at, late_mail.at + given, late_mail.count * sizeof late_mail.at[0]);
+    memmove(late_mail.before, late_mail.before + given, late_mail.count * sizeof late_mail.before[0]);
+    memmove(late_mail.after, late_mail.after + given, late_mail.count * sizeof late_mail.after[0]);
+    late_mail.lag_at = lag.at;
+    late_mail.hidden = 1;
 }
 
 /* An interrupt taken at 'taken' (the frames' time): where its exception and the jmp at its
@@ -2710,6 +2761,7 @@ void dcrsdk_fm_mix_line_end(void)
 
 void dcrsdk_fm_mix_bus(int stopped)
 {
+    CLOCK_CATCH_UP();
     line_step(STEP_BUS, (unsigned)stopped, hold.lines);   /* (the line hold it may become) */
     cpu_fetch();                                   /* the bus is written after the fetch */
     if (stopped) {
@@ -4023,6 +4075,10 @@ static void route_request(uint8_t value, uint8_t *music, uint8_t *effects)
     *music = value;
     if ((value < 0x33u && value != 0x2au) || value == 0xdcu || (value >= 0xe0u && value != 0xe1u && value != 0xe5u))
         *effects = (value == 0xe3u || value == 0xe4u) ? value : 0xe2u;
+#if DCRSDK_CREDITS_SCREEN
+    if (value < 0x33u && dcrsdk_song_over_effects)
+        *effects = 0;
+#endif
 }
 
 /* The song tables as the console's driver has them, into a copy's RAM, so a song's entry
@@ -4366,6 +4422,27 @@ static S3kResult hold_driver(S3kHostAudio *a, S3kSmps *driver, uint64_t interrup
     }
     return s3k_smps_hold(driver, from, until);
 }
+
+#if DC_LIVE_ONLY && DC_CPU_CLOCK
+/* TONGARA-EXTRAS: Dreamcast: the sound is started again (the reset buttons, wherever the game was). What is kept here of
+ * the drivers from before goes with them. Left, the old one, kept from its last V-int, was put back over the new one with
+ * its own clock, some 50 seconds on: the new one waited for that time to come, and no effect was heard until the next reset. */
+void dcrsdk_fm_mix_restart(void)
+{
+    dcrsdk_clock_sum = 0;
+    memset(&mailbox, 0, sizeof mailbox);
+    memset(&late_mail, 0, sizeof late_mail);
+    memset(&hold, 0, sizeof hold);
+    memset(&lag, 0, sizeof lag);
+    memset(&masked, 0, sizeof masked);
+    copies.kept = 0;
+    uncounted = 0;
+#if DCRSDK_SAMPLE_FILL
+    fill_mix = 0xffu;
+    fills[0].d = fills[1].d = NULL;
+#endif
+}
+#endif
 
 S3kResult dcrsdk_fm_mix_frame(S3kHostAudio *a, int16_t *out, unsigned *frames)
 {

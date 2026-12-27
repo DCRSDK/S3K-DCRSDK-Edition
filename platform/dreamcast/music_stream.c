@@ -164,6 +164,7 @@ static void feed(void) {
     fed_ms=(uint32_t)timer_ms_gettime64();   /* TONGARA-EXTRAS: the sound chip's buffer last topped up (see music_need) */
 #endif
 }
+void s3k_music_stream_feed(void) {feed();}   /* TONGARA-EXTRAS: in a long load (load_watch, s3k_dreamcast.c) */
 #ifdef DC_PC_SAMPLER
 unsigned s3k_mcost[6];   /* TEST ONLY: reads, their total and longest us; blocks decoded, their total and longest us */
 #endif
@@ -570,6 +571,7 @@ static void stop_stream(void) {
 #ifdef DC_LATE_LOG
     extern unsigned s3k_lt_open[2];uint64_t t0=timer_us_gettime64();   /* TEST ONLY */
 #endif
+    mutex_lock(&stream_lock);running=0;mutex_unlock(&stream_lock);   /* TONGARA-EXTRAS: no feed from load_watch left in it */
 #if DC_MUSIC_QUIT_AT_ONCE
     running=0;quitting=1;genwait_wake_all(&reader_wake);if(worker) {thd_join(worker,NULL);worker=NULL;}   /* TONGARA-EXTRAS: the reader's nap ends */
 #else

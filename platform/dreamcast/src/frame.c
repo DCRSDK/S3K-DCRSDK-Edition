@@ -676,6 +676,10 @@ S3kResult s3k_demo_play_record(S3kMemory *m) {
     uint8_t zone=*RAM(m,S3K_RAM_CURRENT_ZONE),buttons,prior;
     uint8_t previous_start=*RAM(m,S3K_RAM_DEMO_START_BUTTON)&128u;
     uint8_t start=*RAM(m,S3K_RAM_CTRL_1)&128u;
+#if S3K_TONGARA_EXTRAS
+    if (dcrsdk_prototype_demo) buttons=dcrsdk_demo_1103_buttons(&prior);            /* TONGARA-EXTRAS: DEMOS: S3 1103 */
+    else
+#endif
     if (zone!=4u && zone<7u) {
         S3kResult e=s3k_read8(m,address-1u,&prior);if (e!=S3K_OK) return e;
         e=s3k_read8(m,address,&buttons);if (e!=S3K_OK) return e;address++;

@@ -76,6 +76,9 @@ S3K_HOT static uint64_t live_next_write(void *user) {   /* TONGARA-EXTRAS: Dream
 /* main's route_request (src/dcrsdk_fm_mix.c): the effects driver's share of a song or command */
 static uint8_t live_share(uint8_t value) {
     if(!value||(value>=0x33u&&value<0xe0u&&value!=0xdcu)) return 0;   /* (effects come by s3k_host_audio_live_request) */
+#if DCRSDK_CREDITS_SCREEN
+    if(value<0x33u&&dcrsdk_song_over_effects) return 0;   /* TONGARA-EXTRAS: CREDITS */
+#endif
     if((value<0x33u&&value!=0x2au)||value==0xdcu||(value>=0xe0u&&value!=0xe1u&&value!=0xe5u))
         return (value==0xe3u||value==0xe4u)?value:0xe2u;
     return 0;
@@ -146,6 +149,9 @@ S3kResult s3k_host_audio_init(S3kHostAudio *a,S3kMemory *memory,uint8_t *z80_ram
     if (!a || !memory || !z80_ram || !rate) return S3K_BAD_ARGUMENT;
 #if DC_SFX_WORKER
     if (dcrsdk_sfx_drain) dcrsdk_sfx_drain();   /* TONGARA-EXTRAS: (the effects' thread done first: its mix starts again) */
+#endif
+#if DC_LIVE_SEPARATE && DC_CPU_CLOCK
+    dcrsdk_fm_mix_restart();   /* TONGARA-EXTRAS */
 #endif
     s3k_audio_mix_init(&a->mix,rate);a->rate=rate;a->carry=0;a->cycle_carry=0;
     a->cycles_per_sample=(double)S3K_SMPS_Z80_CLOCK/(double)rate;

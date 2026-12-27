@@ -7,6 +7,7 @@ int s3k_music_stream_open_at(const char *path,uint32_t sample);   /* every part 
 int s3k_music_stream_open_place(const char *path,const S3kMusicPlace *place);   /* each part from its own place */
 int s3k_music_stream_switch(const char *path);
 void s3k_music_stream_poll(void);
+void s3k_music_stream_feed(void);   /* TONGARA-EXTRAS: the sound chip's buffer topped up, from any thread */
 void s3k_music_stream_stop(void);
 void s3k_music_stream_pause(int paused);
 void s3k_music_stream_volume(unsigned volume);

@@ -685,10 +685,13 @@ typedef enum {
 enum { DCRSDK_TITLE_S3K, DCRSDK_TITLE_SONIC3, DCRSDK_TITLE_SK, DCRSDK_TITLE_BLUE_SPHERE, DCRSDK_TITLE_S3_1103 };
 /* DEMOS' values: which game's attract demos the title plays. */
 enum { DCRSDK_DEMOS_S3K, DCRSDK_DEMOS_SONIC3, DCRSDK_DEMOS_SK, DCRSDK_DEMOS_S3_1103 };
-/* The Sonic 3 prototype 1103's demo is on: Angel Island's surfboard opening. The
- * prototype's is 540 frames and starts on the board; ours has the plane first (src/dcrsdk_intro_surfing.c) */
+/* The Sonic 3 prototype 1103's demo is on: Angel Island from the surfboard on, with the buttons recorded for it
+ * (src/dcrsdk_demo_1103.c). Sonic is lost at the spikes, and that ends it: the time is the prototype's 4500 frames,
+ * and the plane's part, which only ours has first (src/dcrsdk_intro_surfing.c). */
 extern int dcrsdk_prototype_demo;
-#define DCRSDK_PROTOTYPE_DEMO_FRAMES (320u + 540u)
+#define DCRSDK_PROTOTYPE_DEMO_FRAMES (320u + 4500u)
+void dcrsdk_demo_1103_start(void);
+uint8_t dcrsdk_demo_1103_buttons(uint8_t *before);   /* this frame's, and the last frame's */
 /* TITLE MUSIC's values (soundtrack page). */
 enum { DCRSDK_TITLE_MUSIC_SK, DCRSDK_TITLE_MUSIC_SONIC3, DCRSDK_TITLE_MUSIC_BLUE_SPHERE };
 #if S3K_TONGARA_EXTRAS
@@ -922,6 +925,7 @@ S3kResult dcrsdk_title_credit_draw(S3kMemory *memory, uint16_t art, uint16_t x, 
 S3kResult s3k_title_demo_start(S3kGameHost *host);
 int dcrsdk_title_1103_on(const S3kMemory *memory);   /* TITLE SCREEN: S3 1103 (src/dcrsdk_title_1103.c) */
 S3kResult dcrsdk_title_1103_screen(S3kGameHost *host);
+#define DCRSDK_TITLE_1103_TEXT 0x4000u              /* where its letters are in video memory */
 void dcrsdk_title_menu_line(unsigned line);           /* the palette line of the title menu's words (src/dcrsdk_title_menu.c) */
 S3kResult s3k_title_start_chosen(S3kGameHost *host);   /* src/title_screen.c: the title's Start */
 #if S3K_TONGARA_EXTRAS && DCRSDK_TITLE_BACK   /* TONGARA-EXTRAS: B on a title screen (src/title_screen.c) */
@@ -1007,10 +1011,12 @@ int dcrsdk_soundtrack_place(uint8_t index, uint8_t *bank, uint16_t *pointer);
 uint32_t dcrsdk_credits_scroll(const S3kMemory *memory, uint32_t speed);
 uint8_t dcrsdk_music_asset_byte(uint32_t address);
 S3kResult dcrsdk_play_credits_screen_song(S3kGameHost *host);
+extern int dcrsdk_song_over_effects;                 /* the song last asked for starts without stopping the effects playing */
 S3kResult dcrsdk_credits_screen(S3kGameHost *host);
 S3kResult dcrsdk_splash_screen(S3kGameHost *host);   /* once, as the game starts */
 void dcrsdk_splash_sound(int on);                    /* 1: from its start; 0: faded out */
 void dcrsdk_splash_sound_mix(int16_t *out, unsigned frames, unsigned rate);
+int dcrsdk_fall_sound(int on);                       /* the same for the Death Egg's fall and landing, and 2: soon; returns 0 where the host cannot play it */
 /* The screen for finishing with all 14 Emeralds: due, saved so a power-off does not lose it, and shown once */
 void dcrsdk_completion_ending(const S3kMemory *memory, int chosen);
 S3kResult dcrsdk_completion_screen(S3kGameHost *host);

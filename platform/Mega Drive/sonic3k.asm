@@ -5196,9 +5196,6 @@ loc_3BEE:
 		bsr.s	Pal_ToBlack
 		bsr.w	Process_Nem_Queue_Init
 		dbf	d4,loc_3BEE
-	if DCRSDK_Edition
-		jsr	(DCRSDK_LabelOff).l
-	endif
 		rts
 ; End of function Pal_FadeToBlack
 
@@ -5225,18 +5222,6 @@ loc_3C14:
 loc_3C2A:
 		bsr.s	Pal_DecColor
 		dbf	d0,loc_3C2A
-	if DCRSDK_Edition
-		cmpi.l	#DCRSDK_LabelHInt,(H_int_addr).w
-		bne.s	.nolabel
-		lea	(ExitLabel+label_colours).w,a0	; the title's colours that are not in the palette
-		moveq	#LABEL_GREYS-1,d0
-
-.label:
-		bsr.s	Pal_DecColor
-		dbf	d0,.label
-
-.nolabel:
-	endif
 		rts
 ; End of function Pal_ToBlack
 
@@ -5401,9 +5386,6 @@ loc_3D3A:
 		bsr.s	Pal_ToWhite
 		bsr.w	Process_Nem_Queue_Init
 		dbf	d4,loc_3D3A
-	if DCRSDK_Edition
-		jsr	(DCRSDK_LabelOff).l
-	endif
 		rts
 ; End of function Pal_FadeToWhite
 
@@ -5430,18 +5412,6 @@ loc_3D60:
 loc_3D76:
 		bsr.s	Pal_AddColor2
 		dbf	d0,loc_3D76
-	if DCRSDK_Edition
-		cmpi.l	#DCRSDK_LabelHInt,(H_int_addr).w
-		bne.s	.nolabel
-		lea	(ExitLabel+label_colours).w,a0
-		moveq	#LABEL_GREYS-1,d0
-
-.label:
-		bsr.s	Pal_AddColor2
-		dbf	d0,.label
-
-.nolabel:
-	endif
 		rts
 ; End of function Pal_ToWhite
 
@@ -8413,7 +8383,19 @@ LevelLoop:
 .frame:
 	endif
 		tst.w	(Restart_level_flag).w
+	if DCRSDK_Edition
+		beq.s	.playing
+		cmpi.w	#2,(Demo_mode_flag).w		; the Sonic 3 prototype's demo ends as Sonic is lost
 		bne.w	Level
+		cmpi.b	#GameMode_Demo,(Game_mode).w
+		bne.w	Level
+		bra.w	DemoMode
+; ---------------------------------------------------------------------------
+
+.playing:
+	else
+		bne.w	Level
+	endif
 		jsr	(DeformBgLayer).l
 	if DCRSDK_Edition
 
@@ -10028,6 +10010,13 @@ GetDemoPtr:
 		move.w	(Demo_number).w,d0
 		lsl.w	#2,d0
 		movea.l	DemoPtrs(pc,d0.w),a0
+	if DCRSDK_Edition
+		cmpi.w	#2,(Demo_mode_flag).w
+		bne.s	.not1103
+		lea	(DemoDat_1103).l,a0		; the Sonic 3 prototype's (DCRSDK/Title Menu.asm)
+
+.not1103:
+	endif
 		move.b	(a0)+,(Demo_hold_counter).w
 		move.l	a0,(Demo_data_addr).w
 		clr.b	(Demo_hold_buttons).w
@@ -10064,6 +10053,10 @@ loc_761E:
 
 loc_762E:
 		movea.l	(Demo_data_addr).w,a0
+	if DCRSDK_Edition
+		cmpi.w	#2,(Demo_mode_flag).w
+		beq.s	loc_765E
+	endif
 		cmpi.b	#4,(Current_zone).w
 		beq.s	loc_765E
 		cmpi.b	#7,(Current_zone).w
@@ -206470,9 +206463,9 @@ SSLayoutData2_Kos:
 		include "DCRSDK/Big Arms.asm"
 		include "DCRSDK/Origins Sprites.asm"
 		include "DCRSDK/Idle.asm"
-		include "DCRSDK/Launch Base Ending.asm"
 		include "DCRSDK/Time Over.asm"
 		include "DCRSDK/Soundtrack.asm"
+		include "DCRSDK/Launch Base Ending.asm"
 		include "DCRSDK/Bug Fixes.asm"
 		include "DCRSDK/Cheats.asm"
 		include "DCRSDK/Eggrobo.asm"

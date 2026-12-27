@@ -569,7 +569,7 @@ static S3kResult scene_object(void*u,S3kMemory*m,uint32_t code,uint32_t*a,uint16
 /* The small explosions: a ball, then its smoke breaking up, drifting upwards; a new one somewhere on it every 8 frames.
  * They go in front, so they are put first in the finished sprite table. */
 #define SMALL_TILE 0x500u
-#define FALL 182u                                                                    /* frames down to the volcano */
+#define FALL 175u                                                                    /* frames down to the volcano */
 enum{SMALL_MOST=4,SMALL_LIFE=24,SMALL_EVERY=8};
 typedef struct{int x,y;unsigned age;}Small;
 static void small_step(S3kMemory*m,Small*small,unsigned frame){
@@ -586,8 +586,15 @@ static void small_draw(S3kMemory*m,const Small*small){static const uint8_t ends[
  for(unsigned i=0,k=0;i<SMALL_MOST;i++)if(small[i].age){unsigned f=0;while(small[i].age>ends[f])f++;
   s3k_put16(t+8u*k,(uint16_t)(small[i].y/256+small_explosion_at[f][1]));t[8u*k+2u]=5;t[8u*k+3u]=(uint8_t)(k+1u);
   s3k_put16(t+8u*k+4u,(uint16_t)(0x2000u+SMALL_TILE+4u*f));s3k_put16(t+8u*k+6u,(uint16_t)(small[i].x/256+small_explosion_at[f][0]));k++;}}
+static int recorded_sound(int on){
+#if DCRSDK_SPLASH_SCREEN
+ return dcrsdk_fall_sound(on);
+#else
+ (void)on;return 0;
+#endif
+}
 S3kResult dcrsdk_lbz_death_egg_scene(S3kGameHost*h){S3kVdp*v=h->vdp;S3kMemory*m=v->memory;uint32_t dest=0xff0000;
- TRY(s3k_play_music(m,S3K_SOUND_CMD_FADE_OUT,h->bus,h->bus_user));
+ recorded_sound(2);TRY(s3k_play_music(m,S3K_SOUND_CMD_FADE_OUT,h->bus,h->bus_user));
  TRY(s3k_pal_fade_out(m,S3K_FADE_TO_BLACK,s3k_game_wait_vsync,h));
  static const uint16_t setup_registers[]={0x8004,0x8230,0x8407,0x9001,0x9200,0x8b03,0x8700,0x8c81};
  TRY(s3k_vdp_control_write(v,(uint16_t)(0x8100u|(v->registers[1]&0xbfu))));
@@ -614,21 +621,22 @@ S3kResult dcrsdk_lbz_death_egg_scene(S3kGameHost*h){S3kVdp*v=h->vdp;S3kMemory*m=
  Q(SKT_Player_2,SKT_Obj_SKTitle_DeathEgg);Q(SKT_Reserved_object_3,SKT_Obj_SKTitle_Mountain);
  TRY(s3k_vdp_control_write(v,(uint16_t)(W(SKT_VDP_reg_1_command)|0x40u)));
  P(SKT_Palette_fade_info,63);TRY(s3k_pal_fill_black(m));
- dcrsdk_death_egg_note(1);TRY(s3k_play_sfx(m,DCRSDK_SOUND_DEATH_EGG_NOTE,h->bus,h->bus_user));   /* S&K's title song's first long note */
- unsigned landed=0;
+ unsigned landed=0;int recorded=0;
  for(unsigned frame=0,still=0;still<30u;frame++){
   TRY(wait(h,0x1a));
+  if(!frame){recorded=recorded_sound(1);                                             /* with the picture, and as long as the way down */
+   if(!recorded){dcrsdk_death_egg_note(1);TRY(s3k_play_sfx(m,DCRSDK_SOUND_DEATH_EGG_NOTE,h->bus,h->bus_user));}}  /* S&K's title song's first long note: the closest of the game's own */
   if(frame<22u)TRY(s3k_pal_step(m,S3K_FADE_FROM_BLACK));
   small_step(m,small,frame);
   TRY(s3k_process_sprites(m,scene_object,h));TRY(s3k_render_sprite_queue(m));small_draw(m,small);
   if(!frame)Q(SKT_Player_2+20,(uint32_t)(0xf0u-FALL/2u)<<16);                         /* from higher up than the title's, as Origins has it: */
   if(frame+128u<FALL)P(SKT_Camera_Y_pos_P2,0);                                      /* the view follows for the last part, as there */
   if(W(SKT_Events_routine_fg)==1u&&!landed)landed=frame;
-  if(landed==frame&&frame)TRY(s3k_play_sfx(m,0x59,h->bus,h->bus_user));                /* Collapse */
+  if(landed==frame&&frame&&!recorded)TRY(s3k_play_sfx(m,0x59,h->bus,h->bus_user));            /* Collapse, the same */
   P(SKT_Events_routine_fg,0);                                                       /* (1 is Sonic's streaks on the other plane) */
   TRY(s3k_sk_title_deform(v));
   if(W(SKT_Camera_Y_pos_P2)==0x100u)still++;
-  if(frame>30u&&((B(SKT_Ctrl_1_pressed)|B(S3K_RAM_CTRL_2_PRESSED))&128u))break;
+  if(frame>30u&&((B(SKT_Ctrl_1_pressed)|B(S3K_RAM_CTRL_2_PRESSED))&128u)){if(recorded)recorded_sound(0);break;}
  }
  const S3kResult faded=s3k_pal_fade_out(m,S3K_FADE_TO_BLACK,s3k_game_wait_vsync,h);dcrsdk_death_egg_note(0);return faded;}
 #endif

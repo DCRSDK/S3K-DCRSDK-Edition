@@ -92,6 +92,7 @@ static const Place super_1103 = { 0x8bu, 0xdeaau };
 #if DCRSDK_CREDITS_SCREEN
 static const Place endless_select = { 0x8cu, 0xdeaau };   /* the CREDITS screen's */
 static int for_credits_screen;           /* that screen asks for song $26: its own song in its place */
+int dcrsdk_song_over_effects;
 #endif
 /* The All Clear: S&K's own place (the driver's table, read in Genesis Plus GX) and Sonic 3's
  * (Sonic 3's song tables at $2E6B48 and $2E761A) */
@@ -204,6 +205,9 @@ static S3kResult set_entry(S3kMemory *memory, uint8_t song, Place place)
 S3kResult dcrsdk_soundtrack(S3kMemory *memory, uint8_t *value)
 {
     uint8_t song = *value;
+#if DCRSDK_CREDITS_SCREEN
+    dcrsdk_song_over_effects = for_credits_screen;
+#endif
     if (song != S3K_MUSIC_FADE_OUT && song != STOP_ALL) {
         fade_in = fading = 0;
         silenced = 0;
@@ -265,6 +269,7 @@ S3kResult dcrsdk_soundtrack(S3kMemory *memory, uint8_t *value)
 }
 
 #if DCRSDK_CREDITS_SCREEN
+/* The first menu's warp is still sounding: the song starts under it */
 S3kResult dcrsdk_play_credits_screen_song(S3kGameHost *host)
 {
     for_credits_screen = 1;

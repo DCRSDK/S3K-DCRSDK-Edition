@@ -378,6 +378,13 @@ dEchoedClapHit_S3 =		dEchoedClapHit
 dLowerEchoedClapHit_S3 =	dLowerEchoedClapHit
 	endif
 
+		align $10				; the Death Egg's landing: not a song, but there is room before the next bank
+LANDING_BLOCKS =	1600
+PCM_LandingSteps:
+		binclude "DCRSDK/Landing.pcm"
+	if (PCM_LandingSteps&$7FFF)+(LANDING_BLOCKS*16) > $8000
+		fatal "Landing.pcm must be within one of the Z80's banks"
+	endif
 Snd_S3_Bank1:		startBank	; each in a section, as some have the other version's labels
 Snd_S3_Title:
 		include "Sound/Music/Title (Sonic 3).asm"	; not in one, as Game Complete uses it
@@ -420,8 +427,6 @@ Snd_S3_PresSega:
 		align $10				; its player counts on this
 PCM_SplashSteps:					; not a song, but there is room for it
 		binclude "DCRSDK/Splash.pcm"
-PCM_SplashSets =	PCM_SplashSteps+(SP_BLOCKS*16)
-PCM_SplashChosen =	PCM_SplashSets+$100
 	finishBank
 
 ; ---------------------------------------------------------------------------

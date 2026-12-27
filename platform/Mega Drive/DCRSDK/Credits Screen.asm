@@ -6,7 +6,7 @@
 ; behind words, which are sprites of high priority. They are packed by
 ; tools/build_credits_art_md.py, which says how.
 ;
-; The splash screen's sound is Splash.pcm, from tools/build_splash_sound_md.c. The sound
+; The splash screen's sound is Splash.pcm, from tools/build_sound_md.c. The sound
 ; driver makes room for a small player, and is loaded again afterwards. While it plays
 ; nothing may stop the Z80 or hold the bus for long, so there are no interrupts or DMA.
 ; ===========================================================================
@@ -128,7 +128,12 @@ CS_Frame:
 ; End of function CS_Frame
 
 ; =============== S U B R O U T I N E =======================================
-; CREDITS. Comes with the screen black, and leaves it black
+; CREDITS. Comes with the screen black, and leaves it black. The song starts under the first
+; menu's warp: for its start the driver goes without its stop of every sound, and has the
+; song's FM5 part wait for the channel, as in a level, until the warp is over
+
+CS_NEXT_STOP =		Z80_RAM+zPlayMusic_DoFade	; call zStopAllSound
+CS_FM5 =		Z80_RAM+zFMDACInitBytes+2*5	; how a song's FM5 part starts
 
 DCRSDK_CreditsScreen:
 		bsr.w	CS_Begin
@@ -162,9 +167,25 @@ DCRSDK_CreditsScreen:
 		move.l	#Snd_EndlessSelect,d1
 		stopZ80
 		jsr	(DCRSDK_SetSong).l
+		tst.b	(Z80_RAM+zSFX_FM5).l
+		bpl.s	.song				; the warp is over
+		clr.b	(CS_NEXT_STOP).l
+		clr.b	(CS_NEXT_STOP+1).l
+		clr.b	(CS_NEXT_STOP+2).l
+		move.b	#$84,(CS_FM5).l
+		clr.b	(Z80_RAM+zFadeOutTimeout).l
+		clr.b	(Z80_RAM+zTempoSpeedup).l
+
+.song:
 		move.b	d0,(Z80_RAM+zMusicNumber).l
 		startZ80
 		bsr.w	CS_FadeIn
+		stopZ80					; and the driver as it was
+		move.b	#$CD,(CS_NEXT_STOP).l
+		move.b	#zStopAllSound&$FF,(CS_NEXT_STOP+1).l
+		move.b	#zStopAllSound>>8,(CS_NEXT_STOP+2).l
+		move.b	#$80,(CS_FM5).l
+		startZ80
 
 .wait:
 		bsr.w	CS_Frame
@@ -327,7 +348,7 @@ csline2 macro y,colour,str,under
 
 CS_Lines:
 		csline 8,CS_WHITE,"SONIC THE HEDGEHOG 3 & KNUCKLES"
-		csline 16,CS_WHITE,"DCRSDK EDITION V1.0.1 (2026.12.26)"
+		csline 16,CS_WHITE,"DCRSDK EDITION V1.0.1 (2026.12.27)"
 		csline 36,CS_BLUE,"MD PORT CREDITS"
 		csline 56,CS_YELLOW,"PROJECT LEAD"
 		csline 64,CS_WHITE,"DCRSDK"
@@ -352,8 +373,8 @@ CS_Lines:
 SP_BLACK_FRAMES =	21
 SP_FADE_FRAMES =	22
 SP_FRAMES =		205			; from the start of the sound to the fade out
-SP_SETS =		$100			; in the Z80's memory: 16 sets of 16 steps
-SP_CHOSEN =		$200			; and which each 32 samples use
+SP_SETS =		$200			; in the Z80's memory: 16 sets of 16 steps
+SP_CHOSEN =		$300			; and which each 32 samples use
 SP_BLOCKS =		1050
 SP_STACK =		$1F00
 
@@ -366,36 +387,10 @@ DCRSDK_SplashScreen:
 		move.w	#$40-1,(Palette_fade_info).w
 		jsr	(Pal_FillBlack).l
 
-		stopZ80
-		lea	SP_Player(pc),a0
-		lea	(Z80_RAM).l,a1
-		move.w	#SP_Player_End-SP_Player-1,d0
-
-.player:
-		move.b	(a0)+,(a1)+
-		dbf	d0,.player
-		lea	(PCM_SplashSets).l,a0
-		lea	(Z80_RAM+SP_SETS).l,a1
-		move.w	#SP_CHOSEN-SP_SETS-1,d0
-
-.sets:
-		move.b	(a0)+,(a1)+
-		dbf	d0,.sets
-		lea	(PCM_SplashChosen).l,a0
-		move.w	#SP_BLOCKS/2-1,d0
-
-.chosen:
-		move.b	(a0)+,d1			; two in a byte
-		move.b	d1,d2
-		andi.b	#$F0,d2
-		move.b	d2,(a1)+
-		lsl.b	#4,d1
-		move.b	d1,(a1)+
-		dbf	d0,.chosen
-		move.b	#$FF,(a1)+			; the end
-		move.w	#0,(Z80_reset).l		; it starts when this is over
-		startZ80
-
+		move.l	#PCM_SplashSteps,d1
+		move.w	#SP_BLOCKS,d2
+		moveq	#0,d3
+		bsr.w	DCRSDK_LoadSound
 		move.w	(VDP_reg_1_command).w,d0
 		ori.b	#$40,d0
 		move.w	d0,(a6)
@@ -503,14 +498,68 @@ SP_Frame:
 		rts
 ; End of function SP_Frame
 
+; =============== S U B R O U T I N E =======================================
+; Puts the player in the sound driver's place, with the sound at d1, d2 times 32 samples long.
+; It starts when Z80_reset is let go. SndDrvInit brings the driver back.
+; d3 = 0: 16 kHz, or 1: 22 kHz
+
+DCRSDK_LoadSound:
+		stopZ80
+		move.b	#$9F,(PSG_input).l		; the driver may have had these playing
+		move.b	#$BF,(PSG_input).l
+		move.b	#$DF,(PSG_input).l
+		move.b	#$FF,(PSG_input).l
+		lea	SP_Player(pc),a0
+		lea	(Z80_RAM).l,a1
+		move.w	#SP_Player_End-SP_Player-1,d0
+
+.player:
+		move.b	(a0)+,(a1)+
+		dbf	d0,.player
+		move.b	d3,(Z80_RAM+zSplashFast+1).l
+		movea.l	d1,a0
+		move.w	d1,d0
+		ori.w	#$8000,d0			; where it is in its bank
+		move.b	d0,(Z80_RAM+zSplashPlace).l	; low byte first
+		lsr.w	#8,d0
+		move.b	d0,(Z80_RAM+zSplashPlace+1).l
+		add.l	d1,d1
+		swap	d1				; the bank
+		move.b	d1,(Z80_RAM+zSplashBank).l
+		lsr.w	#8,d1
+		move.b	d1,(Z80_RAM+zSplashBank+1).l
+		moveq	#0,d0
+		move.w	d2,d0
+		lsl.l	#4,d0
+		adda.l	d0,a0				; the sets are after the steps
+		lea	(Z80_RAM+SP_SETS).l,a1
+		move.w	#SP_CHOSEN-SP_SETS-1,d0
+
+.sets:
+		move.b	(a0)+,(a1)+
+		dbf	d0,.sets
+		lsr.w	#1,d2
+		subq.w	#1,d2
+
+.chosen:
+		move.b	(a0)+,d1			; two in a byte
+		move.b	d1,d0
+		andi.b	#$F0,d0
+		move.b	d0,(a1)+
+		lsl.b	#4,d1
+		move.b	d1,(a1)+
+		dbf	d2,.chosen
+		move.b	#$FF,(a1)+			; the end
+		move.w	#0,(Z80_reset).l
+		startZ80
+		rts
+; End of function DCRSDK_LoadSound
+
 ; ---------------------------------------------------------------------------
-; The player. 16000 samples a second, and what is halfway between two after each, so there is
+; The player. 16077 samples a second, and what is halfway between two after each, so there is
 ; a write every 112 cycles. What each part takes is counted; reading the cartridge takes about
 ; 3 more. hl = the steps, d = the sets' page, c = the last sample, b = this one, hl' = the
 ; sets chosen. The steps start on a multiple of 16: a new set is due when l is at one.
-SP_WINDOW =		$8000+(PCM_SplashSteps&$7FFF)
-SP_ROM_BANK =		PCM_SplashSteps>>15
-
 SP_Player:
 		save
 		cpu z80
@@ -533,9 +582,12 @@ SP_Player:
 		ld	hl,4000h
 		ld	(hl),2Ah
 		ld	hl,6000h			; the cartridge's bank, a bit at a time
-	irp bit,0,1,2,3,4,5,6,7,8
-		ld	(hl),(SP_ROM_BANK>>bit)&1
-	endm
+		ld	de,(zSplashBank)
+		ld	b,9
+.bank:		ld	(hl),e
+		srl	d
+		rr	e
+		djnz	.bank
 		exx
 		ld	hl,SP_CHOSEN
 		ld	a,(hl)
@@ -543,13 +595,17 @@ SP_Player:
 		exx
 		ld	(zSplashSet1+1),a
 		ld	(zSplashSet2+1),a
-		ld	hl,SP_WINDOW
+		ld	hl,(zSplashPlace)
 		ld	d,SP_SETS>>8
 		ld	b,80h
+zSplashFast:	ld	a,0
+		or	a
+		jp	nz,zFastLoop
 
 zSplashLoop:
 		ld	c,b				; 4	the first of the two in a byte
-		ld	a,(hl)				; 7
+		ld	a,(hl)				; 7, and about 3 for the console to give the cartridge up
+		ld	(zSplashByte+1),a		; 13	so it is only asked for once
 		rrca					; 16
 		rrca
 		rrca
@@ -562,10 +618,7 @@ zSplashSet1:	or	0				; 7	the set
 		ld	b,a				; 4
 		add	a,c				; 4
 		rra					; 4	halfway
-		nop					; 16
-		nop
-		nop
-		nop
+		nop					; 4
 		ld	(4001h),a			; 13	and 10 for the jump here
 
 		ld	a,(zSplashStop)			; 13
@@ -585,7 +638,7 @@ zSplashSet1:	or	0				; 7	the set
 		ld	(4001h),a			; 13
 
 		ld	c,b				; 4	the second
-		ld	a,(hl)				; 7
+zSplashByte:	ld	a,0				; 7
 		and	0Fh				; 7
 zSplashSet2:	or	0				; 7
 		ld	e,a				; 4
@@ -649,11 +702,73 @@ zSplashEnd:
 		jr	nz,.delay
 		jr	zSplashEnd
 zSplashStop:	db 0
+zSplashPlace:	dw 0					; the sound, in its bank
+zSplashBank:	dw 0
+
+; 22 kHz: a write every 162 cycles, and nothing between two samples. c = the byte with two
+zFastLoop:
+		ld	c,(hl)				; 7, and about 3
+		ld	a,c				; 4	the first
+		rrca					; 16
+		rrca
+		rrca
+		rrca
+		and	0Fh				; 7
+zFastSet1:	or	0				; 7	the set
+		ld	e,a				; 4
+		ld	a,(de)				; 7
+		add	a,b				; 4
+		ld	b,a				; 4
+		ld	(4001h),a			; 13
+
+		ld	a,c				; 4	the second
+		and	0Fh				; 7
+zFastSet2:	or	0				; 7
+		ld	e,a				; 4
+		ld	a,(de)				; 7
+		add	a,b				; 4
+		ld	b,a				; 4
+		inc	hl				; 6
+		ld	a,l				; 4
+		and	0Fh				; 7
+		jr	nz,.same			; 7, or 12
+		exx					; 4	a set for the next 32
+		ld	a,(hl)				; 7
+		inc	hl				; 6
+		exx					; 4
+		ld	(zFastSet1+1),a			; 13
+		ld	(zFastSet2+1),a			; 13
+		inc	a				; 4
+		jp	z,zSplashEnd			; 10
+		jr	$+2				; 23	(only to wait)
+		ld	a,0
+		nop
+.second:	ld	a,b				; 4
+		ld	(4001h),a			; 13
+
+		ld	a,(zSplashStop)			; 13
+		or	a				; 4
+		jp	nz,zSplashEnd			; 10
+		ex	(sp),hl				; 38
+		ex	(sp),hl
+		nop					; 8
+		nop
+		jp	zFastLoop			; 10
+
+.same:		ex	(sp),hl				; 38
+		ex	(sp),hl
+		ld	a,0				; 7
+		jr	$+2				; 24
+		jr	$+2
+		jp	.second				; 10
 
 		dephase
 		restore
 		padding off
 SP_Player_End:
+	if SP_Player_End-SP_Player > SP_SETS
+		fatal "The player must end before the sets"
+	endif
 		even
 
 ; =============== S U B R O U T I N E =======================================

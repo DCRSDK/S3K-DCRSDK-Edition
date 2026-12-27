@@ -210,6 +210,9 @@ S3kResult s3k_get_demo_ptr(S3kMemory *m) {
     uint32_t a0=s3k_be32(p);uint8_t hold;TRY(s3k_read8(m,a0,&hold));
     *RAM(m,S3K_RAM_DEMO_HOLD_COUNTER)=hold;s3k_put32(RAM(m,S3K_RAM_DEMO_DATA_ADDR),a0+1u);
     *RAM(m,S3K_RAM_DEMO_HOLD_BUTTONS)=0;
+#if S3K_TONGARA_EXTRAS
+    if (dcrsdk_prototype_demo) dcrsdk_demo_1103_start();                                /* TONGARA-EXTRAS: DEMOS: S3 1103 */
+#endif
     s3k_put16(RAM(m,S3K_RAM_CTRL_1),0x8000u);s3k_put16(RAM(m,S3K_RAM_CTRL_2),0x8000u);   /* button_start_mask<<8 */
     *RAM(m,S3K_RAM_DEMO_START_BUTTON)=0xff;                                             /* st */
     return S3K_OK;
@@ -840,7 +843,11 @@ level:
     *RAM(m,S3K_RAM_GAME_MODE)&=0x7fu;
     for (;;) {
         int restart;TRY(level_loop_frame(h,&restart));
+#if S3K_TONGARA_EXTRAS
+        if (restart && !dcrsdk_prototype_demo) goto level;                         /* TONGARA-EXTRAS: DEMOS: S3 1103: Sonic lost is its end */
+#else
         if (restart) goto level;
+#endif
         uint8_t mode=*RAM(m,S3K_RAM_GAME_MODE);                                    /* Level_NotSlots */
         if (mode==S3K_MODE_DEMO) {int loop;TRY(level_demo_exit(h,&loop));if (loop) continue;return S3K_OK;}
         if (mode!=S3K_MODE_LEVEL) return S3K_OK;

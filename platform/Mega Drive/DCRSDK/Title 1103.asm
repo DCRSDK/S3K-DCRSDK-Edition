@@ -23,6 +23,7 @@ T1103_BANNER_TILE =	$400
 T1103_banner =		Player_1		; an object's slot, though none is there
 t1103_place =		$30			; its variables: long, 16.16
 t1103_side =		$34
+t1103_falling =		$35			; and byte: not there yet
 
 ; ---------------------------------------------------------------------------
 ; From Title_Screen, once it has cleared everything. Interrupts are off.
@@ -61,6 +62,19 @@ DCRSDK_Title1103:
 		jsr	(DCRSDK_LoadTitleOptions).l
 		jsr	(DCRSDK_TitleUnlocks).l
 
+		jsr	(DCRSDK_Label1103).l
+		move.l	#Obj_TitleCopyright,(Dynamic_object_RAM).w
+		move.l	#Obj_DCRSDKTitleCredit,(Dynamic_object_RAM+object_size).w
+		move.l	#Obj_DCRSDKTitleSelection,(Player_2).w	; from the start, as on the game's own title
+		lea	(T1103_banner).w,a2
+		st	t1103_falling(a2)
+		bsr.w	T1103_Sprites
+		lea	(T1103_banner).w,a2
+		move.w	#$400,y_vel(a2)
+		move.l	#-96<<16,t1103_place(a2)
+		move.w	#-96,(V_scroll_value).w
+		bsr.w	T1103_Load
+
 		lea	(Pal_TitleSonicD+$40).l,a0	; the lines the picture leaves free have our title's own
 		lea	(Normal_palette).w,a1
 		moveq	#bytesToLcnt($40),d0
@@ -75,14 +89,6 @@ DCRSDK_Title1103:
 		move.l	(a0)+,(a1)+
 		dbf	d0,.palette
 
-		jsr	(DCRSDK_Label1103).l
-		move.l	#Obj_TitleCopyright,(Dynamic_object_RAM).w
-		move.l	#Obj_DCRSDKTitleCredit,(Dynamic_object_RAM+object_size).w
-		bsr.w	T1103_Sprites
-		lea	(T1103_banner).w,a2
-		move.w	#$400,y_vel(a2)
-		move.l	#-96<<16,t1103_place(a2)
-		move.w	#-96,(V_scroll_value).w
 		bsr.w	T1103_Frame
 		bsr.w	T1103_DisplayOn
 		move.w	#15*60,(Demo_timer).w
@@ -97,8 +103,8 @@ DCRSDK_Title1103:
 .loop:
 		move.b	#VInt_ID_1A,(V_int_routine).w
 		jsr	(Wait_VSync).l
-		tst.l	(Player_2).w			; the menu's object
-		bne.s	.still
+		tst.b	(T1103_banner+t1103_falling).w
+		beq.s	.still
 		bsr.s	T1103_BannerStep
 		bne.s	.still
 		bsr.s	T1103_Sprites
@@ -133,7 +139,7 @@ T1103_Sprites:
 
 ; =============== S U B R O U T I N E =======================================
 ; TitleBanner_Raise: it falls towards its place faster and faster, and at each turn at
-; half the speed. Z clear once it is there, with the menu.
+; half the speed. Z clear once it is there.
 
 T1103_BannerStep:
 		lea	(T1103_banner).w,a2
@@ -168,7 +174,7 @@ T1103_BannerStep:
 ; ---------------------------------------------------------------------------
 
 .there:
-		move.l	#Obj_DCRSDKTitleSelection,(Player_2).w
+		clr.b	t1103_falling(a2)
 		moveq	#1,d0
 		rts
 ; End of function T1103_BannerStep
@@ -192,6 +198,13 @@ T1103_SegaScreen:
 		move.l	#vdpComm($A000,VRAM,WRITE),d3
 		bsr.w	T1103_MapToPlane
 		jsr	(Plane_Map_To_VRAM_2).l
+		bsr.w	T1103_ClearPlaneA
+		move.l	#vdpComm(VRAM_Plane_A_Name_Table+(9*$100)+(40*2),VRAM,WRITE),d0
+		move.w	#$A080,d1			; the shades darken to the right
+		moveq	#1,d2
+		moveq	#0,d3				; lines moved the way they lag
+		bsr.w	T1103_StreaksToPlane
+		bsr.w	T1103_Load
 		lea	Pal_1103Sega(pc),a0
 		lea	(Normal_palette).w,a1
 		moveq	#bytesToLcnt($80),d0
@@ -199,12 +212,6 @@ T1103_SegaScreen:
 .palette:
 		move.l	(a0)+,(a1)+
 		dbf	d0,.palette
-		bsr.w	T1103_ClearPlaneA
-		move.l	#vdpComm(VRAM_Plane_A_Name_Table+(9*$100)+(40*2),VRAM,WRITE),d0
-		move.w	#$A080,d1			; the shades darken to the right
-		moveq	#1,d2
-		moveq	#0,d3				; lines moved the way they lag
-		bsr.w	T1103_StreaksToPlane
 		bsr.w	T1103_Frame
 		bsr.w	T1103_DisplayOn
 
@@ -563,6 +570,16 @@ T1103_Frame:
 		move.b	#VInt_ID_2,(V_int_routine).w
 		jmp	(Wait_VSync).l
 ; End of function T1103_Frame
+
+; =============== S U B R O U T I N E =======================================
+; Sends the art that is waiting while all is black, before the colours. It is more than fits
+; between two frames, and so is what came before it: the second is for the frame that missed,
+; or the picture would first show from part way down
+
+T1103_Load:
+		bsr.s	T1103_Frame
+		bra.s	T1103_Frame
+; End of function T1103_Load
 
 ; =============== S U B R O U T I N E =======================================
 

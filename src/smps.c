@@ -1627,6 +1627,26 @@ static void zClearQueues(S3kSmps *d) {
     wr(d, zMusicNumber, rA); wr(d, zSFXNumber0, rA); wr(d, zSFXNumber1, rA);
     wr(d, zSoundQueue0, rA); wr(d, zSoundQueue1, rA); wr(d, zSoundQueue2, rA);
 }
+#if DCRSDK_CREDITS_SCREEN
+/* TONGARA-EXTRAS: CREDITS: its song starts under the effects still playing. The parts of it they have the channels of
+ * wait, as in a level, and take them back as each effect ends. 0 if nothing is playing: the song starts as any other. */
+static int start_under_effects(S3kSmps *d, uint8_t song) {
+    static const uint8_t under[] = { 3, 4, 5, 0, 6, 7, 8 };   /* FM3 to FM5, FM6 or DAC, PSG1 to PSG3 */
+    unsigned effect = 0;
+    while (effect < 7 && !(rd(d, (uint16_t)(zTracksSFXStart + effect * zTrack_len)) & 0x80))
+        effect++;
+    if (!dcrsdk_song_over_effects || effect == 7)
+        return 0;
+    wr(d, zFadeOutTimeout, 0); wr(d, zTempoSpeedup, 0);
+    zBGMLoad(d, song);
+    for (; effect < 7; effect++)
+        if (rd(d, (uint16_t)(zTracksSFXStart + effect * zTrack_len)) & 0x80) {
+            const uint16_t part = (uint16_t)(zTracksStart + under[effect] * zTrack_len);
+            wr(d, part, rd(d, part) | 4);
+        }
+    return 1;
+}
+#endif
 /* zPlayMusic (a = sound id) */
 static void zPlayMusic(S3kSmps *d) {
     z80_time(7);
@@ -1634,6 +1654,9 @@ static void zPlayMusic(S3kSmps *d) {
     if (rA & 0x80) { z80_time(11); return; }
     z80_time(5, 11, 7, 10);
     uint8_t saved = rA;
+#if DCRSDK_CREDITS_SCREEN
+    if (rA != 0x29 && start_under_effects(d, saved)) return;   /* TONGARA-EXTRAS */
+#endif
     if (rA != 0x29) { z80_time(17); zStopAllSound(d); zBGMLoad(d, saved); return; }   /* zPlayMusic_DoFade */
     z80_time(13, 4, 10);
     rA = rd(d, zFadeInTimeout);

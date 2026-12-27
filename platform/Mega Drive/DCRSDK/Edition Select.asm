@@ -146,12 +146,11 @@ DCRSDK_EditionSelect:
 		jsr	(Play_SFX).l
 		moveq	#signextendB(cmd_FadeOut),d0
 		jsr	(Play_Music).l
-		move.w	(ES_choice).l,-(sp)
-		jsr	(Pal_FadeToBlack).l
-		move.w	(sp)+,d0
+		move.w	(ES_choice).l,d0
 		cmpi.w	#ES_CREDITS,d0
-		bne.s	.edition
+		bne.s	.edition			; the title fades this out, as it starts
 		move.w	d0,-(sp)
+		jsr	(Pal_FadeToBlack).l
 		jsr	(DCRSDK_CreditsScreen).l
 		move.w	(sp)+,d0
 		bra.w	.open

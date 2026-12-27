@@ -117,6 +117,7 @@
   "32-00.s3p": {"md5": "6041a097236690efe41344d95d83ae02", "seconds": 2},
   "32-s3-00.s3p": {"md5": "95d6431c0156e8fdb4e05922378ad759", "seconds": 2},
   "dc-00.s3p": {"md5": "7c3d1fcee80762b96c5f90de497ce2a5", "seconds": 34},
+  "fall.s3p": {"md5": "197026058290b741d0ba8fffeff2a9bb", "seconds": 0},
   "ff-00.s3p": {"md5": "2bc2a8b16fc58ac573d9f571141fdb15", "seconds": 0},
   "splash.s3p": {"md5": "0004649188d35be3f6cbfc96dc78dab7", "seconds": 0}
 }

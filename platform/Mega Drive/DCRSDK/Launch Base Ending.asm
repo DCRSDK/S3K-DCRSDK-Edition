@@ -322,7 +322,8 @@ DCRSDK_LBZRiseSpeed:
 ; banner or the menu. The Death Egg comes down on the volcano, small explosions all over it,
 ; and the view goes on down over the island. Start skips it.
 
-DEATHEGG_FALL =		182			; frames down to the volcano
+DEATHEGG_FALL =		175			; frames down to the volcano
+DEATHEGG_AFTER =	24			; the landing's sound is heard to its end in the dark
 SMALL_TILE =		$500
 SMALL_LIFE =		24			; frames a small explosion lasts
 SMALL_EVERY =		8			; and between one and the next
@@ -419,8 +420,6 @@ DCRSDK_DeathEggFalls:
 		jsr	(Pal_FillBlack).l
 		move.w	#((Sound_DeathEggNote-SndBank)&$7FFF)|$8000,d1	; it has the charge's number while this plays
 		bsr.w	.setnote
-		moveq	#signextendB(sfx_CDCharge),d0
-		jsr	(Play_SFX).l
 
 		moveq	#0,d5				; the frame
 		moveq	#0,d6				; frames the view has been still
@@ -430,6 +429,12 @@ DCRSDK_DeathEggFalls:
 		move.b	#VInt_ID_1A,(V_int_routine).w
 		jsr	(Wait_VSync).l
 		movem.l	(sp),d5-d6
+		tst.w	d5				; with the picture, and as long as the way down
+		bne.s	.nosound
+		moveq	#signextendB(sfx_CDCharge),d0
+		jsr	(Play_SFX).l
+
+.nosound:
 		cmpi.w	#22,d5
 		bhs.s	.faded
 		jsr	(Pal_FromBlack).l
@@ -455,10 +460,20 @@ DCRSDK_DeathEggFalls:
 		clr.w	(Camera_Y_pos_P2).w
 
 .follows:
-		cmpi.w	#1,(Events_routine_fg).w	; it has landed
+		cmpi.w	#1,(Events_routine_fg).w	; it has landed, or the shaking after that is over
 		bne.s	.notlanded
-		moveq	#signextendB(sfx_Collapse),d0
-		jsr	(Play_SFX).l
+		tst.w	(Screen_shake_flag).w
+		beq.s	.notlanded
+		move.l	#PCM_LandingSteps,d1		; recorded: it is none of the game's sounds
+		move.w	#LANDING_BLOCKS,d2
+		moveq	#1,d3
+		jsr	(DCRSDK_LoadSound).l
+		st	4(sp)				; d6's top byte: the sound driver is gone
+		moveq	#30,d0				; the sound chip is reset with the Z80, and that takes a while
+
+.reset:
+		dbf	d0,.reset
+		move.w	#$100,(Z80_reset).l
 
 .notlanded:
 		clr.w	(Events_routine_fg).w		; (1 is Sonic's streaks on the other plane)
@@ -481,8 +496,32 @@ DCRSDK_DeathEggFalls:
 		blo.w	.frame
 
 .over:
+		move.l	d6,-(sp)
 		jsr	(Pal_FadeToBlack).l
 		move.w	#((Sound_CDCharge-SndBank)&$7FFF)|$8000,d1
+		move.l	(sp)+,d6
+		bpl.s	.setnote
+		cmpi.w	#30,d6				; Start ended it: not then
+		blo.s	.quiet
+		moveq	#DEATHEGG_AFTER-1,d5
+
+.after:
+		move.b	#VInt_ID_12,(V_int_routine).w
+		jsr	(Wait_VSync).l
+		dbf	d5,.after
+
+.quiet:
+		stopZ80					; to silence, without a click
+		st	(Z80_RAM+zSplashStop).l
+		startZ80
+		move.b	#VInt_ID_12,(V_int_routine).w
+		jsr	(Wait_VSync).l
+		move	sr,-(sp)
+		move	#$2700,sr
+		stopZ80					; the driver's own start does not wait for it
+		jsr	(SndDrvInit).l
+		move	(sp)+,sr
+		rts
 
 .setnote:
 		move	sr,-(sp)

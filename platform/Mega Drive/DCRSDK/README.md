@@ -25,7 +25,7 @@ Run `buildDCRSDK.bat` to make `s3kdcrsdk.bin`. Everything is inside
 - `Launch Base Ending.asm`: Sonic Origins' version. `tools/build_lbz_escape_md.py` makes its art.
 - `Title Back.asm`: PRESS B TO EXIT. `tools/build_title_back_md.py` makes its words.
 - `Credits Screen.asm`: the splash screen and the player for its sound, the CREDITS screen, and the one for all
-  14 Emeralds. `tools/build_credits_art_md.py` packs their art, and `tools/build_splash_sound_md.c` the sound.
+  14 Emeralds. `tools/build_credits_art_md.py` packs their art, and `tools/build_sound_md.c` the sound, as it does the Death Egg's landing.
 - `Tails Assist.asm`: calling Tails, his flight over and the carry controls.
 - `Hyper Tails.asm`: his flag and afterimage.
 - `Levels.asm`: LEVEL LAYOUTS and LEVEL ORDER, with Sonic Jam's layouts.

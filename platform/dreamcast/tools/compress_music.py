@@ -7,7 +7,7 @@ KEEP_PCM16 = True   # TONGARA-EXTRAS: the songs the block ADPCM hurts most stay 
 KEPT = {'15-00.s3p','15-08.s3p','15-s3-00.s3p','15-s3-08.s3p',   # TONGARA-EXTRAS: Sky Sanctuary, every version (also the ending theme)
         '26-00.s3p',                                             # TONGARA-EXTRAS: the S&K credits medley (never sped up)
         '26-credits-00.s3p',                                     # TONGARA-EXTRAS: the CREDITS screen's
-        'splash.s3p',                                            # TONGARA-EXTRAS: the splash screen's sound
+        'splash.s3p','fall.s3p',                                 # TONGARA-EXTRAS: the splash screen's sound and the Death Egg's fall
         '20-00.s3p',                                             # TONGARA-EXTRAS: Azure Lake (competition: never sped up)
         '2b-00.s3p'} if KEEP_PCM16 else set()                     # TONGARA-EXTRAS: the Chaos Emerald jingle (4 s, the block ADPCM's worst: 23 dB)
 paths=[]

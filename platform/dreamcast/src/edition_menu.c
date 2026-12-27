@@ -3,6 +3,7 @@
 #include <string.h>
 #include "dcrsdk_extras.h"
 #include "title_user_logo.inc"
+int dcrsdk_warp_under_load;   /* TONGARA-EXTRAS */
 #define RAM(m,a) ((m)->ram+((a)&65535u))
 #define TRY(x) do {S3kResult e_=(x);if(e_!=S3K_OK)return e_;}while(0)
 static S3kResult draw_bus(void *user,int stopped) {(void)user;(void)stopped;return S3K_OK;}
@@ -198,7 +199,9 @@ S3kResult s3k_edition_menu(S3kGameHost *h) {
         if(armed && (pressed&0xf0u) && selected==CREDITS_CHOICE) {                                      /* TONGARA-EXTRAS: the CREDITS screen, and back here */
             TRY(s3k_play_sfx(m,0xafu,h->bus,h->bus_user));
             TRY(s3k_play_music(m,S3K_SOUND_CMD_FADE_OUT,h->bus,h->bus_user));
+            dcrsdk_warp_under_load=1;                                                                       /* TONGARA-EXTRAS: Dreamcast: the warp plays on through it */
             TRY(s3k_pal_fade_out(m,S3K_FADE_TO_BLACK,s3k_game_wait_vsync,h));
+            dcrsdk_warp_under_load=2;
             TRY(dcrsdk_credits_screen(h));
             TRY(s3k_edition_menu_draw(v,selected));
             TRY(s3k_vdp_dma_queue(v));

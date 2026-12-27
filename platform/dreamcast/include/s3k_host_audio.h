@@ -61,6 +61,7 @@ typedef struct {
 } S3kHostAudio;
 #if S3K_TONGARA_EXTRAS && (DCRSDK_FM_MIX || DC_LIVE_SEPARATE)
 S3kResult dcrsdk_fm_mix_frame(S3kHostAudio *a, int16_t *out, unsigned *frames);   /* TONGARA-EXTRAS */
+void dcrsdk_fm_mix_restart(void);   /* TONGARA-EXTRAS: Dreamcast: the sound started again */
 #if DC_SFX_WORKER
 /* TONGARA-EXTRAS: the live effects' samples on a thread of their own (src/dcrsdk_fm_mix.c, sfx_hand_off): the oldest
    frame given, worked out (0: none waiting); the samples given and not yet made; the frames waiting. The port sets

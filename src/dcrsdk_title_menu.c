@@ -173,6 +173,16 @@ void dcrsdk_title_menu_line(unsigned line)
     menu_art = (uint16_t)((menu_art & 0x9fffu) | line << 13);
 }
 
+static uint16_t text_place(const S3kMemory *memory)
+{
+#if DCRSDK_TITLE_1103
+    if (dcrsdk_title_1103_on(memory))
+        return DCRSDK_TITLE_1103_TEXT;
+#endif
+    (void)memory;
+    return TITLE_TEXT_VRAM;
+}
+
 S3kResult dcrsdk_title_screen_setup(S3kVdp *vdp)
 {
     S3kMemory *memory = vdp->memory;
@@ -180,7 +190,7 @@ S3kResult dcrsdk_title_screen_setup(S3kVdp *vdp)
     dcrsdk_press_start_begin(memory);
 #endif
     if (!dcrsdk_sk_title_on(memory)) {
-        dcrsdk_title_menu_place(TITLE_TEXT_VRAM, TITLE_MENU_X, TITLE_MENU_Y);
+        dcrsdk_title_menu_place(text_place(memory), TITLE_MENU_X, TITLE_MENU_Y);
         dcrsdk_title_menu_letters(TITLE_LETTER_COLOUR);
     }
     if (!dcrsdk_edition_on(memory))

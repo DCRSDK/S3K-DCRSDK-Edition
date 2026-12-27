@@ -138,7 +138,7 @@ On Windows, run `buildDCRSDK.bat`. On Linux and macOS, in the skdisasm folder:
 lua5.4 buildDCRSDK.lua
 ```
 
-The ROM is `s3kdcrsdk.bin`, in the same folder. For this version it's 4,048,288 bytes, with CRC32 `1d007e4f`.
+The ROM is `s3kdcrsdk.bin`, in the same folder. For this version it's 4,048,288 bytes, with CRC32 `d27a615f`.
 
 If it fails:
 
@@ -202,9 +202,9 @@ python3 DCRSDK/tools/build_sk_title_md.py /path/to/S3K-DCRSDK-Edition
 
 ## Tested
 
-Version 1.0 has been played on a real Mega Drive, from a Mega EverDrive X3. What is new since then has been compared with
-the PC version in an emulator, Genesis Plus GX, but not played on the console yet. On 26 December 2026, skdisasm with
-these files copied over it built exactly the ROM that the 1.0.1 patch makes, on Windows.
+Versions 1.0 and 1.0.1 have been played on a real Mega Drive, from a Mega EverDrive X3, and compared with the PC version
+in an emulator, Genesis Plus GX. On 27 December 2026, skdisasm with these files copied over it built exactly the ROM that
+the 1.0.1 patch makes, on Windows.
 
 ## Credits and licences
 

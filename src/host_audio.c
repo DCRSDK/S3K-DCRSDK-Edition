@@ -42,6 +42,9 @@ static void route_effects(S3kHostAudio *a) {
             /* A new song/SEGA/stop clears old effects just as the original
              * shared driver does. New effects later in the queue still play. */
             effects[slot]=(value==0xe3u || value==0xe4u)?value:0xe2u;
+#if DCRSDK_CREDITS_SCREEN
+            if(value<0x33u && dcrsdk_song_over_effects)effects[slot]=0;            /* TONGARA-EXTRAS: CREDITS */
+#endif
         }
     }
     effects[S3K_Z80_PAUSE_FLAG]=music[S3K_Z80_PAUSE_FLAG];

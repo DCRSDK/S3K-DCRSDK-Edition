@@ -162,12 +162,12 @@ def main():
         pool.shutdown()
         for n, t in times.items():
             known.setdefault(n, {})['seconds'] = t
-    subprocess.run([sys.executable, 'tools/build_splash_sound.py', str(music / 'splash.s3p')], check=True, cwd=top)
+    subprocess.run([sys.executable, 'tools/build_splash_sound.py', str(music / 'splash.s3p'), str(music / 'fall.s3p')], check=True, cwd=top)
     subprocess.run([sys.executable, str(tools / 'prepare_music.py')], check=True)
-    extra = sorted(p.name for p in music.glob('*.s3p') if p.name not in jobs and p.name != 'splash.s3p')
+    extra = sorted(p.name for p in music.glob('*.s3p') if p.name not in jobs and p.name not in ('splash.s3p', 'fall.s3p'))
     if extra:
         print('Not on the list, and not needed on the disc: ' + ', '.join(extra))
-    found = {n: hashlib.md5((music / n).read_bytes()).hexdigest() for n in [*jobs, 'splash.s3p']}
+    found = {n: hashlib.md5((music / n).read_bytes()).hexdigest() for n in [*jobs, 'splash.s3p', 'fall.s3p']}
     if o.checksums:
         out = {n: {'md5': found[n], 'seconds': known.get(n, {}).get('seconds', 0)} for n in sorted(found)}
         sums.write_text('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(v)) for n, v in out.items()) + '\n}\n')

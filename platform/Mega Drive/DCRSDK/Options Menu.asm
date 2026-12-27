@@ -20,10 +20,10 @@ OM_BODY_ROW =		3
 OM_BODY_ROWS =		20
 OM_FOOTER_ROW =		24
 OM_TICKER_ROW =		26
-OM_BAND_TOP =		204	; the ticker is on a band in shadow, from this line
-OM_BAND_BOTTOM =	220	; to the one before this
+OM_BAND_TOP =		204	; the ticker is on a band in shadow, 16 lines from this one
 OM_V_COUNTER =		$C00008	; the line the screen is at
-OM_TICKER_TILE =	$680	; its letters, between the planes, in sprites as wide as the screen
+OM_TICKER_TILE =	$680	; its letters, between the planes, a row as wide as the screen
+OM_BAND_TILE =		OM_TICKER_TILE+OM_SCREEN_COLUMNS	; 8, all in the colour that makes a shadow
 OM_ARROW_COLUMN =	38
 OM_HEADING_COLUMN =	4
 OM_LABEL_COLUMN =	6
@@ -146,23 +146,47 @@ OM_Start:
 		bsr.w	DCRSDK_OptionsLoadCodes
 		move.w	#$AAA,(Target_palette_line_2+$C).w	; line 1's text colour: not in the game yet
 
-		lea	(Sprite_table).w,a1		; the ticker's
-		moveq	#1,d1				; link, then what comes after x position and tile
-		move.w	#make_art_tile(OM_TICKER_TILE,0,1),d2
+; The ticker's band is sprites in the colour that puts what is behind them in shadow, so it has
+; no edges to come out wrong on a console. All of plane A is in front, or everything would be.
+		move.l	#vdpComm(VRAM_Plane_A_Name_Table,VRAM,WRITE),(VDP_control_port).l
+		move.l	#(high_priority<<16)|high_priority,d1
+		move.w	#bytesToLcnt(OM_PLANE_COLUMNS*32*2),d0
+
+.front:
+		move.l	d1,(VDP_data_port).l
+		dbf	d0,.front
+		move.l	#vdpComm(VRAM_Plane_A_Name_Table+(OM_TICKER_ROW*OM_PLANE_COLUMNS*2),VRAM,WRITE),(VDP_control_port).l
+		move.w	#make_art_tile(OM_TICKER_TILE,0,1),d1
+		moveq	#OM_SCREEN_COLUMNS-1,d0
+
+.letters:
+		move.w	d1,(VDP_data_port).l
+		addq.w	#1,d1
+		dbf	d0,.letters
+		move.l	#vdpComm(tiles_to_bytes(OM_BAND_TILE),VRAM,WRITE),(VDP_control_port).l
+		moveq	#-1,d1
+		moveq	#bytesToLcnt(tiles_to_bytes(8)),d0
+
+.band:
+		move.l	d1,(VDP_data_port).l
+		dbf	d0,.band
+
+		lea	(Sprite_table).w,a1
+		moveq	#1,d1				; link, then what comes after x position
 		move.w	#$80,d3
 		moveq	#OM_SCREEN_COLUMNS/4-1,d0
 
 .sprite:
-		move.w	#$80+(OM_TICKER_ROW*8),(a1)+
-		move.b	#$C,(a1)+			; 4x1 tiles
+		move.w	#$80+OM_BAND_TOP,(a1)+
+		move.b	#$D,(a1)+			; 4x2 tiles
 		move.b	d1,(a1)+
-		move.w	d2,(a1)+
+		move.w	#make_art_tile(OM_BAND_TILE,3,0),(a1)+
 		move.w	d3,(a1)+
 		addq.w	#1,d1
-		addq.w	#4,d2
 		addi.w	#$20,d3
 		dbf	d0,.sprite
 		clr.b	-5(a1)				; the last one
+		move.w	#$8C89,(VDP_control_port).l
 		move.w	#$4EF9,(H_int_jump).w
 		move.l	#OM_HInt,(H_int_addr).w
 		move.w	#$8A03,(H_int_counter_command).w	; every four lines
@@ -308,12 +332,9 @@ OM_Back:
 
 OM_Exit:
 		move	#$2700,sr
-		lea	(VDP_control_port).l,a6
-		move.w	#$8004,(a6)
-		move.w	#$8C81,(a6)
-		move.l	#HInt,(H_int_addr).w
+		move.w	#$8004,(VDP_control_port).l	; the band stays as it is: the title fades it out, then
+		move.l	#HInt,(H_int_addr).w		; takes its sprites and the shadow away
 		move.w	#$8A00+224-1,(H_int_counter_command).w
-		jsr	(Init_SpriteTable).l
 		move	#$2300,sr
 		jsr	(DCRSDK_SaveOptions).l
 		bsr.w	DCRSDK_SaveCodes
@@ -475,7 +496,7 @@ OM_OpenPage:
 		move.w	d1,(OM_line_count).l
 
 		lea	(OM_plane).l,a5
-		moveq	#0,d0
+		move.l	#(high_priority<<16)|high_priority,d0
 		move.w	#bytesToLcnt(OM_PLANE_COLUMNS*28*2),d1
 
 .clear:
@@ -524,7 +545,7 @@ OM_OpenPage:
 
 OM_DrawBody:
 		lea	(OM_plane+(OM_BODY_ROW*OM_PLANE_COLUMNS*2)).l,a5
-		moveq	#0,d0
+		move.l	#(high_priority<<16)|high_priority,d0
 		move.w	#bytesToLcnt(OM_PLANE_COLUMNS*OM_BODY_ROWS*2),d1
 
 .clear:
@@ -546,7 +567,7 @@ OM_DrawArrows:
 		st	(OM_drawn).l
 		tst.w	(OM_scroll).l
 		beq.s	.top
-		move.w	#OM_GLYPH_TILE+$A,(OM_plane+(OM_BODY_ROW*OM_PLANE_COLUMNS*2)+(OM_ARROW_COLUMN*2)).l
+		move.w	#high_priority+OM_GLYPH_TILE+$A,(OM_plane+(OM_BODY_ROW*OM_PLANE_COLUMNS*2)+(OM_ARROW_COLUMN*2)).l
 
 .top:
 		move.w	(OM_line_count).l,d0
@@ -561,7 +582,7 @@ OM_DrawArrows:
 		blo.s	.bottom
 		lsl.w	#7,d1				; OM_PLANE_COLUMNS*2
 		lea	(OM_plane+((OM_BODY_ROW-1)*OM_PLANE_COLUMNS*2)+(OM_ARROW_COLUMN*2)).l,a5
-		move.w	#OM_GLYPH_TILE+$B,(a5,d1.w)
+		move.w	#high_priority+OM_GLYPH_TILE+$B,(a5,d1.w)
 
 .bottom:
 		rts
@@ -767,6 +788,7 @@ OM_DrawText:
 		move.b	(a0)+,d5
 		bmi.s	.pad
 		add.w	d3,d5
+		ori.w	#high_priority,d5
 		move.w	d5,(a5)+
 		subq.w	#1,d2
 		bra.s	.letter
@@ -774,7 +796,7 @@ OM_DrawText:
 .pad:
 		tst.w	d2
 		ble.s	.done
-		clr.w	(a5)+
+		move.w	#high_priority,(a5)+
 		subq.w	#1,d2
 		bra.s	.pad
 
@@ -979,22 +1001,9 @@ OM_TickerLetter:
 ; End of function OM_MoveTicker
 
 ; ---------------------------------------------------------------------------
-; Every four lines: shadow on for the ticker's band, and a page that is half a row lower is so
-; between its title and the controls
+; Every four lines: a page that is half a row lower is so between its title and the controls
 
 OM_HInt:
-		cmpi.b	#OM_BAND_TOP-1,(OM_V_COUNTER).l
-		blo.s	.body
-		cmpi.b	#OM_BAND_BOTTOM-1,(OM_V_COUNTER).l
-		bhs.s	.under
-		move.w	#$8C89,(VDP_control_port).l
-		rte
-
-.under:
-		move.w	#$8C81,(VDP_control_port).l
-		rte
-
-.body:
 		tst.b	(OM_halved).l
 		beq.s	.done
 		move.l	d0,-(sp)

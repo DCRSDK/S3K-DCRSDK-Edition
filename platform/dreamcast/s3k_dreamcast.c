@@ -17,6 +17,11 @@
 #include "s3k.h"
 #include "s3k_host_audio.h"
 #include "audio_profile.h"
+#include <stddef.h>
+#include <dc/spu.h>
+#include <dc/g2bus.h>
+#include <dc/sound/sfxmgr.h>
+#include <dc/sound/aica_comm.h>   /* TONGARA-EXTRAS: the effects stream's play position */
 #include "transition_io.h"
 #include "vmu_art.h"
 #include "asset_root.h"
@@ -632,7 +637,7 @@ static S3kResult soft_reset_restart(void) {
 #endif
     memory.dropdash_charge=0;memory.peelout_active=0;memory.peelout_charge=0;memory.peelout_clock=0;memory.origins_prev=0xffffu;
     if(reset_asked==RESET_SELECTION) memory.edition_selected=0;
-    memset(&transition_io,0,sizeof transition_io);
+    memset(&transition_io,0,sizeof transition_io);dcrsdk_warp_under_load=0;
     sram_store.loaded=0;   /* the clear took the saves out of RAM: s3k_game's SRAM_Load reads them back, as at power-on */
     reset_asked=RESET_NONE;reset_held_off=1;
     /* TONGARA-EXTRAS: the game reads the pads in its V-int, before each frame's new reading, so
@@ -817,8 +822,11 @@ static S3kResult audio_frame(void){return s3k_chaotix_frame();}
 #define SFX_STREAM_BYTES 8192
 #endif
 static int16_t ring[RING*2];static volatile unsigned ring_r,ring_w;static snd_stream_hnd_t stream;
+static volatile unsigned sfx_ahead;   /* TONGARA-EXTRAS: samples made ahead of a load (sfx_make_ahead) and not yet given back */
 static void *stream_cb(snd_stream_hnd_t h,int bytes,int *got) {
     (void)h;static int16_t out[8192] __attribute__((aligned(32)));unsigned frames=(unsigned)bytes/4u;if (frames>4096) frames=4096;
+    /* TONGARA-EXTRAS: what the load left of them comes out of the first silence after it */
+    while(sfx_ahead&&ring_w-ring_r>frames+640u&&!ring[2*(ring_r%RING)]&&!ring[2*(ring_r%RING)+1]) {ring_r++;sfx_ahead--;}
     for (unsigned i=0;i<frames;i++) {
         if (ring_r!=ring_w) {out[2*i]=ring[2*(ring_r%RING)];out[2*i+1]=ring[2*(ring_r%RING)+1];ring_r++;}
         else {out[2*i]=out[2*i+1]=0;sfx_missing_frames++;}           /* underrun: silence */
@@ -835,20 +843,50 @@ extern void (*s3k_audio_mix_yield)(void);   /* TONGARA-EXTRAS (src/audio_mix.c) 
 #if DC_SFX_PARTS
 /* TONGARA-EXTRAS: the stream asks for its next 64 ms while the sound chip still has 64 ms to play. Effects not made yet
    then are not missing: what is ready goes over in blocks of 512 samples, and the rest when it is made. Silence only
-   when the chip is about to run out: a whole take leaves it 115 ms at the least, and a part adds its own length. */
-static uint32_t sfx_until_ms;
+   when the chip is about to run out, by its own play position. */
+#define SFX_CHIP (SFX_STREAM_BYTES/2u)   /* a side's samples in the sound chip's buffer, played round and round */
+#ifndef AICA_CHANNEL
+#define AICA_CHANNEL(x) (0x020000u+(x)*sizeof(aica_channel_t))   /* (KallistiOS's sound/arm/aica_cmd_iface.h) */
+#endif
+static int sfx_channel=-1;               /* its left side's channel */
+static uintptr_t sfx_left,sfx_right;     /* the sides' places in sound memory */
+static volatile uint32_t sfx_played,sfx_end,sfx_blank;   /* in samples played: now, where the last put ends, and blanked up to */
+static volatile int load_long;           /* the game is in a long load: looked at every 10 ms, so silence goes in that much sooner */
+static uint32_t sfx_place(void) {
+    int old=irq_disable();
+    uint32_t at=g2_read_32(SPU_RAM_UNCACHED_BASE+AICA_CHANNEL(sfx_channel)+offsetof(aica_channel_t,pos))&0xffffu;
+    if(at<SFX_CHIP) sfx_played+=(at-sfx_played)&(SFX_CHIP-1u);
+    at=sfx_played;irq_restore(old);return at;
+}
+static int sfx_left_ms(void) {return (int32_t)(sfx_end-sfx_place())/(int)(AUDIO_RATE/1000);}
 static int sfx_poll(snd_stream_hnd_t h) {
-    if(ring_w-ring_r<512u&&(int32_t)(sfx_until_ms-(uint32_t)timer_ms_gettime64())>0) return 0;
+    if(sfx_channel>=0&&ring_w-ring_r<512u&&sfx_left_ms()>(load_long?30:12)) return 0;
     return snd_stream_poll(h);
+}
+/* What the chip has played is made silent, so if it does run out it plays silence, not its old sound again. */
+static void sfx_blank_played(void) {
+    uint32_t to=(sfx_place()-32u)&~15u,from=sfx_blank;
+    if((int32_t)(sfx_end-SFX_CHIP-from)>0) from=(sfx_end-SFX_CHIP+15u)&~15u;   /* put there since */
+    if((int32_t)(to-from)<=0) return;
+    if(to-from>SFX_CHIP) from=to-SFX_CHIP;
+    sfx_blank=to;
+    while(from!=to) {
+        uint32_t at=from&(SFX_CHIP-1u),n=to-from<SFX_CHIP-at?to-from:SFX_CHIP-at;
+        spu_memset_sq(sfx_left+2u*at,0,2u*n);spu_memset_sq(sfx_right+2u*at,0,2u*n);from+=n;
+    }
 }
 #else
 #define sfx_poll(h) snd_stream_poll(h)
 #endif
 static size_t stream_direct(snd_stream_hnd_t h,uintptr_t left,uintptr_t right,size_t bytes) {   /* TONGARA-EXTRAS: see stream_direct.h */
 #if DC_SFX_PARTS
-    {uint32_t now=(uint32_t)timer_ms_gettime64();unsigned have=ring_w-ring_r;
-     if(have<bytes/4u&&have>=512u&&(int32_t)(sfx_until_ms-now)>0) {bytes=(have&~511u)*4u;sfx_until_ms+=(have&~511u)*1000u/AUDIO_RATE;}
-     else sfx_until_ms=now+115u;}
+    if(!sfx_left) {sfx_left=left&0x7fffffu;sfx_right=right&0x7fffffu;}   /* (its first call is for the buffer's start) */
+    if(sfx_channel>=0) {
+        const unsigned have=ring_w-ring_r;const uint32_t at=((left&0x7fffffu)-sfx_left)/2u,now=sfx_place();
+        if(have<bytes/4u&&have>=512u&&(int32_t)(sfx_end-now)>0) bytes=(have&~511u)*4u;
+        const uint32_t ahead=(at+(uint32_t)(bytes/4u)-now)&(SFX_CHIP-1u);
+        sfx_end=now+(ahead?ahead:SFX_CHIP);
+    }
 #endif
     int got=0;
     const int16_t *pcm=(const int16_t *)stream_cb(h,(int)bytes,&got);return s3k_stream_direct_put(left,right,pcm,got,4096u);
@@ -990,6 +1028,35 @@ static void sfx_need(void) {
     }
     sem_signal(&sfx_go);
 }
+#ifndef DC_LOAD_WATCH
+#define DC_LOAD_WATCH DC_SFX_PARTS   /* TONGARA-EXTRAS: the sound kept going in a long load (0: as before) */
+#endif
+#if DC_LOAD_WATCH
+/* TONGARA-EXTRAS: the sound threads run in the time the game waits for the screen, and a load is one long frame with
+   no wait in it (the data select to a level, the title to the data select: a third of a second, with the console's
+   timing). Nothing topped the sound chip up then, and it played what its buffer held again: the data select's warp
+   heard twice, a gap and a jump in a song's fade. This looks every 10 ms, ahead of the game: once a frame has gone
+   30 ms, the song is topped up from what is decoded, and the effects from what is made, then with silence, and what
+   the chip has played of them is made silent behind it. */
+static volatile uint32_t frame_ms;   /* when the last frame came */
+static void *load_watch(void *unused) {
+    (void)unused;
+    for(;;) {
+        thd_sleep(10);
+        load_long=(uint32_t)timer_ms_gettime64()-frame_ms>30u;
+        if(!load_long) {
+            sfx_blank=(sfx_place()-32u)&~15u;
+            /* the effects are made, but the song's start keeps their thread waiting: the chip's last 45 ms are not left to luck */
+            if(dcrsdk_warp_under_load&&sfx_left_ms()<45) {sfx_up=1;thd_set_prio(sfx_thd,PRIO_DEFAULT-1);sem_signal(&sfx_go);}
+            continue;
+        }
+        sfx_blank_played();
+        s3k_music_stream_feed();
+        sfx_up=1;thd_set_prio(sfx_thd,PRIO_DEFAULT-1);sem_signal(&sfx_go);   /* (sfx_need puts it back) */
+    }
+    return NULL;
+}
+#endif
 static void sfx_thread_start(void) {
     sem_init(&sfx_go,0);sfx_polled_ms=(uint32_t)timer_ms_gettime64();
 #if defined(DC_LAYOUT)
@@ -1004,6 +1071,10 @@ static void sfx_thread_start(void) {
     if(sfx_thd) thd_set_label(sfx_thd,"sfxw");   /* TEST ONLY */
 #endif
     thd_set_prio(sfx_thd,PRIO_DEFAULT+1);
+#if DC_LOAD_WATCH
+    frame_ms=(uint32_t)timer_ms_gettime64();
+    {kthread_t *t=thd_create(true,load_watch,NULL);if(t) thd_set_prio(t,PRIO_DEFAULT-2);}   /* TONGARA-EXTRAS */
+#endif
     s3k_audio_mix_yield=sfx_yield;dcrsdk_sfx_wake=sfx_nowake;dcrsdk_sfx_drain=sfx_drain;dcrsdk_sfx_catch_up=sfx_catch_up;
 }
 #ifdef DC_IRQ_PROFILE
@@ -1079,6 +1150,25 @@ static uint32_t last_wait_us;   /* TONGARA-EXTRAS: the last frame's time left ov
 #ifdef DC_LATE_LOG
 static unsigned fx_runs,fx_us;   /* TEST ONLY: effects frames run, and their time, since the last frame's log */
 #endif
+#ifndef DC_SFX_AHEAD
+#define DC_SFX_AHEAD 10u   /* TONGARA-EXTRAS: frames of effects made ahead of the data select's load (0: none) */
+#endif
+/* TONGARA-EXTRAS: the data select to a level is one long frame, 90 ms and more, and the sound chip has 64 to 128 ms of
+   effects in hand: the warp went quiet in it and came back, heard as two. The screen's fade before it has time to spare,
+   so there the effects engine runs up to ten frames ahead, one a frame, and the warp plays on through the load. The
+   first menu to CREDITS is the same (dcrsdk_warp_under_load). */
+static S3kResult sfx_make_ahead(int software) {
+    static unsigned made;
+    if((!transition_io.held&&dcrsdk_warp_under_load!=1)||software) {made=0;return S3K_OK;}
+    if(made>=DC_SFX_AHEAD) return S3K_OK;
+    made++;
+    int16_t pcm[2*800];uint8_t mail[3],tempo=io.z80[0x1c08];unsigned m=0;
+    memcpy(mail,io.z80+0x1c0a,3);memset(io.z80+0x1c0a,0,3);io.z80[0x1c08]=0;
+    S3kResult e=s3k_host_audio_frame(&audio,pcm,&m);
+    memcpy(io.z80+0x1c0a,mail,3);io.z80[0x1c08]=tempo;
+    for(unsigned i=0;i<m;i++) if(ring_w-ring_r<RING-1) {ring[2*(ring_w%RING)]=pcm[2*i];ring[2*(ring_w%RING)+1]=pcm[2*i+1];ring_w++;}
+    sfx_ahead+=AUDIO_RATE/60u;return e;
+}
 static S3kResult audio_frame(void) {
     int16_t pcm[2*800];unsigned n=0;S3kResult e;
 #ifdef S3K_PERF_HUD
@@ -1195,6 +1285,9 @@ static S3kResult audio_frame(void) {
 #endif   /* TONGARA-EXTRAS: 32 ms of silence (the ring starts zeroed) the stream can draw on */
 #endif
     for (unsigned i=0;i<n;i++) if (ring_w-ring_r<RING-1) {ring[2*(ring_w%RING)]=pcm[2*i];ring[2*(ring_w%RING)+1]=pcm[2*i+1];ring_w++;}
+#if DC_SFX_AHEAD && DC_LIVE_SEPARATE && S3K_DC_MAIN_SOUND && defined(S3K_MUSIC_STREAM)
+    e=sfx_make_ahead(software);if(e!=S3K_OK) return e;   /* TONGARA-EXTRAS */
+#endif
 #if DC_SFX_CATCH_UP && DC_LIVE_SEPARATE && S3K_DC_MAIN_SOUND && defined(S3K_MUSIC_STREAM)
     {   /* TONGARA-EXTRAS: the effects heard in real time. A frame that runs past its vblank (a run of rings, a ring
            loss) makes only one frame of sound, so the stream fell behind and the trim repeated a sample every frame
@@ -1483,6 +1576,9 @@ static S3kResult present(void *user,S3kVdp *v) {
     t=timer_us_gettime64();prof_t[0]+=t-t0;t0=t;
 #endif
 #ifndef S3K_NO_AUDIO
+#if defined(SFX_THREAD)&&DC_LOAD_WATCH
+    frame_ms=(uint32_t)timer_ms_gettime64();   /* TONGARA-EXTRAS: see load_watch */
+#endif
     e=audio_frame();if (e!=S3K_OK) return e;
 #endif
 #if DEFER_ON
@@ -1896,7 +1992,14 @@ int main(int argc,char **argv) {
     if(s3k_chaotix_begin(&memory,io.z80)!=S3K_OK)return 1;
 #else
 #if DC_STREAM_DIRECT
-    snd_stream_init();stream=snd_stream_alloc(stream_cb,SFX_STREAM_BYTES);snd_stream_set_callback_direct(stream,stream_direct);snd_stream_start(stream,AUDIO_RATE,1);   /* TONGARA-EXTRAS */
+    snd_stream_init();
+#if DC_SFX_PARTS
+    const int channel=snd_sfx_chn_alloc();snd_sfx_chn_free(channel);   /* TONGARA-EXTRAS: the first free one: the stream's left side is given it next */
+#endif
+    stream=snd_stream_alloc(stream_cb,SFX_STREAM_BYTES);snd_stream_set_callback_direct(stream,stream_direct);snd_stream_start(stream,AUDIO_RATE,1);   /* TONGARA-EXTRAS */
+#if DC_SFX_PARTS
+    sfx_channel=channel;sfx_end=sfx_place()+SFX_CHIP;   /* TONGARA-EXTRAS: see sfx_place */
+#endif
 #else
     snd_stream_init();stream=snd_stream_alloc(stream_cb,SFX_STREAM_BYTES);snd_stream_start(stream,AUDIO_RATE,1);
 #endif

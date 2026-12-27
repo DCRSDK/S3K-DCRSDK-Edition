@@ -50,7 +50,7 @@ static const uint16_t text_palette[16] = { 0, 0xeee, 0x444, 0x0ee, 0x046, 0xea6,
 typedef struct { uint8_t y, colour; const char *text; } CreditLine;
 static const CreditLine credit_lines[] = {
     { 8, WHITE, "SONIC THE HEDGEHOG 3 & KNUCKLES" },
-    { 16, WHITE, "DCRSDK EDITION V1.0.1 (2026.12.26)" },
+    { 16, WHITE, "DCRSDK EDITION V1.0.1 (2026.12.27)" },
     { 36, BLUE, PORT_NAME " PORT CREDITS" },
     { 56, YELLOW, "PROJECT LEAD" },
     { 64, WHITE, "DCRSDK" },
@@ -213,6 +213,8 @@ static S3kResult draw_credits(S3kGameHost *host)
     return finish(vdp, sprites, &dare, text_palette);
 }
 
+#define WARP_OVER 60u                    /* frames after the fade in: the first menu's warp has ended by then */
+
 /* Shows the credits until a button is pressed. Comes with the screen black, and leaves it black. */
 S3kResult dcrsdk_credits_screen(S3kGameHost *host)
 {
@@ -221,7 +223,9 @@ S3kResult dcrsdk_credits_screen(S3kGameHost *host)
     TRY(draw_credits(host));
     TRY(dcrsdk_play_credits_screen_song(host));
     TRY(dcrsdk_fade_from_black(host, 0));
-    for (;;) {
+    for (unsigned frame = 0;; frame++) {
+        if (frame == WARP_OVER)
+            dcrsdk_warp_under_load = 0;
         *RAM(memory, S3K_RAM_VINT_ROUTINE) = 2;
         TRY(s3k_game_wait_vsync(host, memory));
         uint8_t held = (uint8_t)(*RAM(memory, S3K_RAM_CTRL_1) | *RAM(memory, S3K_RAM_CTRL_2));
@@ -231,6 +235,7 @@ S3kResult dcrsdk_credits_screen(S3kGameHost *host)
         if (released && (pressed & (S3K_PAD_A | S3K_PAD_B | S3K_PAD_C | S3K_PAD_START)))
             break;
     }
+    dcrsdk_warp_under_load = 0;
     TRY(s3k_play_music(memory, S3K_SOUND_CMD_FADE_OUT, host->bus, host->bus_user));
     return s3k_pal_fade_out(memory, S3K_FADE_TO_BLACK, s3k_game_wait_vsync, host);
 }

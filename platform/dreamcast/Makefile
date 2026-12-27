@@ -206,7 +206,7 @@ PVRPRESENT = $(OBJ_DIR)/pvr_present$(TAG).o
 OBJS += $(PVRPRESENT)
 endif
 ifneq ($(MUSIC),0)
-OBJS += $(OBJ_DIR)/music_stream.o $(OBJ_DIR)/music_control.o
+OBJS += $(OBJ_DIR)/music_stream.o $(OBJ_DIR)/music_control.o $(OBJ_DIR)/fall_sound.o
 endif
 
 # -fno-builtin-sincos: several src/*.c files define a static "sincos"; without this GCC warns about a
@@ -304,7 +304,7 @@ PRODUCT ?= S3K-DCRSDK
 # and its title, author, release date and version there (TONGARA-EXTRAS); V1.001 is v1.0.1
 DISC_TITLE ?= SONIC 3 & KNUCKLES - DCRSDK EDITION (V1.0.1)
 DISC_AUTHOR ?= DCRSDK
-DISC_DATE ?= 20261226
+DISC_DATE ?= 20261227
 DISC_VERSION ?= V1.001
 cdi: $(BOOTBIN)
 	mkdir -p disc
@@ -353,6 +353,7 @@ $(OBJ_DIR)/music_stream.o $(OBJ_DIR)/music_control.o $(FRONT): music_stream.h mu
 
 $(FRONT): live_audio.h
 $(OBJ_DIR)/music_stream.o: music_adpcm.h
+$(OBJ_DIR)/fall_sound.o $(OBJ_DIR)/music_control.o: fall_sound.h music_format.h stream_direct.h
 $(FRONT) $(OBJ_DIR)/sfx_bank.o: sfx_bank.h
 $(OBJ_DIR)/sfx_bank.o: continuous_sfx.inc sfx_store.inc
 

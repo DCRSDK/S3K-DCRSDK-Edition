@@ -5,22 +5,19 @@
 ; selector, as a reset does. The label that says so is four sprites, whose tiles are after
 ; the sprite table, free on every title. PRESS B TO EXIT set to OFF hides it.
 ;
-; It is in the Mega Drive's 8 greys. Sonic & Knuckles' and Blue Sphere's titles have
-; colours nothing uses for them. Sonic 3's and the prototype's do not, but use nothing of
-; palette line 4 behind the label. So the greys go there, and a line interrupt under the
-; label brings back the title's own colours.
+; It is in the Mega Drive's 8 greys. Sonic & Knuckles' and Blue Sphere's titles, and
+; Sonic 3's as Sonic comes up, have colours nothing uses for them. Sonic 3's finished title
+; and the prototype's do not, so there it is in the nearest of the title's own. Never change
+; colours part way down the screen for it: on the console that shows as dots.
 ; 'DCRSDK/tools/build_title_back_md.py' makes the art.
 ; ===========================================================================
 
 LABEL_TILE =		$7E2
 LABEL_TILES =		30
-LABEL_SPLIT_LINE =	24
 LABEL_GREYS =		8
 LABEL_KEEP =		$80			; in the maps: the title has the colour already
 
 ExitLabel =		Dynamic_object_RAM+(object_size*20)	; its object. No title uses this slot
-label_split =		$2F			; the line interrupt has begun its work
-label_colours =		$30			; 8 words: what goes back under the label
 
 ; =============== S U B R O U T I N E =======================================
 ; After a title's objects. If either pad has just pressed B, goes there and never returns.
@@ -45,7 +42,7 @@ DCRSDK_TitleBack:
 ; The label for each title. All keep the interrupt mask.
 
 DCRSDK_LabelS3K:					; as Sonic comes up: line 4 is all free
-		lea	LabelMap_Split(pc),a2
+		lea	LabelMap_Free(pc),a2
 		move.w	#make_art_tile(LABEL_TILE,3,1),d3
 		move.w	#128+8,d4
 		bsr.w	DCRSDK_LabelLoad
@@ -55,31 +52,18 @@ DCRSDK_LabelS3K:					; as Sonic comes up: line 4 is all free
 ; ---------------------------------------------------------------------------
 
 DCRSDK_Label1103:
-		lea	LabelMap_Split(pc),a2
-		move.w	#make_art_tile(LABEL_TILE,3,1),d3
-		move.w	#128+8,d4
-		bsr.w	DCRSDK_LabelLoad
-		beq.s	DCRSDK_LabelNone
-		lea	(Normal_palette_line_4).w,a1
-		bra.s	DCRSDK_LabelSplit
+		lea	LabelMap_1103(pc),a2
+		bra.s	DCRSDK_LabelOwn
 ; ---------------------------------------------------------------------------
 
-DCRSDK_LabelS3KTitle:					; with the whole title's colours ready
-		tst.l	(ExitLabel).w
-		beq.s	DCRSDK_LabelNone
-		lea	(Target_palette_line_4).w,a1
+DCRSDK_LabelS3KTitle:					; as the whole title is about to come up
+		lea	LabelMap_S3(pc),a2
 
-; The colours at a1 go to be put back, and the greys in their place
-DCRSDK_LabelSplit:
-		movem.l	2(a1),d0-d3
-		movem.l	d0-d3,(ExitLabel+label_colours).w
-		clr.b	(ExitLabel+label_split).w
-		lea	LabelMap_Split(pc),a2
-		bsr.w	DCRSDK_LabelGreys
-		move.l	#DCRSDK_LabelHInt,(H_int_addr).w
-		move.w	#$8A00+LABEL_SPLIT_LINE-1,(H_int_counter_command).w
-		move.w	(H_int_counter_command).w,(VDP_control_port).l
-		move.w	#$8014,(VDP_control_port).l	; line interrupts on
+DCRSDK_LabelOwn:
+		move.w	#make_art_tile(LABEL_TILE,1,1),d3
+		move.w	#128+8,d4
+		bra.w	DCRSDK_LabelLoad
+; ---------------------------------------------------------------------------
 
 DCRSDK_LabelNone:
 		rts
@@ -200,53 +184,11 @@ Map_ExitLabel:
 		dc.w $0009, 24, $60
 
 ; The colour each grey is in, black to white
-LabelMap_Split:	dc.b 1, 2, 3, 4, 5, 6, 7, 8
+LabelMap_Free:	dc.b 1, 2, 3, 4, 5, 6, 7, 8
+LabelMap_S3:	dc.b $F, $E, $E, $D, $D, $C, $C, 1	; the title's own, in line 2
+LabelMap_1103:	dc.b $F, $F, 2, 2, 2, $A, $A, 1
 LabelMap_BS:	dc.b 2, 3, 4, 5, 6, 7, 8, 9
 LabelMap_SK:	dc.b 3, LABEL_KEEP+$D, 4, 5, 6, 7, $F, LABEL_KEEP+1
-
-; ---------------------------------------------------------------------------
-; Under the label. It comes round again further down, and does the same.
-
-DCRSDK_LabelHInt:
-		movem.l	d0-d4/a0,-(sp)
-		tst.b	(ExitLabel+label_split).w
-		bne.s	.split
-		tst.w	(Normal_palette_line_4+2).w	; the screen is still white
-		bne.s	.done
-		st	(ExitLabel+label_split).w
-
-.split:
-		movem.l	(ExitLabel+label_colours).w,d0-d3
-		move.l	#vdpComm($0062,CRAM,WRITE),d4
-		lea	(VDP_data_port).l,a0
-
-.wait:
-		btst	#2,VDP_control_port+1-VDP_data_port(a0)	; between lines
-		beq.s	.wait
-		move.l	d4,VDP_control_port-VDP_data_port(a0)
-		move.l	d0,(a0)
-		move.l	d1,(a0)
-		move.l	d2,(a0)
-		move.l	d3,(a0)
-
-.done:
-		movem.l	(sp)+,d0-d4/a0
-		rte
-; End of function DCRSDK_LabelHInt
-
-; =============== S U B R O U T I N E =======================================
-; A fade to black or white has ended, and the title with it
-
-DCRSDK_LabelOff:
-		cmpi.l	#DCRSDK_LabelHInt,(H_int_addr).w
-		bne.s	.done
-		move.w	#$8004,(VDP_control_port).l
-		move.l	#HInt,(H_int_addr).w
-		move.w	#$8AFF,(H_int_counter_command).w
-
-.done:
-		rts
-; End of function DCRSDK_LabelOff
 
 ; ---------------------------------------------------------------------------
 ArtKos_ExitLabel:	binclude "DCRSDK/Exit Label.kos"
