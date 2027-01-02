@@ -406,7 +406,11 @@ static int bg_run(const S3kVdp *v,const uint8_t *vsram,unsigned y,unsigned cells
 #define bg_run(v,vsram,y,cx,cy,margin,x0,x1) 0
 #endif
 /* ---- fast walker (from the 3DS copy) ---------------------------------------------------------------------------- */
+#if S3K_TONGARA_EXTRAS && DCRSDK_TITLE_BACK
+typedef struct { int16_t sy,sx;uint16_t attr;uint8_t sh,sw,zero_x,label; } S3kFastSprite;   /* TONGARA-EXTRAS: label, the B label's own palette line */
+#else
 typedef struct { int16_t sy,sx;uint16_t attr;uint8_t sh,sw,zero_x; } S3kFastSprite;
+#endif
 typedef struct { unsigned count,links[80];S3kFastSprite spr[80];uint8_t line_count[240],line_list[240][80]; } S3kFastChain;
 static S3kResult build_chain(const uint8_t *sat,unsigned maximum,S3kFastChain *out) {
     unsigned index=0,count=0;uint8_t visited[80]={0};
@@ -422,6 +426,9 @@ static S3kResult build_chain(const uint8_t *sat,unsigned maximum,S3kFastChain *o
         unsigned size=s3k_be16(a+2u)>>8,raw_x=s3k_be16(a+6u)&511u;
         sp->sy=(int16_t)((int)(s3k_be16(a)&511u)-128);sp->sh=(uint8_t)((size&3u)+1u);sp->sw=(uint8_t)(((size>>2)&3u)+1u);
         sp->attr=s3k_be16(a+4u);sp->sx=(int16_t)((int)raw_x-128);sp->zero_x=(uint8_t)(raw_x==0);
+#if S3K_TONGARA_EXTRAS && DCRSDK_TITLE_BACK
+        sp->label=(uint8_t)((s3k_be16(a)&DCRSDK_LABEL_SPRITE)!=0);   /* TONGARA-EXTRAS: the B label */
+#endif
         int y0=sp->sy<0?0:sp->sy,y1=sp->sy+(int)sp->sh*8;if (y1>240) y1=240;
         for (int y=y0;y<y1;y++) out->line_list[y][out->line_count[y]++]=(uint8_t)e;
     }
@@ -515,6 +522,9 @@ static void sprite_line(const S3kVdp *v,unsigned y,unsigned w,int margin,int sha
                 if (!pixel||line_occupied[x]) continue;
                 line_occupied[x]=1;
                 uint8_t *o=&line_col[x];
+#if S3K_TONGARA_EXTRAS && DCRSDK_TITLE_BACK
+                if (sp->label) {*o=(uint8_t)(DCRSDK_LABEL_PIXEL|pixel);continue;}   /* TONGARA-EXTRAS: the B label's own palette line, in front */
+#endif
                 if (ops&&pixel>=14u) {
                     if (pixel==14u) {if (*o&PIXEL_SHADOW) *o&=(uint8_t)~PIXEL_SHADOW;else *o|=PIXEL_HIGHLIGHT;}
                     else {*o|=PIXEL_SHADOW;*o&=(uint8_t)~PIXEL_HIGHLIGHT;}
