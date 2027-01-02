@@ -25,7 +25,7 @@ S3kResult s3k_dropdash_air(S3kMemory *m,uint32_t a,int ready,int *used,S3kZ80Bus
         (*RAM(m,S3K_RAM_CHAOS_EMERALDS)>=dcrsdk_game_genie_or(m,DCRSDK_GG_SONIC_SUPER_EMERALDS,7u) && !*RAM(m,S3K_RAM_EMERALDS_CONVERTED));
     int rings=s3k_be16(RAM(m,S3K_RAM_RING_COUNT))>=dcrsdk_game_genie_or(m,DCRSDK_GG_SONIC_SUPER_RINGS,50u);
     int any_time=dcrsdk_game_genie(m,DCRSDK_GG_SONIC_SUPER_ANY_TIME) || dcrsdk_game_genie(m,DCRSDK_GG_SONIC_HYPER_ANY_TIME);
-    if ((any_time || (emeralds && rings)) && *RAM(m,S3K_RAM_HUD_TIMER_UPDATE)) {
+    if ((any_time || (emeralds && rings)) && *RAM(m,S3K_RAM_HUD_TIMER_UPDATE) && !dcrsdk_super_button_on(m)) {   /* TONGARA-EXTRAS: SUPER BUTTON */
 #else
     int emeralds=*RAM(m,S3K_RAM_SUPER_EMERALDS)>=7u ||
         (*RAM(m,S3K_RAM_CHAOS_EMERALDS)>=7u && !*RAM(m,S3K_RAM_EMERALDS_CONVERTED));

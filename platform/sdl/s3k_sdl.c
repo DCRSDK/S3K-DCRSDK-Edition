@@ -70,6 +70,13 @@ static uint8_t controller_pad(SDL_GameController *c) {
     if (SDL_GameControllerGetButton(c,SDL_CONTROLLER_BUTTON_START)) r|=S3K_PAD_START;
     return r;
 }
+/* TONGARA-EXTRAS: SUPER BUTTON : Y, or the C rule for a pad without one and for the keyboard. */
+static unsigned super_button(SDL_GameController *c) {
+    if (keys_pad&S3K_PAD_C) return DCRSDK_PAD_ONLY_ABC;
+    if (!c) return 0;
+    if (SDL_GameControllerGetBindForButton(c,SDL_CONTROLLER_BUTTON_Y).bindType==SDL_CONTROLLER_BINDTYPE_NONE) return DCRSDK_PAD_ONLY_ABC;
+    return SDL_GameControllerGetButton(c,SDL_CONTROLLER_BUTTON_Y)?DCRSDK_PAD_SUPER:0u;
+}
 static uint8_t key_bit(SDL_Keycode k) {
     switch (k) {
     case SDLK_UP:return S3K_PAD_UP;case SDLK_DOWN:return S3K_PAD_DOWN;case SDLK_LEFT:return S3K_PAD_LEFT;case SDLK_RIGHT:return S3K_PAD_RIGHT;
@@ -272,6 +279,7 @@ static S3kResult present(void *user,S3kVdp *v) {
     int focused=(SDL_GetWindowFlags(window)&SDL_WINDOW_INPUT_FOCUS)!=0;
     io.pad[0]=focused?(uint8_t)(keys_pad|controller_pad(pads_open[0])):0;
     io.pad[1]=focused?controller_pad(pads_open[1]):0;
+    dcrsdk_super_button_pad(focused?super_button(pads_open[0]):0u);                   /* TONGARA-EXTRAS: SUPER BUTTON */
     /* 60 Hz pacing (NTSC). */
     uint64_t now=SDL_GetPerformanceCounter();
     next_frame+=perf_freq/60u;

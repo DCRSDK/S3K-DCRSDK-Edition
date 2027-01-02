@@ -953,6 +953,7 @@ static S3kResult emeralds(Ctx *c,uint32_t a0) {
         if (!d5) continue;
         if (d5==3) d6=0x0c;
         d6=(uint8_t)(d6+d2);
+        if (amy_slots(m) && rd16(m,S3K_RAM_EMERALD_FLICKER)==2u) d6=dcrsdk_amy_emerald_frame(d6);   /* AMY: the next frame is the white one */
         s3k_put16(a1,d0);s3k_put16(a1+2,d1);a1[5]=d6;
     }
     cpu_time(12);                                                                   /* TONGARA-EXTRAS: 68000 time: jmp Draw_Sprite */
@@ -1391,6 +1392,7 @@ S3kResult s3k_save_screen(S3kGameHost *h) {
     TRY(wait_vsync(h,0x1e));
     cpu_time(12,12,8,18);                                                           /* TONGARA-EXTRAS: 68000 time: lea, lea, movea.w, jsr KosArt_To_VDP */
     TRY(kos_art_to_vdp(m,S3K_ROM_SS_EXTRA_ART,(uint16_t)(TILE_SAVE_EXTRA*32u)));
+    if (amy_slots(m)) wr16(m,S3K_RAM_EMERALD_FLICKER,0);   /* AMY: no flash before the first one (see emeralds) */
     if (amy_slots(m))   /* AMY: her picture and lives block, where nothing else is on this screen */
         dcrsdk_vdp_vram_copy(v,(uint16_t)(S3K_AMY_DS_TILE*32u),s3k_amy_data+(S3K_AMY_DS_TILES-S3K_AMY_BASE),S3K_AMY_DS_TILES_SIZE);
     if (metal_slots(m))   /* METAL SONIC: his, in the free tiles between the Extra art and the zone card */

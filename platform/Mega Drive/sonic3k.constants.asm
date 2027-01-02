@@ -3,7 +3,8 @@
 DCRSDK_Edition = 0
 	endif
 
-DCRSDK_OPTION_SLOTS =	90	; most settings the options screen can have
+DCRSDK_OPTION_SLOTS =	92	; most settings the options screen can have
+DCRSDK_SAVED_SLOTS =	90	; and how many have a byte of their own in SRAM, which is full
 DCRSDK_CODE_BITS =	12	; bytes for the AR/GG codes that are on or off
 
 ; Z clear if a code is on; see DCRSDK/Codes.asm
@@ -296,7 +297,7 @@ SRAM_DCRSDK_codes	ds.w SRAM_DCRSDK_codes_size	; AR/GG CODES
 	ds.w 2	; unused
 SRAM_DCRSDK_codes_backup	ds.w SRAM_DCRSDK_codes_size
 	ds.w 1	; unused
-SRAM_DCRSDK_size =	DCRSDK_OPTION_SLOTS+4	; $5E bytes: DCRSDK_options, an identifying word and a checksum
+SRAM_DCRSDK_size =	DCRSDK_SAVED_SLOTS+4	; $5E bytes: DCRSDK_options, an identifying word and a checksum
 SRAM_DCRSDK		ds.w SRAM_DCRSDK_size	; the options screen's settings
 SRAM_DCRSDK_backup	ds.w SRAM_DCRSDK_size	; up to 1KB
     endif
@@ -427,7 +428,13 @@ DCRSDK_peelout_timer		ds.b 1			; frames of PEEL OUT, SONIC CD's charge
     endif
 Camera_max_Y_pos_changing	ds.b 1			; set when the maximum camera Y pos is undergoing a change
 Dynamic_resize_routine		ds.b 1
+    if DCRSDK_Edition				; two more are among DCRSDK_options
+DCRSDK_super_pad		ds.b 1			; SUPER BUTTON: see DCRSDK/Super Button.asm
+DCRSDK_jumped_with		ds.b 1			; the buttons the jump began with, for that
+			ds.b 1				; unused
+    else
 			ds.b 5				; unused
+    endif
 Fast_V_scroll_flag		ds.b 1			; if this is set vertical scroll when the player is on the ground and has a speed of less than $800 is capped at 24 pixels per frame instead of 6
 V_scroll_value_P2_copy		ds.l 1			; upper word for foreground, lower word for background
 Camera_X_diff			ds.w 1			; difference between Camera_X_pos_copy and Camera_X_pos_BG_copy, used for background collision in SSZ and other levels

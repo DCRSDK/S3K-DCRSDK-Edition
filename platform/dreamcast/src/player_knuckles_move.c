@@ -504,7 +504,7 @@ S3kResult s3k_knux_test_for_glide(S3kMemory *m,uint32_t object,uint32_t speeds,S
 #else                                                                               /* TONGARA-EXTRAS */
         if (s3k_be16(RAM(m,S3K_RAM_RING_COUNT))<50u) goto loc_1786C;
 #endif                                                                              /* TONGARA-EXTRAS */
-        if (*RAM(m,S3K_RAM_HUD_TIMER_UPDATE)) return s3k_knux_transform(m,object,speeds,bus,user);
+        if (*RAM(m,S3K_RAM_HUD_TIMER_UPDATE) && !dcrsdk_super_button_on(m)) return s3k_knux_transform(m,object,speeds,bus,user);
     }
 loc_1786C:
     cpu_time(20,16,16,20,16,20,((uint16_t)(s3k_be16(o+26)+0x200u)&0x8000u)?8:10);   /* TONGARA-EXTRAS: 68000 time: loc_1786C: bclr, move.b, move.b, bclr, move.b, addi.w, bpl.s */
@@ -566,5 +566,6 @@ S3kResult s3k_knux_transform(S3kMemory *m,uint32_t object,uint32_t speeds,S3kZ80
     TRY(s3k_play_sfx(m,S3K_SOUND_SUPER_TRANSFORM,bus,user));
     cpu_time(4,12);                                                                 /* TONGARA-EXTRAS: 68000 time: moveq, jmp Play_Music */
     if (dcrsdk_game_genie(m,DCRSDK_GG_NO_SUPER_MUSIC) || dcrsdk_game_genie(m,DCRSDK_GG_NO_INVINCIBILITY_MUSIC)) return S3K_OK;   /* TONGARA-EXTRAS: Game Genie codes */
+    if (dcrsdk_super_keeps_music(m)) return S3K_OK;                                   /* TONGARA-EXTRAS: SUPER THEME: OFF */
     return s3k_play_music(m,S3K_MUSIC_INVINCIBILITY,bus,user);
 }

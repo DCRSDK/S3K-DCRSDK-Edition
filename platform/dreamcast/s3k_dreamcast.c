@@ -1455,6 +1455,21 @@ static uint8_t read_pad(int port) {
     return p;
 }
 
+/* TONGARA-EXTRAS: SUPER BUTTON : Y, which the game has no use for. In a jump it is then only that, and not the speed
+   readout's button as well. */
+static unsigned super_button(void) {
+    maple_device_t *dev=maple_enum_type(0,MAPLE_FUNC_CONTROLLER);if (!dev) return 0;
+    const cont_state_t *st=(const cont_state_t *)maple_dev_status(dev);
+    return st && (st->buttons&CONT_Y)?DCRSDK_PAD_SUPER:0u;
+}
+#ifdef S3K_PERF_HUD
+static int y_turns_super(void) {
+    enum { STATUS=42,IN_AIR=2 };
+    return dcrsdk_super_button_on(&memory)&&(memory.ram[S3K_RAM_GAME_MODE&65535u]&0x7fu)==S3K_MODE_LEVEL&&
+           (memory.ram[(S3K_RAM_PLAYER_1+STATUS)&65535u]&IN_AIR);
+}
+#endif
+
 #ifdef S3K_RENDER_VERIFY
 /* RENDER=verify: render the frame with the reference as well and report the first pixel that differs. The reference
  * fills its own buffer, because the fast renderer has already written `indices`. */
@@ -1712,6 +1727,7 @@ lg_split[1]=s3k_lt_ym;lg_split[2]=s3k_lt_psg;lg_split[3]=s3k_lt_ymsamples;s3k_lt
 #endif
     if (!startup_first_frame) {startup_first_frame=1;startup_mark("first frame submitted");}
     io.pad[0]=read_pad(0);io.pad[1]=read_pad(1);
+    dcrsdk_super_button_pad(super_button());                                          /* TONGARA-EXTRAS: SUPER BUTTON */
 #ifdef DC_TEST_TOUR
     {   /* TEST ONLY: every act in turn from the title on, DC_TEST_TOUR frames each, running right and jumping (the
            host test's autorun), started as the level select starts them */
@@ -1824,11 +1840,11 @@ static unsigned title;
      /* TONGARA-EXTRAS: Y on its own, as it is let go. The reset buttons hold Y with the others,
         so a reset no longer shows or hides the display. */
      {static int y_held,y_with_others;unsigned buttons=st?st->buttons:0u;int tap=0;
-      if(buttons&CONT_Y) {y_held=1;if(buttons&(RESET_PAD&~CONT_Y)) y_with_others=1;}
+      if(buttons&CONT_Y) {y_held=1;if((buttons&(RESET_PAD&~CONT_Y))||y_turns_super()) y_with_others=1;}
       else {tap=y_held&&!y_with_others;y_held=y_with_others=0;}
       s3k_perf_hud_button(tap);}}
 #else
-     s3k_perf_hud_button(st&&(st->buttons&CONT_Y));}
+     s3k_perf_hud_button(st&&(st->buttons&CONT_Y)&&!y_turns_super());}
 #endif
 #endif
     if(transition_io.held&&s3k_transition_blank(v->cram,v->registers[1]&64u,split.line?split.cram:NULL)) {

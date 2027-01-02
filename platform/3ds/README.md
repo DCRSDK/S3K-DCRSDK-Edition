@@ -53,6 +53,7 @@ Sonic 3 alone isn't enough, and ROM hacks and `.smd` files won't work.
 | 3D slider | Depth, or none |
 | Select | Bottom screen: your picture, or the speed readout |
 | Start+Select | Quit |
+| X in a jump | Turn Super, and back, with SUPER BUTTON on |
 
 Sonic's new moves are in the [main README](../../README.md#sonics-new-moves).
 

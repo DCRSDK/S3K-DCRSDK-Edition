@@ -44,7 +44,7 @@ Burn the `.cdi` to a CD-R, or copy it to the SD card of a GDEMU or similar. It a
 | Buttons | Action |
 |---|---|
 | A+B+X+Y+Start | Reset (Ctrl+Alt+Delete on a keyboard) |
-| Y | Show or hide the speed readout |
+| Y | Show or hide the speed readout. With SUPER BUTTON on, Y in a jump turns you Super, and back |
 
 A reset takes you back one stage at a time: from a game to the SEGA screen, from a title screen to the first
 menu, and from the first menu out to the Dreamcast's own menu (or to dcload, if you started it from there). If a

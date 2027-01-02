@@ -611,6 +611,7 @@ static S3kResult present(void *user,S3kVdp *v) {
     prof_report();sram_tick();
     if (!aptMainLoop()) running=0;
     io.pad[0]=read_pad();io.pad[1]=0;
+    dcrsdk_super_button_pad((hidKeysHeld()&KEY_X)?DCRSDK_PAD_SUPER:0u);                /* TONGARA-EXTRAS: SUPER BUTTON : the top button */
     prof_mark=svcGetSystemTick();main_stage=ST_LOGIC;
     return running?S3K_OK:S3K_STOPPED;
 }

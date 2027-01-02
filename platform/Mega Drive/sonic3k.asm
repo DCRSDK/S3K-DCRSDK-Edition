@@ -1328,6 +1328,13 @@ Poll_Controllers:
 		lea	(Ctrl_1).w,a0
 		lea	(HW_Port_1_Data).l,a1
 		bsr.s	Poll_Controller	; poll first controller
+	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_SUPER_BUTTON).w
+		beq.s	.nosuper
+		jsr	(DCRSDK_PollSuperButton).l
+
+.nosuper:
+	endif
 		addq.w	#2,a1	; poll second controller
 ; End of function Poll_Controllers
 
@@ -4823,6 +4830,13 @@ SuperHyper_PalCycle_Revert:	; runs the fade in transition backwards
 	else
 		; Bug: this only clears the high byte of Palette_frame, causing subsequent
 		; fade-ins to pull color values from PalCycle_SuperTails
+	if DCRSDK_Edition
+		tst.b	(DCRSDK_options+OPT_FIX_SUPER_COLOURS).w
+		beq.s	.half
+		move.b	#0,(Palette_frame+1).w		; all of it: see src/palette.c
+
+.half:
+	endif
 		move.b	#0,(Palette_frame).w
 	endif
 		move.b	#0,(Super_palette_status).w	; 0 = off
@@ -18046,6 +18060,9 @@ loc_D750:
 
 loc_D768:
 		add.b	d2,d6
+	if DCRSDK_Edition
+		jsr	(DCRSDK_AmyEmeraldFlash).l
+	endif
 		move.w	d0,(a1)
 		move.w	d1,sub2_y_pos-sub2_x_pos(a1)
 		move.b	d6,sub2_mapframe-sub2_x_pos(a1)
@@ -23020,6 +23037,9 @@ loc_10BF0:
 		move.w	(Ctrl_1).w,(Ctrl_1_logical).w	; copy new held buttons, to enable joypad control
 
 loc_10BFC:
+	if DCRSDK_Edition
+		jsr	(DCRSDK_SuperButton).l
+	endif
 		btst	#0,object_control(a0)	; is Sonic interacting with another object that holds him in place or controls his movement somehow?
 		beq.s	loc_10C0C		; if yes, branch to skip Sonic's control
 		move.b	#0,double_jump_flag(a0)	; enable double jump
@@ -27581,6 +27601,9 @@ loc_13840:
 		bsr.w	Tails_CPU_Control
 
 loc_1384A:
+	if DCRSDK_Edition
+		jsr	(DCRSDK_SuperButton).l
+	endif
 		btst	#0,object_control(a0)
 		beq.s	loc_13872
 		move.b	#0,double_jump_flag(a0)
@@ -31922,6 +31945,9 @@ loc_165A2:
 		move.w	(Ctrl_1).w,(Ctrl_1_logical).w
 
 loc_165AE:
+	if DCRSDK_Edition
+		jsr	(DCRSDK_SuperButton).l
+	endif
 		btst	#0,object_control(a0)
 		beq.s	loc_165BE
 		move.b	#0,double_jump_flag(a0)
@@ -206474,6 +206500,7 @@ SSLayoutData2_Kos:
 		include "DCRSDK/Big Arms.asm"
 		include "DCRSDK/Origins Sprites.asm"
 		include "DCRSDK/Idle.asm"
+		include "DCRSDK/Super Button.asm"
 		include "DCRSDK/Time Over.asm"
 		include "DCRSDK/Soundtrack.asm"
 		include "DCRSDK/Launch Base Ending.asm"

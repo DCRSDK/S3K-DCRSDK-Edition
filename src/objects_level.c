@@ -895,6 +895,7 @@ static S3kResult monitor_give(S3kMemory *m,uint32_t a0,S3kZ80Bus bus,void *user)
         cpu_time(16,16,20,4,20);                                                    /* TONGARA-EXTRAS: 68000 time: move.b, move.b, bset, moveq, jsr Play_SFX */
         p1[CONTROL]=0x81;p1[INVINCIBLE_T]=0;p[STATUS2]|=2u;
         TRY(s3k_play_sfx(m,(uint8_t)S3K_SOUND_SUPER_TRANSFORM,bus,user));
+        if (dcrsdk_super_keeps_music(m)) return S3K_OK;                    /* TONGARA-EXTRAS: SUPER THEME: OFF */
         if (dcrsdk_game_genie(m,DCRSDK_GG_NO_INVINCIBILITY_MUSIC)) return S3K_OK;   /* TONGARA-EXTRAS: Game Genie codes */
         cpu_time(4,12);                                                             /* TONGARA-EXTRAS: 68000 time: moveq, jmp Play_Music */
         return s3k_play_music(m,(uint8_t)S3K_MUSIC_INVINCIBILITY,bus,user);

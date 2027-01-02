@@ -605,6 +605,7 @@ S3kResult s3k_sonic_transform(S3kMemory *m,uint32_t object,uint32_t speeds,S3kZ8
     TRY(s3k_play_sfx(m,S3K_SOUND_SUPER_TRANSFORM,bus,user));
     cpu_time(4,12);                                                                 /* TONGARA-EXTRAS: 68000 time: moveq, jmp Play_Music */
     if (dcrsdk_game_genie(m,DCRSDK_GG_NO_SUPER_MUSIC) || dcrsdk_game_genie(m,DCRSDK_GG_NO_INVINCIBILITY_MUSIC)) return S3K_OK;   /* TONGARA-EXTRAS: Game Genie codes */
+    if (dcrsdk_super_keeps_music(m)) return S3K_OK;                                   /* TONGARA-EXTRAS: SUPER THEME: OFF */
     return s3k_play_music(m,S3K_MUSIC_INVINCIBILITY,bus,user);
 }
 S3kResult s3k_sonic_shield_moves(S3kMemory *m,uint32_t object,uint32_t speeds,S3kZ80Bus bus,void *user) {
@@ -667,7 +668,7 @@ S3kResult s3k_sonic_shield_moves(S3kMemory *m,uint32_t object,uint32_t speeds,S3
             (*RAM(m,S3K_RAM_CHAOS_EMERALDS)>=dcrsdk_game_genie_or(m,DCRSDK_GG_SONIC_SUPER_EMERALDS,7u) && !*RAM(m,S3K_RAM_EMERALDS_CONVERTED));
         int rings=s3k_be16(RAM(m,S3K_RAM_RING_COUNT))>=dcrsdk_game_genie_or(m,DCRSDK_GG_SONIC_SUPER_RINGS,50u);
         int any_time=dcrsdk_game_genie(m,DCRSDK_GG_SONIC_SUPER_ANY_TIME) || dcrsdk_game_genie(m,DCRSDK_GG_SONIC_HYPER_ANY_TIME);
-        if ((any_time || (emeralds && rings)) && *RAM(m,S3K_RAM_HUD_TIMER_UPDATE))
+        if ((any_time || (emeralds && rings)) && *RAM(m,S3K_RAM_HUD_TIMER_UPDATE) && !dcrsdk_super_button_on(m))   /* TONGARA-EXTRAS: SUPER BUTTON */
 #else
         int emeralds=*RAM(m,S3K_RAM_SUPER_EMERALDS)>=7u ||
             (*RAM(m,S3K_RAM_CHAOS_EMERALDS)>=7u && !*RAM(m,S3K_RAM_EMERALDS_CONVERTED));
@@ -1723,6 +1724,7 @@ S3kResult s3k_tails_transform(S3kMemory *m,uint32_t object,uint32_t speeds,S3kZ8
     o[53]=0;o[43]|=2u;TRY(s3k_play_sfx(m,S3K_SOUND_SUPER_TRANSFORM,bus,user));
     cpu_time(4,12);                                                                 /* TONGARA-EXTRAS: 68000 time: moveq, jmp Play_Music */
     if (dcrsdk_game_genie(m,DCRSDK_GG_NO_SUPER_MUSIC) || dcrsdk_game_genie(m,DCRSDK_GG_NO_INVINCIBILITY_MUSIC)) return S3K_OK;   /* TONGARA-EXTRAS: Game Genie codes */
+    if (dcrsdk_super_keeps_music(m)) return S3K_OK;                                   /* TONGARA-EXTRAS: SUPER THEME: OFF */
     return s3k_play_music(m,S3K_MUSIC_INVINCIBILITY,bus,user);
 }
 #endif
@@ -1765,7 +1767,7 @@ S3kResult s3k_tails_jump_height(S3kMemory *m,uint32_t object,uint32_t speeds,S3k
             dcrsdk_game_genie(m,DCRSDK_GG_TAILS_SUPER_NO_EMERALDS) || dcrsdk_tails_chaos_emeralds(m);   /* TONGARA-EXTRAS: Game Genie codes, SUPER TAILS */
         int rings=s3k_be16(RAM(m,S3K_RAM_RING_COUNT))>=50u || dcrsdk_game_genie(m,DCRSDK_GG_TAILS_NO_RINGS);
         if (!*RAM(m,S3K_RAM_SUPER_TAILS_FLAG) && (dcrsdk_game_genie(m,DCRSDK_GG_TAILS_HYPER_ANY_TIME) || dcrsdk_game_genie(m,DCRSDK_GG_TAILS_SUPER_ANY_TIME) || (emeralds && rings)) &&
-            *RAM(m,S3K_RAM_HUD_TIMER_UPDATE))
+            *RAM(m,S3K_RAM_HUD_TIMER_UPDATE) && !dcrsdk_super_button_on(m))         /* TONGARA-EXTRAS: SUPER BUTTON */
             return s3k_tails_transform(m,object,speeds,bus,user);
 #else
         if (!*RAM(m,S3K_RAM_SUPER_TAILS_FLAG) && *RAM(m,S3K_RAM_SUPER_EMERALDS)>=7u &&
@@ -2982,6 +2984,9 @@ S3kResult s3k_tails_control_result(S3kMemory *m,uint32_t object,S3kZ80Bus bus,vo
     if (cpu) cpu_time(12,s3k_be16(RAM(m,S3K_RAM_COMPETITION))?10:8);                /* TONGARA-EXTRAS: 68000 time: tst.w, bne.s */
     if (cpu && !s3k_be16(RAM(m,S3K_RAM_COMPETITION))) cpu_time(18);                 /* TONGARA-EXTRAS: 68000 time: bsr.w Tails_CPU_Control */
     if (cpu && !s3k_be16(RAM(m,S3K_RAM_COMPETITION))) TRY(s3k_tails_cpu_control(m,object,bus,user));
+#if S3K_TONGARA_EXTRAS && DCRSDK_SUPER_BUTTON
+    TRY(dcrsdk_super_button(m,object,S3K_RAM_MAX_SPEED_P2,RAM(m,S3K_RAM_CTRL_2_PRESSED_LOGICAL),bus,user));   /* TONGARA-EXTRAS: SUPER BUTTON */
+#endif
     int held=(o[46]&1u)!=0;                                                         /* TONGARA-EXTRAS: 68000 time: object_control bit 0, kept for the movem.l after the modes */
     cpu_time(16,held?8:10);                                                         /* TONGARA-EXTRAS: 68000 time: btst, beq.s */
     if (held) cpu_time(16,12,*RAM(m,S3K_RAM_FLYING_CARRYING_SONIC)?8:10);           /* TONGARA-EXTRAS: 68000 time: move.b, tst.b, beq.s */
@@ -3135,6 +3140,9 @@ S3kResult s3k_sonic_control(S3kMemory *m,uint32_t object,uint32_t dust,uint32_t 
     if (!*RAM(m,S3K_RAM_CTRL_1_LOCKED)) cpu_time(20);                               /* TONGARA-EXTRAS: 68000 time: move.w */
     if (!*RAM(m,S3K_RAM_CTRL_1_LOCKED)) s3k_put16(RAM(m,S3K_RAM_CTRL_HELD_LOGICAL),s3k_be16(RAM(m,S3K_RAM_CTRL_1)));
     TRY(s3k_dropdash_ground(m,object,bus,user));
+#if S3K_TONGARA_EXTRAS && DCRSDK_SUPER_BUTTON
+    TRY(dcrsdk_super_button(m,object,speeds,RAM(m,S3K_RAM_CTRL_PRESSED_LOGICAL),bus,user));   /* TONGARA-EXTRAS: SUPER BUTTON */
+#endif
     int held=(o[46]&1u)!=0;                                                         /* TONGARA-EXTRAS: 68000 time: object_control bit 0, kept for the movem.l after the modes */
     cpu_time(16,held?8:10);                                                         /* TONGARA-EXTRAS: 68000 time: btst, beq.s */
     if (held) cpu_time(16,10);                                                      /* TONGARA-EXTRAS: 68000 time: move.b, bra.s */
@@ -3175,6 +3183,30 @@ S3kResult s3k_sonic_control(S3kMemory *m,uint32_t object,uint32_t dust,uint32_t 
     cpu_time(16);                                                                   /* TONGARA-EXTRAS: 68000 time: locret_10C8E: rts */
     return touched;
 }
+/* SonicKnux_SuperHyper's .revertToNormal. TONGARA-EXTRAS: a routine of its own, so that SUPER BUTTON can call it */
+S3kResult s3k_player_super_end(S3kMemory *m,uint32_t object,uint32_t speeds) {
+    uint8_t *o;TRY(motion_object(m,object,&o));
+    cpu_time(16,16,16,16,16,12,o[56]?10:8);                                         /* TONGARA-EXTRAS: 68000 time: move.b, move.w, move.b, move.b, move.b, tst.b, bne.s */
+    if (!o[56]) cpu_time(24);                                                       /* TONGARA-EXTRAS: 68000 time: move.l */
+    cpu_time(16,16,12,16,16,16,(o[42]&64u)?8:10);                                   /* TONGARA-EXTRAS: 68000 time: move.b, move.b, move.w, move.w, move.w, btst, beq.s */
+    if (o[42]&64u) cpu_time(12,16,16);                                              /* TONGARA-EXTRAS: 68000 time: move.w, move.w, move.w */
+    cpu_time(16);                                                                   /* TONGARA-EXTRAS: 68000 time: rts */
+    *RAM(m,S3K_RAM_SUPER_PALETTE_STATUS)=2;s3k_put16(RAM(m,S3K_RAM_PALETTE_FRAME),30);
+    *RAM(m,S3K_RAM_SUPER_FLAG)=0;*RAM(m,S3K_RAM_SUPER_TAILS_FLAG)=0;*RAM(m,S3K_RAM_PLAYER_PREV_FRAME)=255;
+    int added=s3k_be32(o+12)>=S3K_ORIGINS_BASE;                                      /* Origins' or Amy's sprites, not the cartridge's */
+    if (!o[56]) s3k_put32(o+12,S3K_ROM_SONIC_MAP);
+    /* An object holding him (object_control bit 1: Lava Reef 2's boulder, which stops the timer and so ends
+     * Super) skips this frame's Sonic_Load_PLC, leaving the added sets' tiles under Map_Sonic. The cartridge's
+     * two sets share those frames, so it never shows there. Load the right art for the frame now. */
+    if (!o[56] && added && (o[46]&2u)) TRY(s3k_sonic_load_plc(m,object));
+    o[33]=1;o[53]=1;
+#if S3K_TONGARA_EXTRAS && DCRSDK_FIX_MUSIC_AFTER_SUPER
+    dcrsdk_super_turned_back(m,object);                                             /* TONGARA-EXTRAS: BUG FIXES: MUSIC AFTER SUPER ENDS */
+#endif
+    uint16_t values[3]={1536,12,128};if (o[42]&64u) { values[0]=768;values[1]=6;values[2]=64; }
+    for (unsigned i=0;i<3u;i++) TRY(air_write_word(m,speeds+2u*i,values[i]));
+    return S3K_OK;
+}
 static S3kResult player_super_continued(S3kMemory *m,uint32_t object,uint32_t speeds) {
     uint8_t *o;TRY(motion_object(m,object,&o));
     cpu_time(12,*RAM(m,S3K_RAM_HUD_TIMER_UPDATE)?8:10);                             /* TONGARA-EXTRAS: 68000 time: tst.b, beq.s */
@@ -3202,26 +3234,7 @@ static S3kResult player_super_continued(S3kMemory *m,uint32_t object,uint32_t sp
             if (rings!=1u) return S3K_OK;
         }
     }
-    cpu_time(16,16,16,16,16,12,o[56]?10:8);                                         /* TONGARA-EXTRAS: 68000 time: move.b, move.w, move.b, move.b, move.b, tst.b, bne.s */
-    if (!o[56]) cpu_time(24);                                                       /* TONGARA-EXTRAS: 68000 time: move.l */
-    cpu_time(16,16,12,16,16,16,(o[42]&64u)?8:10);                                   /* TONGARA-EXTRAS: 68000 time: move.b, move.b, move.w, move.w, move.w, btst, beq.s */
-    if (o[42]&64u) cpu_time(12,16,16);                                              /* TONGARA-EXTRAS: 68000 time: move.w, move.w, move.w */
-    cpu_time(16);                                                                   /* TONGARA-EXTRAS: 68000 time: rts */
-    *RAM(m,S3K_RAM_SUPER_PALETTE_STATUS)=2;s3k_put16(RAM(m,S3K_RAM_PALETTE_FRAME),30);
-    *RAM(m,S3K_RAM_SUPER_FLAG)=0;*RAM(m,S3K_RAM_SUPER_TAILS_FLAG)=0;*RAM(m,S3K_RAM_PLAYER_PREV_FRAME)=255;
-    int added=s3k_be32(o+12)>=S3K_ORIGINS_BASE;                                      /* Origins' or Amy's sprites, not the cartridge's */
-    if (!o[56]) s3k_put32(o+12,S3K_ROM_SONIC_MAP);
-    /* An object holding him (object_control bit 1: Lava Reef 2's boulder, which stops the timer and so ends
-     * Super) skips this frame's Sonic_Load_PLC, leaving the added sets' tiles under Map_Sonic. The cartridge's
-     * two sets share those frames, so it never shows there. Load the right art for the frame now. */
-    if (!o[56] && added && (o[46]&2u)) TRY(s3k_sonic_load_plc(m,object));
-    o[33]=1;o[53]=1;
-#if S3K_TONGARA_EXTRAS && DCRSDK_FIX_MUSIC_AFTER_SUPER
-    dcrsdk_super_turned_back(m,object);                                             /* TONGARA-EXTRAS: BUG FIXES: MUSIC AFTER SUPER ENDS */
-#endif
-    uint16_t values[3]={1536,12,128};if (o[42]&64u) { values[0]=768;values[1]=6;values[2]=64; }
-    for (unsigned i=0;i<3u;i++) TRY(air_write_word(m,speeds+2u*i,values[i]));
-    return S3K_OK;
+    return s3k_player_super_end(m,object,speeds);
 }
 static S3kResult sonic_animation_frame(S3kMemory *m,uint8_t *o,uint32_t sequence) {
     uint8_t index=o[35],frame;TRY(s3k_read8(m,sequence+1u+index,&frame));
@@ -4081,9 +4094,9 @@ static S3kResult player_display(S3kMemory *m,uint32_t object,uint32_t speeds,S3k
 #endif
         if (!--o[53]) {
 #if S3K_TONGARA_EXTRAS && DCRSDK_FIX_MUSIC_AFTER_SUPER
-            if ((!*RAM(m,S3K_RAM_BOSS_FLAG) || dcrsdk_super_music_returns(m,object)) && o[44]>=12u)   /* TONGARA-EXTRAS: BUG FIXES: MUSIC AFTER SUPER ENDS */
+            if ((!*RAM(m,S3K_RAM_BOSS_FLAG) || dcrsdk_super_music_returns(m,object)) && o[44]>=12u && !dcrsdk_super_keeps_music(m))   /* TONGARA-EXTRAS: BUG FIXES: MUSIC AFTER SUPER ENDS */
 #else
-            if (!*RAM(m,S3K_RAM_BOSS_FLAG) && o[44]>=12u)
+            if (!*RAM(m,S3K_RAM_BOSS_FLAG) && o[44]>=12u && !dcrsdk_super_keeps_music(m))
 #endif
                 TRY(s3k_play_music(m,RAM(m,S3K_RAM_CURRENT_MUSIC)[1],bus,user));
             o[43]&=(uint8_t)~2u;

@@ -12,7 +12,7 @@ C=sys.argv[1]
 num=lambda x:int(x.replace('$','0x').replace('-0x','-0x'),0)
 
 # data select's zone card, Map_SaveScreen frame $17: where each of its tiles is on the card
-t=open('General/Save Menu/Map - Save Screen General.asm').read()
+t=text=open('General/Save Menu/Map - Save Screen General.asm').read()
 labels=re.findall(r'dc\.w (word_\w+)-Map_SaveScreen_',t)
 body=re.search(labels[0x17]+r':\s*dc\.w (\S+)(.*?)(?=\nword_|\Z)',t,re.S)
 P=[[num(v) for v in re.sub(r'\s','',l).split(',')] for l in re.findall(r'dc\.b([^\n;]*)',body[2])]
@@ -87,4 +87,11 @@ t='; Made by tools/build_amy_md.py\n\nMap_SaveScreenAmy:\t; Map_SaveScreen, and 
 t+=''.join(f'\t\tdc.w {l}-Map_SaveScreenAmy\n' for l in labels)+''.join(f'\t\tdc.w .{n}-Map_SaveScreenAmy\n' for n,_ in frames)
 for n,d in frames:
     t+=f'.{n}:\n'+''.join('\t\tdc.b '+', '.join('$%02X'%v for v in d[i:i+14])+'\n' for i in range(0,len(d),14))
+# the purple and the red emerald on the white frame of their flash, with the blue one's tiles (DCRSDK_AmyEmeraldFlash)
+def sprite(f):return [num(v)&255 for v in re.sub(r'\s','',re.search(labels[f]+r':\s*dc\.w \S+\s*dc\.b([^\n;]*)',text)[1]).split(',')]
+flash=[(0x12,0x13),(0x15,0x13),(0x1E,0x1F),(0x21,0x1F)];table,sprites=t.split('.amy:\n',1)
+for i,(f,white) in enumerate(flash):
+    a,b=sprite(f),sprite(white);table+=f'\t\tdc.w .flash{i}-Map_SaveScreenAmy\n'
+    sprites+=f'.flash{i}:\n\t\tdc.b '+', '.join('$%02X'%v for v in [0,1]+a[:2]+[a[2]&0xF8|b[2]&7,b[3]]+a[4:])+'\n'
+t=table+'.amy:\n'+sprites
 open('DCRSDK/Amy Save Map.asm','w').write(t)

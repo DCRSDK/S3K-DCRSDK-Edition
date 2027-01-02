@@ -93,11 +93,26 @@ int dcrsdk_amy_idle(const S3kMemory *m,const uint8_t *o)
 }
 #endif
 
+#if DCRSDK_FIX_SUPER_SONIC_SPRITES
+/* The water slides and being hurt share frame $8D. Origins has a Super picture for the slides only, kept in $D1. */
+static void dcrsdk_super_flume(const S3kMemory *m,uint8_t *o)
+{
+    enum { ANIMATION_FLUME=0x1b, HURT=0x8d, FLUME=0xd1 };
+    if (o[32]!=ANIMATION_FLUME || (o[34]!=HURT && o[34]!=FLUME)) return;
+    int origins=*RAM(m,S3K_RAM_SUPER_FLAG) && !m->amy && !m->metal &&
+        dcrsdk_feature_value(m,DCRSDK_FEATURE_SUPER_SPRITES)==DCRSDK_SUPER_SPRITES_ORIGINS;
+    o[34]=origins?FLUME:HURT;
+}
+#endif
+
 /* After the game's own animation step: how long player 1 has waited, and Sonic's picture. */
 void dcrsdk_idle(S3kMemory *m,uint32_t object,int fresh)
 {
     if ((object&0xffffu)!=(S3K_RAM_PLAYER_1&0xffffu) || s3k_be16(RAM(m,S3K_RAM_COMPETITION))) return;
     uint8_t *o=RAM(m,object);
+#if DCRSDK_FIX_SUPER_SONIC_SPRITES
+    dcrsdk_super_flume(m,o);
+#endif
     if (o[32]!=ANIMATION_WAIT) { m->idle_clock=0;return; }
     if (fresh) m->idle_clock=m->idle_lead=0;
     if (*RAM(m,S3K_RAM_CTRL_1_LOCKED)) {   /* a cutscene, or the title card: he has not begun to wait */

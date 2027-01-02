@@ -30,6 +30,7 @@ As the game starts, before the first menu, the DARE picture fades in with a soun
 | | PEEL OUT | OFF, DCRSDK, SONIC CD | DCRSDK |
 | | DASH SOUNDS | S3&K, SONIC CD | S3&K |
 | | INSTA-SHIELD | ON, OFF | ON |
+| | SUPER BUTTON | ON, OFF | ON |
 | TAILS (a page opened from GAMEPLAY) | TAILS ASSIST | OFF, ENDLESS, TIRES | OFF |
 | | TAILS ASSIST STYLE | SONIC 3, HYBRID, MANIA | HYBRID |
 | | SUPER AND HYPER TAILS | ON, OFF | ON |
@@ -78,6 +79,7 @@ As the game starts, before the first menu, the DARE picture fades in with a soun
 | VISUAL FIXES (a page opened from BUG FIXES) | EGG ROBO HEAD | DCRSDK, HARDWARE | DCRSDK |
 | | AIZ 1 INTRO COLOURS | DCRSDK, HARDWARE | DCRSDK |
 | | TAILS VICTORY TAIL | DCRSDK, HARDWARE | DCRSDK |
+| | SUPER SONIC COLOURS | DCRSDK, HARDWARE | DCRSDK |
 | | LBZ 2 TAILS' TAILS | DCRSDK, HARDWARE | DCRSDK |
 | | CNZ WATER LIGHTS | DCRSDK, HARDWARE | DCRSDK |
 | | LRZ 2 CRYSTALS | DCRSDK, HARDWARE | DCRSDK |
@@ -92,7 +94,7 @@ As the game starts, before the first menu, the DARE picture fades in with a soun
 | | KNUCKLES THEME | S&K, SONIC 3, MIXED | S&K |
 | | MINIBOSS | S&K, SONIC 3, MIXED | S&K |
 | | INVINCIBILITY | S&K, SONIC 3, MIXED | S&K |
-| | SUPER THEME | S&K, SONIC 3, MIXED | S&K |
+| | SUPER THEME | S&K, SONIC 3, MIXED, S3 1103, OFF | S&K |
 | | 1-UP | S&K, SONIC 3, MIXED | S&K |
 | | FBZ 1 | S&K, SONIC 3 | S&K |
 | | SSZ | S&K, SONIC 3 | S&K |
@@ -101,6 +103,7 @@ As the game starts, before the first menu, the DARE picture fades in with a soun
 
 - **SCREEN TYPE** (`SCREEN` in the file) only shows on Windows, macOS and Linux, where the frontend calls `dcrsdk_screen_offer`. TV is the stretched 4:3 picture the frontends have always drawn. BORDER is 4:3 for 240 lines, with 8 lines of border colour above and below. PIXEL shows square pixels. The Dreamcast, 3DS and Switch builds don't offer it, so the line doesn't appear there. On the PC builds, F5 also steps through TV, BORDER and PIXEL at any time and saves the choice, in either edition, so Original Edition players can set it too. The edition selector says so with an "F4 WINDOW SIZE   F5 SCREEN TYPE" line (F4, DCRSDK's, steps the window through its sizes), moving the lines below the original edition up to keep the spacing even.
 - **SPIN DASH** (`SPIN_DASH`) chooses how it works. S3&K is the game's own. SONIC CD is the Mega CD game's: hold Down and press a button once, and it charges by itself for 45 frames, 75 more speed each frame, up to twice the top speed (12 pixels a frame, 18 with speed shoes). Let go sooner and he stands back up. OFF is no Spin Dash, as in Sonic 1. The demos always use the game's own, as they were recorded with it, and so does Tails when he follows by himself, because he catches up with it.
+- **SUPER BUTTON** (`SUPER_BUTTON`) gives turning Super a button of its own, for every character. OFF is the game's way: with the emeralds and 50 rings, a second jump press turns you Super, and only running out of rings turns you back. ON, a second jump press is always the character's usual move. To turn Super, jump and press Y (the top face button, X, on the Switch and 3DS). On the keyboard or a 3-button pad, jump with A or B and press C in the air. The same again turns you back, as running out of rings does. Tails and Knuckles turn Super before they fly or glide, and can turn back while they do. There is no turning back in The Doomsday Zone. The demos, competition and the Original Edition keep the game's way (`src/dcrsdk_super_button.c`; on the Mega Drive, `DCRSDK/Super Button.asm`).
 - **SUPER SONIC SPRITES** (`SUPER_SONIC_SPRITES`) is which pictures Super and Hyper Sonic have. HARDWARE is the original game's, mistakes included. FIXED is the original's with their mistakes put right. ORIGINS is Sonic Origins', with the ones the original never finished; each is placed where the game's own picture of the same pose is, and whole (`tools/build_origins_assets.py`). On FIXED and ORIGINS his spikes move as he stands. It takes the place of ORIGINS SUPER SPRITES and of the line it had in VISUAL FIXES, and older files are still read.
 - **CAMERA** (`CAMERA`): S3&K keeps the view centred on the player. SONIC CD moves it ahead at top speed, or as a Spin Dash or Peel Out charges, as the Mega CD game does (`src/dcrsdk_cd_moves.c`).
 - **PEEL OUT** (`PEEL_OUT`): DCRSDK is DCRSDK's Peel Out, unchanged. SONIC CD is the Mega CD game's own: 100 more speed each frame, and let go before 30 frames it does nothing; it works on any gentle slope, and speed shoes take it to 18. Both use DCRSDK's pictures. An older file's ON is read as DCRSDK.
@@ -119,7 +122,7 @@ As the game starts, before the first menu, the DARE picture fades in with a soun
 - **PRESS B TO EXIT** (`PRESS_B_TO_EXIT` in the file) shows the words on the title screens in the DCRSDK Edition. OFF hides them. The Original Edition never shows them. B goes back to the edition selector either way (`src/dcrsdk_title_back.c`).
 - **INTRO SONIC** picks Sonic's form in his opening. ORIGINS is Super Sonic, or Hyper Sonic with all seven Super Emeralds. SUPER is as in the original game. HYPER uses the game's Hyper colour cycle and afterimage trail. The two SURF values play the surfboard opening (see below).
 - **SOUNDTRACK** (page 3) picks which version of each song that changed between Sonic 3 and Sonic & Knuckles plays. S&K is Sonic & Knuckles' version, as the game plays it (`S_AND_K` in the file); SONIC 3 is Sonic 3's, still in the Sonic 3 half of the ROM though the game no longer lists it (Sonic 3's own song tables there, at $2E6B48 and $2E761A, give each one's place); MIXED plays Sonic 3's in Sonic 3's zones (Angel Island, Hydrocity, Marble Garden, Carnival Night, IceCap and Launch Base) and Sonic & Knuckles' in the rest, Flying Battery included. As a song is asked for, `src/dcrsdk_soundtrack.c` points the sound driver's entry for it at the version chosen. The lines:
-  - **TITLE SCREEN**, **MINIBOSS** (both of its song numbers, $18 and $2E), **INVINCIBILITY** (the monitor), **SUPER THEME** (the same song, asked for as a player turns Super or Hyper, told apart by the Super flag), **1-UP** and **KNUCKLES THEME** are different songs or arrangements. **CONTINUE**'s two versions are the same tune at different speeds. For **CONTINUE**, MIXED goes by the zone the last life was lost in. **TITLE SCREEN**'s BLUE SPHERE is the Blue Sphere game's title music, Sonic & Knuckles' continue song, played in the title song's place. On the S3&K title its first notes come out unevenly: the console does the same, as the title unpacks its art just after the song starts and holds the sound chip's processor while it does (checked in Genesis Plus GX).
+  - **TITLE SCREEN**, **MINIBOSS** (both of its song numbers, $18 and $2E), **INVINCIBILITY** (the monitor), **SUPER THEME** (the same song, asked for as a player turns Super or Hyper, told apart by the Super flag; OFF leaves the level's music playing as you turn Super and turn back), **1-UP** and **KNUCKLES THEME** are different songs or arrangements. **CONTINUE**'s two versions are the same tune at different speeds. For **CONTINUE**, MIXED goes by the zone the last life was lost in. **TITLE SCREEN**'s BLUE SPHERE is the Blue Sphere game's title music, Sonic & Knuckles' continue song, played in the title song's place. On the S3&K title its first notes come out unevenly: the console does the same, as the title unpacks its art just after the song starts and holds the sound chip's processor while it does (checked in Genesis Plus GX).
   - **DATA SELECT** is the same tune; Sonic 3's copy keeps its bug, a volume that creeps up every loop until the song breaks after about 40 minutes. Sonic & Knuckles alone has no data select, so its values are S3&K and SONIC 3.
   - **FBZ 1** and **SSZ**: Sonic 3's cartridge holds early versions of these two zones' music, which Sonic 3 never plays. Flying Battery 1's has a stray note that slowly puts one part out of step; Sky Sanctuary's has small differences in its drums and volumes.
   - **ENDING THEME** is the music after the final boss, falling back to the planet (the ending zone's level music, Sky Sanctuary's in the game): SSZ, the S&K credits medley, Sonic 3's credits song, or S3 1103, a credits song from the Sonic 3 prototype 1103, unused there (`assets/music/s3_prototype_ending.smps`).
@@ -197,6 +200,7 @@ With EXPANDED INTROS on, each character gets an opening in Angel Island, timed a
 - **The speed shoes in water.** Going into water and coming out again gives a player with speed shoes their normal speed back, not the shoes', though the shoes' time and music carry on. With SPEED SHOES IN WATER set to DCRSDK they are fast again for the time that is left. The demos keep the original's way. Switch: `DCRSDK_FIX_SHOES_IN_WATER`.
 - **Lava Reef's crumbling rocks.** In Act 1, when these rocks give way, a player still on them goes on standing in mid-air as he falls, and Tails can end up inside the wall beside them: he is shorter than Sonic, so his check for a wall passes under the rock that stops Sonic. With LRZ FALLING ROCKS set to DCRSDK, players fall in the pose of walking off a ledge, and Tails' check is made at Sonic's height. The change is in `src/lrz_bridge.c`. Switch: `DCRSDK_FIX_LRZ_ROCKS`.
 - **Sandopolis' pillar behind the wall.** In Act 1 a pillar floats right behind the top of a tall wall. The wall's rounded top moves a player going up it four pixels in for a frame, just enough to touch the pillar's side, so a Spin Dash up the wall can stop dead there and slide back down. With SOZ PILLAR AND WALL set to DCRSDK, a player going up the wall keeps their speed. The change is in `src/soz_pillar.c`. Switch: `DCRSDK_FIX_SOZ_PILLAR`.
+- **Super Sonic's colours the second time.** As he turns back, the game clears only half of the counter his fade uses. The next time he turns Super in the same act it skips the fade and starts on Tails' colours, so he shows orange for a moment. With SUPER SONIC COLOURS set to DCRSDK the whole counter is cleared. The change is in `src/palette.c`. Switch: `DCRSDK_FIX_SUPER_COLOURS`.
 - **Angel Island opening colours.** The sea has 64 colours of animation and the sand 48, but the game wraps them after 40 and 30 (Sonic & Knuckles fix codes TAVA-AABY and NAVA-AAC6). With AIZ 1 INTRO COLOURS set to DCRSDK, both run their full length. The change is in `src/palette.c`. Switch: `DCRSDK_FIX_AIZ_INTRO_PALETTE`.
 - **Angel Island Act 1's music after the fire.** Once the fire has burnt Act 1 the game is really in Act 2, while it still shows Act 1 and plays Act 1's music until Act 2's title card. A level starting there, after dying or coming back from a special or bonus stage, picked the music by the real act, Act 2's; the game only put that right for one star post. With AIZ 1 POST FIRE MUSIC set to DCRSDK, it plays Act 1's music while Act 1 is shown (`s3k_level_start_music` in `src/level.c`).
 - **Super or Hyper running out in a boss fight.** When the player turns back, the game plays the current music again once the last tick of invincibility runs out, but never in a boss fight (sonic3k.asm 22095, and the same for Tails and Knuckles), so that an invincibility monitor can't cut a boss's music short. A Super or Hyper theme started in the fight then plays on to the end. With MUSIC AFTER SUPER ENDS set to DCRSDK, the current music comes back there too, which is always the music that would be playing without Super: every boss keeps its own track as the current music, through its defeat until its fade back to the level's music, which then makes the level's the current music. It only does so while the Super theme is still the song playing, so a song fade, or a boss's music that has already started, is left alone (`src/dcrsdk_music_after_super.c`).
@@ -242,6 +246,7 @@ All in `include/dcrsdk_extras.h`. Each can also be passed to the compiler, such 
 | `DCRSDK_INTRO_SURFING` | 1 | The surfboard opening and its art. At 0 the two SURF values pick normal Sonic. |
 | `DCRSDK_KNUCKLES_SHIP_SCENE` | 1 | Eggrobo and the Egg Mobile at the end of Knuckles' opening. |
 | `DCRSDK_SUPER_HYPER_TAILS` | 1 | SUPER TAILS, its line and its hooks (at 0 each hook is the original code). |
+| `DCRSDK_SUPER_BUTTON` | 1 | SUPER BUTTON, its line and its hooks. |
 | `DCRSDK_SOUNDTRACK` | 1 | The SOUNDTRACK page: each changed song's version, the ending's songs and the songs in `assets/music`. At 0 the game plays its own songs. |
 | `DCRSDK_FM_MIX` | 1 | FM MIX in place of EXPANDED SOUND, the sound driver's counted time and the 68000's counted time and holds. At 0 the line is EXPANDED SOUND, the sound is DCRSDK's, and `cpu_time` is nothing. |
 | `DCRSDK_FIX_EGG_ROBO_HEAD` | 1 | The Egg Robo head fix. |
@@ -249,6 +254,7 @@ All in `include/dcrsdk_extras.h`. Each can also be passed to the compiler, such 
 | `DCRSDK_FIX_LRZ_ROCKS` | 1 | Players fall properly with Lava Reef's crumbling rocks, and Tails stays out of the wall. |
 | `DCRSDK_FIX_SOZ_PILLAR` | 1 | Sandopolis' pillar no longer stops a player going up the wall in front of it. |
 | `DCRSDK_LEVEL_SELECT_WORDS` | 1 | The DCRSDK Edition's level select layout. At 0 the words are on the original's rows. |
+| `DCRSDK_FIX_SUPER_COLOURS` | 1 | Super Sonic fades to gold every time he turns in an act. |
 | `DCRSDK_FIX_AIZ_INTRO_PALETTE` | 1 | The full sea and sand colour cycles. |
 | `DCRSDK_FIX_SHADOW_PRIORITY` | 1 | The shadow and highlight fix in the PC renderer. |
 | `DCRSDK_FIX_SPECIAL_STAGE_LOAD_TIME` | 1 | The Original Edition holds the special stage's white screen for the console's loading time. |
@@ -278,6 +284,7 @@ Every combination above builds with `-Wall -Wextra -Wpedantic -Werror`.
 | `src/dcrsdk_sound_test.c` | The level select's HALFWAY POINT, MUSIC, SOUNDS, ENDING and CREDITS lines |
 | `src/dcrsdk_level_select_words.c` | Where the level select's lines are drawn |
 | `src/dcrsdk_super_hyper_tails.c` | SUPER TAILS: which form Tails takes, Hyper Tails' flag and afterimages, and the afterimage for Tails |
+| `src/dcrsdk_super_button.c` | SUPER BUTTON: turning Super, and back, with a button of its own |
 | `src/dcrsdk_cd_moves.c` | SPIN DASH, PEEL OUT and CAMERA: Sonic CD's own |
 | `src/dcrsdk_cd_sounds.c` | DASH SOUNDS: Sonic CD's three sounds, and the falling Death Egg's note |
 | `src/dcrsdk_lbz_escape.c` | LAUNCH BASE ENDING: Robotnik's flight and the order of the scene |

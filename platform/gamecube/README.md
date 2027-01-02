@@ -82,6 +82,7 @@ Sonic 3 alone isn't enough, and ROM hacks and `.smd` files won't work.
 | Buttons | Action |
 |---|---|
 | Z | Show or hide the speed readout |
+| Y in a jump | Turn Super, and back, with SUPER BUTTON on |
 | Z+Start | Save anything waiting, and quit |
 
 Player 2 uses the second controller. Sonic's new moves are in the [main README](../../README.md#sonics-new-moves).

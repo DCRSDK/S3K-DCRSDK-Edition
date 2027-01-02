@@ -94,9 +94,11 @@ static uint8_t controller_legacy_pad(const JOYINFOEX *p,const JOYCAPSA *caps) {
     for (unsigned i=0;i<4u;i++) if (p->dwButtons&((DWORD)1u<<(legacy_buttons[i]-1u))) result|=bits[i];
     return result;
 }
+static unsigned pad_super;                                                             /* TONGARA-EXTRAS: SUPER BUTTON : pad 1's, as DCRSDK_PAD_* */
 static void controller_poll(uint8_t pads[2]) {
+    pad_super=0;
 #if S3K_TONGARA_EXTRAS && DCRSDK_FIX_SEGA_PADS
-    if (dcrsdk_pads_read(pads)) return;                                              /* TONGARA-EXTRAS: pads by the controller database */
+    if (dcrsdk_pads_read(pads)) {pad_super=dcrsdk_pads_super_button();return;}                                              /* TONGARA-EXTRAS: pads by the controller database */
 #endif
     DWORD now=GetTickCount();pads[0]=pads[1]=0;
     if (!controller_scan_time || (LONG)(now-controller_scan_time)>=0) {
@@ -115,11 +117,17 @@ static void controller_poll(uint8_t pads[2]) {
     for (unsigned i=0;i<controller_count;i++) {
         if (controllers_xinput) {
             XINPUT_STATE state;
-            if (controller_get_state(controller_ids[i],&state)==ERROR_SUCCESS) pads[i]=controller_xinput_pad(&state.Gamepad);
+            if (controller_get_state(controller_ids[i],&state)==ERROR_SUCCESS) {
+                pads[i]=controller_xinput_pad(&state.Gamepad);
+                if (!i && (state.Gamepad.wButtons&XINPUT_GAMEPAD_Y)) pad_super=DCRSDK_PAD_SUPER;
+            }
             else controller_scan_time=0;
         } else {
             JOYINFOEX state={0};state.dwSize=sizeof state;state.dwFlags=JOY_RETURNALL;
-            if (joyGetPosEx(controller_ids[i],&state)==JOYERR_NOERROR) pads[i]=controller_legacy_pad(&state,&controller_caps[i]);
+            if (joyGetPosEx(controller_ids[i],&state)==JOYERR_NOERROR) {
+                pads[i]=controller_legacy_pad(&state,&controller_caps[i]);
+                if (!i) pad_super=DCRSDK_PAD_ONLY_ABC;
+            }
             else controller_scan_time=0;
         }
     }
@@ -429,6 +437,7 @@ static S3kResult present(void *user,S3kVdp *v) {
     int focused=GetForegroundWindow()==window;
     io.pad[0]=focused?(uint8_t)(keys_pad|pads[0]):0;
     io.pad[1]=focused?pads[1]:0;
+    dcrsdk_super_button_pad(!focused?0u:(keys_pad&S3K_PAD_C)?pad_super|DCRSDK_PAD_ONLY_ABC:pad_super);   /* TONGARA-EXTRAS: SUPER BUTTON */
     /* 60 Hz pacing (NTSC). */
     LARGE_INTEGER now;QueryPerformanceCounter(&now);
     next_frame.QuadPart+=freq.QuadPart/60;

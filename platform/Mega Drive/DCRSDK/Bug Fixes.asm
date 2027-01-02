@@ -26,9 +26,15 @@ DCRSDK_FixFrame:
 ; =============== S U B R O U T I N E =======================================
 ; Z set if the level's music should come back as invincibility ends: outside a boss
 ; fight, as in the game, or in one if that was Super or Hyper ending and nothing has
-; played since. Trashes d0.
+; played since. Never if SUPER THEME is OFF and the level's has been playing. Trashes d0.
 
 DCRSDK_CheckBossMusic:
+		cmpi.b	#SUPER_THEME_OFF,(DCRSDK_options+OPT_MUS_SUPER).w
+		bne.s	.check
+		cmpi.b	#mus_Invincibility,(DCRSDK_last_music).w
+		bne.s	.done
+
+.check:
 		tst.b	(Boss_flag).w
 		beq.s	.done
 		cmpi.b	#MUSIC_SUPER_ENDED,(DCRSDK_last_music).w

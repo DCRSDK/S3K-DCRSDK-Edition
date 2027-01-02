@@ -9,6 +9,9 @@
 ; ===========================================================================
 
 IDLE_ANIM =		5			; waiting
+FLUME_ANIM =		$1B			; the water slides
+FLUME_HURT =		$8D			; the game's frame for them and for being hurt
+FLUME_ORIGINS =		$D1			; Origins' Super picture for the slides only
 IDLE_ROUND =		318			; frames of the game's own animation, which then repeats
 IDLE_HEAVY_EYES =	47*60			; when he starts to tire
 IDLE_LAST_TAPS =	52			; of the taps before his last look round
@@ -28,6 +31,24 @@ DCRSDK_Idle:
 		bne.w	.done
 		tst.w	(Competition_mode).w
 		bne.w	.done
+		cmpi.b	#FLUME_ANIM,anim(a0)
+		bne.s	.notflume
+		cmpi.b	#FLUME_HURT,mapping_frame(a0)
+		beq.s	.flume
+		cmpi.b	#FLUME_ORIGINS,mapping_frame(a0)
+		bne.s	.notflume
+
+.flume:
+		move.b	#FLUME_HURT,mapping_frame(a0)
+		tst.b	(Super_Sonic_Knux_flag).w
+		beq.s	.notflume
+		tst.b	(DCRSDK_amy).w
+		bne.s	.notflume
+		cmpi.b	#2,(DCRSDK_options+OPT_SUPER_SPRITES).w
+		bne.s	.notflume
+		move.b	#FLUME_ORIGINS,mapping_frame(a0)
+
+.notflume:
 		cmpi.b	#IDLE_ANIM,anim(a0)
 		beq.s	.waiting
 		clr.w	(DCRSDK_idle_clock).w

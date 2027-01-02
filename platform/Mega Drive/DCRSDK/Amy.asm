@@ -19,6 +19,7 @@
 ; ===========================================================================
 
 AMY_CHARACTER =		4
+AMY_FLASH_FRAME =	38			; in Map_SaveScreenAmy, the first of the emeralds on their white frame
 METAL_CHARACTER =	5
 AMY_HAMMER_JUMP =	1			; DCRSDK_amy_move
 AMY_HAMMER_SPIN =	2
@@ -1153,10 +1154,43 @@ DCRSDK_AmySaveArt:
 .nometal:
 		tst.b	(DCRSDK_options+OPT_PLAY_AS_AMY).w
 		beq.w	DCRSDK_AmyWriteVRAM.done
+		clr.w	(Emerald_flicker_flag).w	; no flash before the first one
 		lea	(Amy_DS_TILES).l,a1
 		move.w	#AMY_DS_TILES_SIZE,d1
 		move.l	#vdpComm(tiles_to_bytes($79C),VRAM,WRITE),d0
 		bra.w	DCRSDK_AmyWriteVRAM
+
+; =============== S U B R O U T I N E =======================================
+; In Obj_SaveScreen_Emeralds. The emeralds flash by their palette line going white, but
+; Amy's pinks are in it and have to stay, and the purple emerald and a little of the red one
+; are in the same three colours. All the emeralds have one shape, so on the white frame
+; those two are drawn with the blue one's tiles, which are all white then.
+; d6 = an emerald's frame. Trashes d5.
+
+DCRSDK_AmyEmeraldFlash:
+		tst.b	(DCRSDK_options+OPT_PLAY_AS_AMY).w
+		beq.s	.done
+		cmpi.w	#2,(Emerald_flicker_flag).w	; the next frame is the white one
+		bne.s	.done
+		moveq	#AMY_FLASH_FRAME,d5
+		cmpi.b	#$12,d6				; Chaos Emeralds: purple and red
+		beq.s	.white
+		addq.w	#1,d5
+		cmpi.b	#$15,d6
+		beq.s	.white
+		addq.w	#1,d5
+		cmpi.b	#$1E,d6				; Super Emeralds
+		beq.s	.white
+		addq.w	#1,d5
+		cmpi.b	#$21,d6
+		bne.s	.done
+
+.white:
+		move.b	d5,d6
+
+.done:
+		rts
+; End of function DCRSDK_AmyEmeraldFlash
 
 ; =============== S U B R O U T I N E =======================================
 ; In Load_Icon_Art. d1 = the zone shown. Z set if it is her finished game's or Metal

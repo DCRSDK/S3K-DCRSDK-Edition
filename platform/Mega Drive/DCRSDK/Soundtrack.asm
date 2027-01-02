@@ -46,8 +46,29 @@ DCRSDK_SongInvincibility:
 ; everything else.
 
 DCRSDK_Soundtrack:
+		cmpi.b	#mus_Invincibility,d0
+		bne.s	.notsuper
+		cmpi.b	#SUPER_THEME_OFF,(DCRSDK_options+OPT_MUS_SUPER).w
+		bne.s	.notsuper
+		cmpi.b	#$C,(Game_mode).w		; a level
+		bne.s	.notsuper
+		tst.b	(Super_Sonic_Knux_flag).w
+		bne.s	.level
+		tst.b	(Super_Tails_flag).w
+		beq.s	.notsuper
+
+.level:
+		move.b	(Current_music+1).w,d0		; what would be playing without Super
+
+.notsuper:
 		cmpi.b	#mus_ExtraLife,d0		; hands back to the song before it
 		beq.s	.notlast
+		cmpi.b	#mus__End,d0
+		blo.s	.last
+		cmpi.b	#mus_CreditsK,d0
+		blo.s	.notlast			; a monitor's ring or shield sound
+
+.last:
 		move.b	d0,(DCRSDK_last_music).w
 
 .notlast:
@@ -93,6 +114,11 @@ DCRSDK_Soundtrack:
 .setting:
 		lea	(DCRSDK_options).w,a1
 		move.b	(a1,d2.w),d2
+		cmpi.b	#SUPER_THEME_OFF,d2
+		bne.s	.version
+		moveq	#0,d2				; in the sound test it still plays
+
+.version:
 		lsl.w	#2,d2
 		move.l	2(a0,d2.w),d1
 		bne.s	.set

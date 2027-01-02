@@ -334,6 +334,7 @@ S3kResult s3k_sonic_up_velocity_cap(S3kMemory *memory,uint32_t object);
 /* Reports the original branch into ShieldMoves; shield dispatch remains a dependency. */
 S3kResult s3k_sonic_jump_height_probe(S3kMemory *memory,uint32_t object,int *shield_moves);
 S3kResult s3k_sonic_hyper_dash(S3kMemory *memory,uint32_t object,S3kZ80Bus bus,void *user);
+S3kResult s3k_player_super_end(S3kMemory *memory,uint32_t object,uint32_t speeds);   /* TONGARA-EXTRAS */
 S3kResult s3k_sonic_transform(S3kMemory *memory,uint32_t object,uint32_t speeds,S3kZ80Bus bus,void *user);
 S3kResult s3k_tails_transform(S3kMemory *memory,uint32_t object,uint32_t speeds,S3kZ80Bus bus,void *user);   /* TONGARA-EXTRAS */
 S3kResult s3k_sonic_shield_moves(S3kMemory *memory,uint32_t object,uint32_t speeds,S3kZ80Bus bus,void *user);

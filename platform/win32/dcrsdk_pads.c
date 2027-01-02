@@ -43,12 +43,24 @@ static void make_dcrsdk_layout(const unsigned buttons[4])
     dcrsdk_layout.src[PE_LEFTY] = (pad_src_t){ .kind = 2, .index = 1 };
 }
 
+static const pad_layout_t *layout_of(const pad_t *pad)
+{
+    return !pad->xinput && (ini_changed || !pad->layout.found) ? &dcrsdk_layout : &pad->layout;
+}
+
+/* TONGARA-EXTRAS: SUPER BUTTON: Y, or the C rule for a pad whose layout has none. */
+static unsigned super_button_of(const pad_t *pad)
+{
+    const pad_layout_t *l = layout_of(pad);
+    if (!pad->xinput && !l->src[PE_Y].kind)
+        return DCRSDK_PAD_ONLY_ABC;
+    return padmap_pressed(l, &pad->raw, PE_Y) ? DCRSDK_PAD_SUPER : 0u;
+}
+
 /* A pad's Mega Drive buttons now. */
 static uint8_t buttons_of(const pad_t *pad)
 {
-    const pad_layout_t *l = &pad->layout;
-    if (!pad->xinput && (ini_changed || !l->found))
-        l = &dcrsdk_layout;
+    const pad_layout_t *l = layout_of(pad);
     const pad_raw_t *raw = &pad->raw;
     uint8_t m = 0;
     int x = padmap_value(l, raw, PE_LEFTX), y = padmap_value(l, raw, PE_LEFTY);
@@ -94,6 +106,13 @@ void dcrsdk_pads_rescan(void)
     pads_rescan();
 }
 
+static unsigned super_button;            /* TONGARA-EXTRAS: pad 1's, as last read */
+
+unsigned dcrsdk_pads_super_button(void)
+{
+    return super_button;
+}
+
 int dcrsdk_pads_read(uint8_t out[2])
 {
     const pad_t *pads;
@@ -101,6 +120,7 @@ int dcrsdk_pads_read(uint8_t out[2])
     out[0] = out[1] = 0;
     for (int i = 0; i < n && i < MOST_PADS; i++)
         out[i] = buttons_of(&pads[i]);
+    super_button = n > 0 ? super_button_of(&pads[0]) : 0u;
     return 1;
 }
 

@@ -42,7 +42,8 @@ static const char *const completions[] = { "NOT_YET", "DUE", "SEEN" };
 static const char *const shield_names[] = { "OFF", "FLAME", "BUBBLE", "LIGHTNING" };
 static const char *const powers[] = { "OFF", "SUPER", "HYPER" };
 static const char *const themes[] = { "S_AND_K", "SONIC_3", "MIXED" };
-static const char *const knuckles_themes[] = { "S_AND_K", "SONIC_3", "MIXED", "S3_1103" };   /* SUPER THEME has the same four */
+static const char *const knuckles_themes[] = { "S_AND_K", "SONIC_3", "MIXED", "S3_1103" };
+static const char *const super_themes[] = { "S_AND_K", "SONIC_3", "MIXED", "S3_1103", "OFF" };
 static const char *const prototypes[] = { "S3_AND_K", "S3_1103" };   /* the game's song or the Sonic 3 prototype 1103's */
 static const char *const versions[] = { "S_AND_K", "SONIC_3" };
 static const char *const title_screens[] = { "S3_AND_K", "SONIC_3", "S_AND_K", "BLUE_SPHERE", "S3_1103" };
@@ -142,6 +143,8 @@ static uint8_t option[DCRSDK_FEATURE_COUNT] = {
     [DCRSDK_FEATURE_FIX_DEMO_END_SOUND] = 1,         /* TONGARA-EXTRAS */
     [DCRSDK_FEATURE_FIX_LRZ_ROCKS] = 1,              /* TONGARA-EXTRAS */
     [DCRSDK_FEATURE_FIX_SOZ_PILLAR] = 1,             /* TONGARA-EXTRAS */
+    [DCRSDK_FEATURE_FIX_SUPER_COLOURS] = 1,          /* TONGARA-EXTRAS */
+    [DCRSDK_FEATURE_SUPER_BUTTON] = 1,               /* TONGARA-EXTRAS */
     [DCRSDK_FEATURE_LBZ_ENDING] = 1                  /* TONGARA-EXTRAS */
 };
 
@@ -216,7 +219,7 @@ static const struct {
     { "DATA_SELECT_MUSIC", data_selects, 2, &option[DCRSDK_FEATURE_DATA_SELECT_MUSIC] },
     { "MINIBOSS_MUSIC", themes, 3, &option[DCRSDK_FEATURE_MINIBOSS_MUSIC] },
     { "INVINCIBILITY_MUSIC", themes, 3, &option[DCRSDK_FEATURE_INVINCIBILITY_MUSIC] },
-    { "SUPER_MUSIC", knuckles_themes, 4, &option[DCRSDK_FEATURE_SUPER_MUSIC] },
+    { "SUPER_MUSIC", super_themes, 5, &option[DCRSDK_FEATURE_SUPER_MUSIC] },
     { "ONE_UP_MUSIC", themes, 3, &option[DCRSDK_FEATURE_ONE_UP_MUSIC] },
     { "CONTINUE_MUSIC", themes, 3, &option[DCRSDK_FEATURE_CONTINUE_MUSIC] },
     { "FBZ1_MUSIC", versions, 2, &option[DCRSDK_FEATURE_FBZ1_MUSIC] },
@@ -264,6 +267,8 @@ static const struct {
     { "SPIN_DASH", spin_dashes, 3, &option[DCRSDK_FEATURE_SPIN_DASH] },    /* TONGARA-EXTRAS */
     { "FIX_LRZ_ROCKS", fixes, 2, &option[DCRSDK_FEATURE_FIX_LRZ_ROCKS] },   /* TONGARA-EXTRAS */
     { "FIX_SOZ_PILLAR", fixes, 2, &option[DCRSDK_FEATURE_FIX_SOZ_PILLAR] },   /* TONGARA-EXTRAS */
+    { "FIX_SUPER_COLOURS", fixes, 2, &option[DCRSDK_FEATURE_FIX_SUPER_COLOURS] },   /* TONGARA-EXTRAS */
+    { "SUPER_BUTTON", on_off, 2, &option[DCRSDK_FEATURE_SUPER_BUTTON] },   /* TONGARA-EXTRAS */
 };
 #define SETTING_COUNT (sizeof settings / sizeof settings[0])
 

@@ -558,6 +558,7 @@ static S3kResult present(void *user,S3kVdp *v) {
     prof_stage(P_VSYNC);
     prof_report();sram_tick();
     PAD_ScanPads();io.pad[0]=read_pad(0);io.pad[1]=read_pad(1);
+    dcrsdk_super_button_pad((PAD_ButtonsHeld(0)&PAD_BUTTON_Y)?DCRSDK_PAD_SUPER:0u);   /* TONGARA-EXTRAS: SUPER BUTTON */
     if ((PAD_ButtonsDown(0)&PAD_TRIGGER_Z) && !(PAD_ButtonsHeld(0)&PAD_BUTTON_START)) prof_overlay=!prof_overlay;
     prof_mark=gettime();
     return running?S3K_OK:S3K_STOPPED;

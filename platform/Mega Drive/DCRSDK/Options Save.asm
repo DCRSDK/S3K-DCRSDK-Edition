@@ -18,6 +18,10 @@
 ; there are none in the new place yet.
 ; ===========================================================================
 
+; SRAM has no room past DCRSDK_SAVED_SLOTS. The two settings after those are bits of OPT_EDITION's
+; byte, which older saves have clear, for the default: bit 1 set is OPT_FIX_SUPER_COLOURS at
+; HARDWARE, and bit 2 set is OPT_SUPER_BUTTON OFF.
+
 DCRSDK_SAVE_ID =	'D2'		; change this only if the settings are renumbered
 
 ; =============== S U B R O U T I N E =======================================
@@ -40,7 +44,7 @@ DCRSDK_LoadOptions:
 		jsr	(Get_From_SRAM).l
 		sne	d1				; if no copy is good, make every value out of range
 		lea	SRAM_DCRSDK_V10_slots(sp),a0
-		moveq	#bytesToWcnt(DCRSDK_OPTION_SLOTS-SRAM_DCRSDK_V10_slots),d0
+		moveq	#bytesToWcnt(DCRSDK_SAVED_SLOTS-SRAM_DCRSDK_V10_slots),d0
 
 .new:
 		move.w	#$FFFF,(a0)+
@@ -63,13 +67,31 @@ DCRSDK_LoadOptions:
 .read:
 		movea.l	sp,a0
 		lea	(DCRSDK_options).w,a2
-		moveq	#DCRSDK_OPTION_SLOTS-1,d0
+		moveq	#DCRSDK_SAVED_SLOTS-1,d0
 
 .copy:
 		move.b	(a0)+,d2
 		or.b	d1,d2
 		move.b	d2,(a2)+
 		dbf	d0,.copy
+		moveq	#1,d2
+		moveq	#1,d3
+		tst.b	d1
+		bne.s	.fixed				; nothing was saved
+		cmpi.b	#7,(DCRSDK_options+OPT_EDITION).w
+		bhi.s	.fixed				; nor was this
+		bclr	#2,(DCRSDK_options+OPT_EDITION).w
+		beq.s	.button
+		moveq	#0,d3
+
+.button:
+		bclr	#1,(DCRSDK_options+OPT_EDITION).w
+		beq.s	.fixed
+		moveq	#0,d2
+
+.fixed:
+		move.b	d2,(DCRSDK_options+OPT_FIX_SUPER_COLOURS).w
+		move.b	d3,(DCRSDK_options+OPT_SUPER_BUTTON).w
 		lea	SRAM_DCRSDK_size(sp),sp
 ; End of function DCRSDK_LoadOptions
 
@@ -81,7 +103,7 @@ DCRSDK_CheckOptions:
 		moveq	#0,d0
 
 .check:
-		bsr.s	DCRSDK_GetOptionInfo
+		bsr.w	DCRSDK_GetOptionInfo
 		move.b	(a2),d1
 		cmp.b	(a1),d1
 		blo.s	.good
@@ -117,12 +139,22 @@ DCRSDK_SaveOptions:
 		lea	-SRAM_DCRSDK_size(sp),sp
 		movea.l	sp,a2
 		lea	(DCRSDK_options).w,a0
-		moveq	#bytesToWcnt(DCRSDK_OPTION_SLOTS),d0
+		moveq	#bytesToWcnt(DCRSDK_SAVED_SLOTS),d0
 
 .copy:
 		move.w	(a0)+,(a2)+
 		dbf	d0,.copy
 		move.w	#DCRSDK_SAVE_ID,(a2)
+		tst.b	(DCRSDK_options+OPT_FIX_SUPER_COLOURS).w
+		bne.s	.fixed
+		bset	#1,OPT_EDITION(sp)
+
+.fixed:
+		tst.b	(DCRSDK_options+OPT_SUPER_BUTTON).w
+		bne.s	.button
+		bset	#2,OPT_EDITION(sp)
+
+.button:
 		movea.l	sp,a2
 		lea	(SRAM_DCRSDK).l,a0
 		lea	(SRAM_DCRSDK_backup).l,a1

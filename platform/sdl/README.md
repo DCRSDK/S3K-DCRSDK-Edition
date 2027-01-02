@@ -71,7 +71,7 @@ step 2 always works.
 | Cmd+F or F11 | Full screen |
 | Cmd+Q or Esc | Quit |
 
-On most Mac keyboards, hold **fn** for the F keys. Player 2 uses a second controller. Sonic's new moves are in the [main README](../../README.md#sonics-new-moves).
+On most Mac keyboards, hold **fn** for the F keys. Player 2 uses a second controller. With SUPER BUTTON on in the options, press Y in a jump to turn Super, and again to turn back; on the keyboard, jump with A or B's key and press C's. Sonic's new moves are in the [main README](../../README.md#sonics-new-moves).
 
 ### Saves and options
 

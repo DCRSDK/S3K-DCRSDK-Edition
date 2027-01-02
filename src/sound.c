@@ -93,6 +93,7 @@ S3kResult s3k_play_music(S3kMemory *m,uint8_t value,S3kZ80Bus bus,void *user) {
     if (!m || !bus) return S3K_BAD_ARGUMENT;
 #if S3K_TONGARA_EXTRAS
     value=dcrsdk_credits_music(m,value);                                        /* TONGARA-EXTRAS: the level select's CREDITS starts silent */
+    value=dcrsdk_super_song(m,value);                                           /* TONGARA-EXTRAS: SUPER THEME: OFF */
     dcrsdk_note_music(value);                                                   /* TONGARA-EXTRAS: a skip keeps the level's music */
 #endif
     S3kResult e=bus(user,1);if (e!=S3K_OK) return e;

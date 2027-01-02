@@ -318,6 +318,18 @@ uint32_t dcrsdk_rom_crc32(uint8_t *rom, size_t size);
 #define DCRSDK_FIX_CNZ_WATER_LIGHTS S3K_TONGARA_EXTRAS
 #endif
 
+/* TONGARA-EXTRAS: BUG FIXES: SUPER SONIC COLOURS, Super Sonic fades to gold every time he turns in an act, not
+ * only the first (src/palette.c). Off: no such line on the options screen. */
+#ifndef DCRSDK_FIX_SUPER_COLOURS
+#define DCRSDK_FIX_SUPER_COLOURS S3K_TONGARA_EXTRAS
+#endif
+
+/* TONGARA-EXTRAS: MOVES: SUPER BUTTON, a button of its own turns the player Super and back, and a second jump is
+ * always the character's own move (src/dcrsdk_super_button.c). Off: no such line on the options screen. */
+#ifndef DCRSDK_SUPER_BUTTON
+#define DCRSDK_SUPER_BUTTON S3K_TONGARA_EXTRAS
+#endif
+
 /* TONGARA-EXTRAS: BUG FIXES: LRZ 2 CRYSTALS, Lava Reef act 2's crystal and pipe cycle shows all four
  * of its colours, as Sonic Origins does (src/palette.c). Off: no such line on the options screen. */
 #ifndef DCRSDK_FIX_LRZ2_CRYSTALS
@@ -560,7 +572,7 @@ typedef enum {
     DCRSDK_FEATURE_DATA_SELECT_MUSIC,       /* 0 S3&K, 1 SONIC 3 */
     DCRSDK_FEATURE_MINIBOSS_MUSIC,  /* 0 S&K, 1 SONIC 3, 2 MIXED */
     DCRSDK_FEATURE_INVINCIBILITY_MUSIC,
-    DCRSDK_FEATURE_SUPER_MUSIC,     /* 0 S&K, 1 SONIC 3, 2 MIXED, 3 S3 1103 (the prototype's unused song $2E) */
+    DCRSDK_FEATURE_SUPER_MUSIC,     /* 0 S&K, 1 SONIC 3, 2 MIXED, 3 S3 1103 (the prototype's unused song $2E), 4 OFF */
     DCRSDK_FEATURE_ONE_UP_MUSIC,
     DCRSDK_FEATURE_CONTINUE_MUSIC,
     DCRSDK_FEATURE_FBZ1_MUSIC,      /* 0 S&K, 1 SONIC 3 */
@@ -609,6 +621,8 @@ typedef enum {
     DCRSDK_FEATURE_IDLE_ANIMATIONS, /* TONGARA-EXTRAS: 1 (default) Sonic falls asleep, Amy hand to cheek (src/dcrsdk_idle.c) */
     DCRSDK_FEATURE_FIX_LRZ_ROCKS,   /* TONGARA-EXTRAS: a falling pose, and no Tails in the wall, on LRZ's crumbling rocks */
     DCRSDK_FEATURE_FIX_SOZ_PILLAR,  /* TONGARA-EXTRAS: SOZ's floating pillars do not stop a player going up the wall beside them */
+    DCRSDK_FEATURE_FIX_SUPER_COLOURS,       /* TONGARA-EXTRAS: Super Sonic fades to gold every time, never orange (src/palette.c) */
+    DCRSDK_FEATURE_SUPER_BUTTON,    /* TONGARA-EXTRAS: 1 (default) a button of its own turns Super, and turns back; 0 a second jump does (src/dcrsdk_super_button.c) */
     DCRSDK_FEATURE_COUNT
 } DcrsdkFeature;
 
@@ -1340,6 +1354,7 @@ unsigned dcrsdk_line_shadow(const S3kVdp *vdp, unsigned line);
 void dcrsdk_pads_open(void *window, const unsigned legacy_buttons[4]);
 void dcrsdk_pads_rescan(void);
 int dcrsdk_pads_read(uint8_t pads[2]);
+unsigned dcrsdk_pads_super_button(void);   /* TONGARA-EXTRAS: SUPER BUTTON: pad 1's, as DCRSDK_PAD_* */
 #endif
 #if DCRSDK_OPTIONS_TICKER
 /* The ticker band's line interrupt, run from src/frame.c's s3k_hblank_event.
@@ -1391,6 +1406,28 @@ S3kResult dcrsdk_title_animation_step(S3kGameHost *host);
 #define cpu_muls(source, ea) ((void)0)
 #define cpu_divu(dividend, divisor, ea) ((void)0)
 #define cpu_divs(dividend, divisor, ea) ((void)0)
+#endif
+
+/* Without SOUNDTRACK, turning Super has its music. */
+#if !(S3K_TONGARA_EXTRAS && DCRSDK_SOUNDTRACK)
+#define dcrsdk_super_keeps_music(memory) ((void)(memory), 0)
+#define dcrsdk_super_song(memory, song) ((void)(memory), (song))
+#else
+int dcrsdk_super_keeps_music(const S3kMemory *memory);
+uint8_t dcrsdk_super_song(const S3kMemory *memory, uint8_t song);
+#endif
+
+/* SUPER BUTTON. Each frame the frontend gives player 1's pad: whether its button to spare is held, and whether the
+ * C held comes from something with only A, B and C. */
+enum { DCRSDK_PAD_SUPER = 1, DCRSDK_PAD_ONLY_ABC = 2 };
+#if !(S3K_TONGARA_EXTRAS && DCRSDK_SUPER_BUTTON)
+#define dcrsdk_super_button_on(memory) ((void)(memory), 0)
+#define dcrsdk_super_button_pad(buttons) ((void)(buttons))
+#else
+int dcrsdk_super_button_on(const S3kMemory *memory);
+void dcrsdk_super_button_pad(unsigned buttons);
+void dcrsdk_super_button_read(void);
+S3kResult dcrsdk_super_button(S3kMemory *memory, uint32_t object, uint32_t speeds, uint8_t *pressed, S3kZ80Bus bus, void *user);
 #endif
 
 /* Without the codes, none is on. */

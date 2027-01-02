@@ -138,7 +138,7 @@ S3kResult s3k_amy_air(S3kMemory *m,uint32_t object,int continuation,uint32_t spe
     int emeralds=*RAM(m,S3K_RAM_SUPER_EMERALDS)>=7u ||
         (*RAM(m,S3K_RAM_CHAOS_EMERALDS)>=7u && !*RAM(m,S3K_RAM_EMERALDS_CONVERTED));
     if (!*RAM(m,S3K_RAM_SUPER_FLAG) && emeralds && s3k_be16(RAM(m,S3K_RAM_RING_COUNT))>=50u &&
-        *RAM(m,S3K_RAM_HUD_TIMER_UPDATE))
+        *RAM(m,S3K_RAM_HUD_TIMER_UPDATE) && !dcrsdk_super_button_on(m))
         return s3k_sonic_transform(m,object,speeds,bus,user);
     o[47]=1;m->amy_move=AMY_HAMMER_SPIN;m->amy_clock=0;
     s3k_put16(o+26,8);
@@ -208,7 +208,20 @@ void dcrsdk_amy_plc(S3kMemory *m,uint8_t *entries,unsigned count)
         if (s3k_be32(entries+6u*i)==ROM_SONIC_LIFE_ICON) s3k_put32(entries+6u*i,m->metal?S3K_METAL_LIFE_NEM:S3K_AMY_LIFE_NEM);
 }
 
-/* Data select: Map_SaveScreen with her picture added as frame 36 and Metal Sonic's as 37. Built from
+/* Data select: the emeralds flash by their palette line going white, but her pinks are in it and have to stay,
+ * and the purple emerald and a little of the red one are in the same three colours. All the emeralds have one
+ * shape, so on the white frame those two are drawn with the blue one's tiles, which are all white then. */
+static const struct { uint8_t frame,white; } emerald_flash[S3K_AMY_DS_FLASH_FRAMES]={
+    {0x12,0x13},{0x15,0x13},   /* Chaos Emeralds: purple and red, as blue */
+    {0x1e,0x1f},{0x21,0x1f},   /* Super Emeralds */
+};
+uint8_t dcrsdk_amy_emerald_frame(uint8_t frame)
+{
+    for (unsigned i=0;i<S3K_AMY_DS_FLASH_FRAMES;i++) if (emerald_flash[i].frame==frame) return (uint8_t)(S3K_AMY_DS_FLASH_FRAME+i);
+    return frame;
+}
+
+/* Data select: Map_SaveScreen with her picture added as frame 36, Metal Sonic's as 37 and the flash's from 38. Built from
  * the ROM the first time it is wanted; core.c serves it at S3K_AMY_SS_MAP. */
 uint8_t dcrsdk_amy_ss_map[0x1000];
 size_t dcrsdk_amy_ss_map_size;
@@ -226,15 +239,23 @@ uint32_t dcrsdk_amy_ss_mappings(S3kMemory *m)
         if (s3k_rom_slice(&m->rom,S3K_ROM_SS_MAPPINGS+at,2,&count)!=S3K_OK) return S3K_ROM_SS_MAPPINGS;
         if (at+2u+6u*s3k_be16(count)>end) end=at+2u+6u*s3k_be16(count);
     }
-    unsigned table=2u*(frames+2u),size=table+(end-2u*frames)+S3K_AMY_DS_FRAME_SIZE+S3K_METAL_DS_FRAME_SIZE;
+    unsigned added=2u+S3K_AMY_DS_FLASH_FRAMES,table=2u*(frames+added),size=table+(end-2u*frames)+S3K_AMY_DS_FRAME_SIZE+S3K_METAL_DS_FRAME_SIZE;
+    unsigned flash=size;size+=8u*S3K_AMY_DS_FLASH_FRAMES;   /* one sprite each */
     if (size>sizeof dcrsdk_amy_ss_map || s3k_rom_slice(&m->rom,S3K_ROM_SS_MAPPINGS,end,&rom)!=S3K_OK)
         return S3K_ROM_SS_MAPPINGS;
-    for (unsigned f=0;f<frames;f++) s3k_put16(dcrsdk_amy_ss_map+2u*f,(uint16_t)(s3k_be16(rom+2u*f)+4u));
+    for (unsigned f=0;f<frames;f++) s3k_put16(dcrsdk_amy_ss_map+2u*f,(uint16_t)(s3k_be16(rom+2u*f)+2u*added));
     s3k_put16(dcrsdk_amy_ss_map+2u*frames,(uint16_t)(table+end-2u*frames));
-    s3k_put16(dcrsdk_amy_ss_map+2u*S3K_METAL_DS_FRAME_NUMBER,(uint16_t)(size-S3K_METAL_DS_FRAME_SIZE));
+    s3k_put16(dcrsdk_amy_ss_map+2u*S3K_METAL_DS_FRAME_NUMBER,(uint16_t)(flash-S3K_METAL_DS_FRAME_SIZE));
     memcpy(dcrsdk_amy_ss_map+table,rom+2u*frames,end-2u*frames);
     memcpy(dcrsdk_amy_ss_map+table+end-2u*frames,s3k_amy_data+(S3K_AMY_DS_FRAME-S3K_AMY_BASE),S3K_AMY_DS_FRAME_SIZE);
-    memcpy(dcrsdk_amy_ss_map+size-S3K_METAL_DS_FRAME_SIZE,s3k_metal_data+(S3K_METAL_DS_FRAME-S3K_METAL_BASE),S3K_METAL_DS_FRAME_SIZE);
+    memcpy(dcrsdk_amy_ss_map+flash-S3K_METAL_DS_FRAME_SIZE,s3k_metal_data+(S3K_METAL_DS_FRAME-S3K_METAL_BASE),S3K_METAL_DS_FRAME_SIZE);
+    for (unsigned i=0;i<S3K_AMY_DS_FLASH_FRAMES;i++,flash+=8u) {
+        uint8_t *to=dcrsdk_amy_ss_map+flash;
+        s3k_put16(dcrsdk_amy_ss_map+2u*(S3K_AMY_DS_FLASH_FRAME+i),(uint16_t)flash);
+        memcpy(to,rom+s3k_be16(rom+2u*emerald_flash[i].frame),8);            /* where it is, and behind what */
+        uint16_t tiles=s3k_be16(rom+s3k_be16(rom+2u*emerald_flash[i].white)+4u);
+        s3k_put16(to+4,(uint16_t)((s3k_be16(to+4)&0xf800u)|(tiles&0x7ffu))); /* only the tiles are the other's */
+    }
     dcrsdk_amy_ss_map_size=size;
     return S3K_AMY_SS_MAP;
 }

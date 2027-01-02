@@ -89,6 +89,7 @@ static const Place credits_0525 = { 0x82u, 0x84bdu };
  * invincibility song's entry as the player turns Super or Hyper */
 static const Place super_1103 = { 0x8bu, 0xdeaau };
 #define SUPER_1103 3
+#define SUPER_OFF 4
 #if DCRSDK_CREDITS_SCREEN
 static const Place endless_select = { 0x8cu, 0xdeaau };   /* the CREDITS screen's */
 static int for_credits_screen;           /* that screen asks for song $26: its own song in its place */
@@ -185,6 +186,28 @@ static S3kResult set_entry(S3kMemory *memory, uint8_t song, Place place)
     TRY(s3k_write8(memory, Z80_RAM + Z80_MUSIC_BANKS + song - 1u, place.bank));
     TRY(s3k_write8(memory, pointer, (uint8_t)place.pointer));
     return s3k_write8(memory, pointer + 1u, (uint8_t)(place.pointer >> 8));
+}
+
+/* SUPER THEME: OFF. The song that turning Super asks for becomes the music that would be playing without it, for
+ * the times one has to start: after the drowning music, or over an invincibility monitor's. */
+static int super_theme_off(const S3kMemory *memory)
+{
+    return choice(memory, DCRSDK_FEATURE_SUPER_MUSIC) == SUPER_OFF;
+}
+
+uint8_t dcrsdk_super_song(const S3kMemory *memory, uint8_t song)
+{
+    int super = *RAM(memory, S3K_RAM_SUPER_FLAG) || *RAM(memory, S3K_RAM_SUPER_TAILS_FLAG);
+    if (song != S3K_MUSIC_INVINCIBILITY || !super || (*RAM(memory, S3K_RAM_GAME_MODE) & 0x7fu) != S3K_MODE_LEVEL ||
+        !super_theme_off(memory))
+        return song;
+    return RAM(memory, S3K_RAM_CURRENT_MUSIC)[1];
+}
+
+/* And when it has not been interrupted it plays on, as the player turns Super and as they turn back. */
+int dcrsdk_super_keeps_music(const S3kMemory *memory)
+{
+    return super_theme_off(memory) && dcrsdk_last_music() != S3K_MUSIC_INVINCIBILITY;
 }
 
 /* From s3k_play_music, with the Z80 bus held, before the request is queued: sets the

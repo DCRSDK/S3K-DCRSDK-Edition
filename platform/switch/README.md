@@ -51,6 +51,7 @@ Sonic 3 alone isn't enough, and ROM hacks and `.smd` files won't work.
 | Buttons | Action |
 |---|---|
 | + and - | Quit |
+| X in a jump | Turn Super, and back, with SUPER BUTTON on |
 
 Player 1 is the handheld controls or controller 1, and player 2 is controller 2. Sonic's new moves are in the [main README](../../README.md#sonics-new-moves).
 

@@ -19,6 +19,7 @@ Run `buildDCRSDK.bat` to make `s3kdcrsdk.bin`. Everything is inside
   the value that does nothing (`OPT_EDITION` is 0) and leaves the saved ones alone.
 - `Title Menu.asm`: PRESS START, OPTIONS and "2026 DCRSDK" on the title, and DEMOS.
 - `Sonic Moves.asm`: drop dash and peel-out.
+- `Super Button.asm`: SUPER BUTTON, and reading a 6-button pad for it.
 - `Sonic CD Moves.asm` and `Sonic CD Sounds.asm`: its Spin Dash, Peel Out, camera and sounds.
 - `Idle.asm`: IDLE ANIMATIONS. `Time Over.asm`: TIME OVER.
 - `Level Select.asm`: the level select. `Credits Load.asm` unpacks the art of its ENDING and CREDITS lines while it is open.

@@ -404,6 +404,9 @@ S3kResult s3k_super_hyper_pal_cycle(S3kMemory *m) {
             cpu_time(10);                                                           /* TONGARA-EXTRAS: 68000 time: bra.s SuperHyper_PalCycle_SonicApply */
             s3k_put16(RAM(m,S3K_RAM_PALETTE_FRAME),(uint16_t)(index-6u));
             if (index<6u) { *RAM(m,S3K_RAM_PALETTE_FRAME)=0;*status=0; } /* Original only clears high byte. */
+#if DCRSDK_FIX_SUPER_COLOURS
+            if (index<6u && dcrsdk_feature(m,DCRSDK_FEATURE_FIX_SUPER_COLOURS)) s3k_put16(RAM(m,S3K_RAM_PALETTE_FRAME),0);   /* TONGARA-EXTRAS: all of it, or the next time he turns Super in the act he starts on Tails' orange */
+#endif
             return super_apply(m,S3K_ROM_PAL_SUPER_SONIC,index,0,1);
         }
         cpu_time(4,12,12,12,16,mode>=3u?10:8);                                      /* TONGARA-EXTRAS: 68000 time: SuperHyper_PalCycle_RevertNotSonic: moveq, move.w, move.b, move.b, cmpi.w, bhs.s */

@@ -245,9 +245,13 @@ DCRSDK_CodeWord:
 
 ; =============== S U B R O U T I N E =======================================
 ; Whether Sonic, Knuckles or Tails would turn Super now, with a second jump: Z clear if so.
-; Trashes d0 and d2.
+; HasPower is the same whatever turns them (SUPER BUTTON). Trashes d0 and d2.
 
 DCRSDK_SonicCanTransform:
+		jsr	(DCRSDK_SuperButtonOn).l
+		bne.w	DCRSDK_NotByJumping
+
+DCRSDK_SonicHasPower:
 		codeon	CODE_SONIC_SUPER_ANY_TIME
 		bne.s	DCRSDK_TransformNow
 		codeon	CODE_SONIC_HYPER_ANY_TIME
@@ -263,6 +267,10 @@ DCRSDK_SonicCanTransform:
 		bra.s	DCRSDK_CanTransformRings
 
 DCRSDK_KnuxCanTransform:
+		jsr	(DCRSDK_SuperButtonOn).l
+		bne.w	DCRSDK_NotByJumping
+
+DCRSDK_KnuxHasPower:
 		codeon	CODE_KNUCKLES_SUPER_ANY_TIME
 		bne.s	DCRSDK_TransformNow
 		codeon	CODE_KNUCKLES_HYPER_ANY_TIME
@@ -277,7 +285,7 @@ DCRSDK_KnuxCanTransform:
 		moveq	#CODE_KNUCKLES_SUPER_RINGS-CODE_CHOICE,d2
 
 DCRSDK_CanTransformRings:
-		bsr.s	DCRSDK_CodeWord
+		bsr.w	DCRSDK_CodeWord
 		cmp.w	(Ring_count).w,d2
 		bls.s	DCRSDK_TransformNow
 		moveq	#0,d0
@@ -291,6 +299,10 @@ DCRSDK_TransformNow:
 ; ---------------------------------------------------------------------------
 
 DCRSDK_TailsCanTransform:
+		jsr	(DCRSDK_SuperButtonOn).l
+		bne.w	DCRSDK_NotByJumping
+
+DCRSDK_TailsHasPower:
 		codeon	CODE_TAILS_HYPER_ANY_TIME
 		bne.s	DCRSDK_TransformNow
 		codeon	CODE_TAILS_SUPER_ANY_TIME
@@ -313,6 +325,11 @@ DCRSDK_TailsCanTransform:
 		bne.s	DCRSDK_TransformNow
 		cmpi.w	#50,(Ring_count).w
 		bhs.s	DCRSDK_TransformNow
+		moveq	#0,d0
+		rts
+; ---------------------------------------------------------------------------
+
+DCRSDK_NotByJumping:
 		moveq	#0,d0
 		rts
 ; ---------------------------------------------------------------------------
@@ -391,13 +408,20 @@ DCRSDK_IsHyper:
 ; End of function DCRSDK_IsHyper
 
 ; =============== S U B R O U T I N E =======================================
-; The invincibility music as a character turns Super, unless a code keeps the level's
+; The invincibility music as a character turns Super, unless a code or SUPER THEME keeps the
+; level's. Over an invincibility monitor's music, DCRSDK_Soundtrack makes it the level's.
 
 DCRSDK_SuperMusic:
 		codeon	CODE_NO_SUPER_MUSIC
 		bne.s	.done
 		codeon	CODE_NO_INVINCIBILITY_MUSIC
 		bne.s	.done
+		cmpi.b	#SUPER_THEME_OFF,(DCRSDK_options+OPT_MUS_SUPER).w
+		bne.s	.play
+		cmpi.b	#mus_Invincibility,(DCRSDK_last_music).w
+		bne.s	.done
+
+.play:
 		moveq	#signextendB(mus_Invincibility),d0
 		jmp	(Play_Music).l
 

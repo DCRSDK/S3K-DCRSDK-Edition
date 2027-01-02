@@ -23,6 +23,9 @@ S3kResult s3k_poll_controllers(S3kMemory *m) {
     cpu_time(8,12,18);                                                              /* TONGARA-EXTRAS: 68000 time: lea, lea, bsr.s */
     S3kResult e=s3k_poll_controller(m,0xa10003,S3K_RAM_CTRL_1);
     cpu_time(8);                                                                    /* TONGARA-EXTRAS: 68000 time: addq.w, into Poll_Controller */
+#if S3K_TONGARA_EXTRAS && DCRSDK_SUPER_BUTTON
+    dcrsdk_super_button_read();                                                     /* TONGARA-EXTRAS: SUPER BUTTON */
+#endif
     return e==S3K_OK?s3k_poll_controller(m,0xa10005,S3K_RAM_CTRL_2):e;
 }
 static S3kResult dma(S3kVdp *v,uint32_t source,uint16_t destination,unsigned bytes,unsigned code) {

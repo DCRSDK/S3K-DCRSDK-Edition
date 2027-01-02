@@ -134,6 +134,9 @@ S3kResult s3k_knux_control(S3kMemory *m,uint32_t object,uint32_t dust,uint32_t s
     cpu_time(12,*RAM(m,S3K_RAM_CTRL_1_LOCKED)?10:8);                                /* TONGARA-EXTRAS: 68000 time: tst.b, bne.s */
     if (!*RAM(m,S3K_RAM_CTRL_1_LOCKED)) cpu_time(20);                               /* TONGARA-EXTRAS: 68000 time: move.w */
     if (!*RAM(m,S3K_RAM_CTRL_1_LOCKED)) s3k_put16(RAM(m,S3K_RAM_CTRL_HELD_LOGICAL),s3k_be16(RAM(m,S3K_RAM_CTRL_1)));
+#if S3K_TONGARA_EXTRAS && DCRSDK_SUPER_BUTTON
+    TRY(dcrsdk_super_button(m,object,speeds,RAM(m,S3K_RAM_CTRL_PRESSED_LOGICAL),bus,user));   /* TONGARA-EXTRAS: SUPER BUTTON */
+#endif
     int held=(o[46]&1u)!=0;                                                         /* TONGARA-EXTRAS: 68000 time: object_control bit 0, kept for the movem.l after the modes */
     cpu_time(16,held?8:10);                                                         /* TONGARA-EXTRAS: 68000 time: btst, beq.s */
     if (held) cpu_time(16,10);                                                      /* TONGARA-EXTRAS: 68000 time: move.b, bra.s */
@@ -220,9 +223,9 @@ S3kResult s3k_knux_display(S3kMemory *m,uint32_t object,uint32_t speeds,S3kZ80Bu
 #endif
         if (!--o[53]) {
 #if S3K_TONGARA_EXTRAS && DCRSDK_FIX_MUSIC_AFTER_SUPER
-            if ((!*RAM(m,S3K_RAM_BOSS_FLAG) || dcrsdk_super_music_returns(m,object)) && o[44]>=12u)   /* TONGARA-EXTRAS: BUG FIXES: MUSIC AFTER SUPER ENDS */
+            if ((!*RAM(m,S3K_RAM_BOSS_FLAG) || dcrsdk_super_music_returns(m,object)) && o[44]>=12u && !dcrsdk_super_keeps_music(m))   /* TONGARA-EXTRAS: BUG FIXES: MUSIC AFTER SUPER ENDS */
 #else
-            if (!*RAM(m,S3K_RAM_BOSS_FLAG) && o[44]>=12u)
+            if (!*RAM(m,S3K_RAM_BOSS_FLAG) && o[44]>=12u && !dcrsdk_super_keeps_music(m))
 #endif
                 TRY(s3k_play_music(m,RAM(m,S3K_RAM_CURRENT_MUSIC)[1],bus,user));   /* loc_16694 */
             o[43]&=(uint8_t)~2u;

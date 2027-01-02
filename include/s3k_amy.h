@@ -71,6 +71,9 @@ S3kResult s3k_amy_air(S3kMemory *,uint32_t,int,uint32_t,S3kZ80Bus,void *);
 void dcrsdk_amy_palette(S3kMemory *);
 void dcrsdk_amy_plc(S3kMemory *,uint8_t *,unsigned);
 uint32_t dcrsdk_amy_ss_mappings(S3kMemory *);
+#define S3K_AMY_DS_FLASH_FRAME 38u         /* after Metal Sonic's: data select's emeralds on their white frame */
+#define S3K_AMY_DS_FLASH_FRAMES 4u
+uint8_t dcrsdk_amy_emerald_frame(uint8_t frame);
 extern uint8_t dcrsdk_amy_ss_map[];
 extern size_t dcrsdk_amy_ss_map_size;
 #define S3K_AMY_WATER_ZONES 9u   /* rows: zone_act, then her water slots 2,3,4,7 */

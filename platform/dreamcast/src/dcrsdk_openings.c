@@ -43,6 +43,7 @@ uint32_t dcrsdk_opening_object(const S3kMemory *memory, uint16_t mode)
 
 static int debug_held;
 static uint16_t saved_debug_mode;
+#define FIRST_MUSIC_AFTER_SOUNDS 0xdcu   /* Sonic & Knuckles' credits, then the commands */
 static uint8_t last_music;               /* the last music asked of the sound driver */
 static int keep_music;
 
@@ -123,7 +124,9 @@ S3kResult dcrsdk_skip_opening(S3kMemory *memory)
 
 void dcrsdk_note_music(uint8_t music)
 {
-    if (music != S3K_MUSIC_EXTRA_LIFE)   /* the 1-up hands back to the song before it */
+    /* The monitors' ring and shield sounds are asked for as music */
+    int sound = music >= S3K_SOUND_RING_RIGHT && music < FIRST_MUSIC_AFTER_SOUNDS;
+    if (music != S3K_MUSIC_EXTRA_LIFE && !sound)   /* the 1-up hands back to the song before it */
         last_music = music;
 }
 

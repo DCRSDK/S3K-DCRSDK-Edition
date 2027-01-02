@@ -60,6 +60,11 @@ RIGHT_DRAWINGS=True
 if RIGHT_DRAWINGS:
  seq(0x63,[141]);seq(0x80,[108,109,110,111,112,107]);seq(0x94,[138,141]);seq(0xa1,[85,86,87])
  seq(0xc8,list(range(171,179)));seq(0xe4,[125,126,127,128,132,134,135])
+ # SLOPE SLIDE, and FLUME, the water slides. The game has one frame, $8D, for the flume and for being hurt, where the sheet has a
+ # Super picture for the flume and normal Sonic's for being hurt: the flume's is frame $D1, which nothing else uses, and
+ # dcrsdk_super_flume (src/dcrsdk_idle.c) shows it there.
+ seq(0xd7,[77,78]);seq(0xd1,[76])
+FLUME,HURT=0xd1,0x8d
 # TONGARA-EXTRAS: PLACED_AS_THE_GAME puts each picture where the game's own frame has the same drawing: every place within
 # nine pixels is tried, and the one where the two pictures agree best is taken when they are surely the same drawing. Where the drawing
 # is a new one, its 48x48 box on the sheet goes at the place all the others have, 24 left of his middle and 28 above it.
@@ -80,6 +85,7 @@ def placed_as_the_game(i,v,a,cell):
   x,y=SHEET_BOX[0]+v['source'][0]-box[0],SHEET_BOX[1]+v['source'][1]-box[1]
   if 0<=y+40 and y+40+h<=80 and 0<=x+40 and x+40+w<=80:return x,y,'sheet'
  return v['x'],v['y'],'as it was'
+if RIGHT_DRAWINGS:native[FLUME]=native[HURT]    # placed where $8D is
 frames=[]
 for i,v in enumerate(manifest):
  if not v:frames.append(np.zeros((80,80),np.uint8));continue

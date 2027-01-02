@@ -160,6 +160,7 @@ static void read_pads(void) {
     u64 k1=padGetButtons(&pad1),k2=padGetButtons(&pad2);
     if ((k1&HidNpadButton_Plus) && (k1&HidNpadButton_Minus)) running=0;
     io.pad[0]=pad_bits(k1);io.pad[1]=pad_bits(k2);
+    dcrsdk_super_button_pad((k1&HidNpadButton_X)?DCRSDK_PAD_SUPER:0u);   /* TONGARA-EXTRAS: SUPER BUTTON : the top button */
 }
 
 /* ---- SRAM -> SD card ------------------------------------------------------------------------------ */

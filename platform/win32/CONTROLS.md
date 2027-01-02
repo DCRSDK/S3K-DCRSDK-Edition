@@ -32,6 +32,8 @@ Custom Sonic moves
 
 Peel-out: stand still, hold Up and press Jump; keep Up held to charge, then release Up to launch upright. A short charge cancels.
 Drop dash + instashield: jump, release Jump, then press again for the native instashield; hold that press through landing to charge and release a drop dash.
+Super button (SUPER BUTTON in the options, under MOVES, turns it off): with the emeralds and 50 rings, jump, then press Y to turn Super.
+On the keyboard, jump with Z or X (A or S), then press C (D). The same again turns you back.
 
 Edition selection
 =================
